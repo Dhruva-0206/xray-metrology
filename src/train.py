@@ -40,8 +40,10 @@ def load(split, count):
     return torch.from_numpy(x).cuda(), torch.from_numpy(y).cuda(), np.array(ids)
 
 
-def main(boundary=False):
+def main(boundary=False, projection=False):
     out = OUT.with_name("boundary_v1") if boundary else OUT
+    if projection:
+        out = OUT.with_name("combined_v1" if boundary else "projection_v1")
     torch.manual_seed(SEED)
     torch.backends.cudnn.deterministic = True
     out.mkdir(exist_ok=True)
@@ -54,6 +56,10 @@ def main(boundary=False):
     if boundary:
         from boundary import training_bands
         bands = training_bands(ROOT, train_ids)
+    if projection:
+        from projector import Projector, measurements, projection_loss
+        operator = Projector("cuda")
+        scans = measurements(ROOT, train_ids)
     best = float("inf")
     with (out/"history.csv").open("w", newline="") as f:
         writer = csv.writer(f)
@@ -63,11 +69,14 @@ def main(boundary=False):
             total = torch.zeros((), device="cuda")
             for idx in torch.randperm(len(x), device="cuda").split(BATCH):
                 opt.zero_grad(set_to_none=True)
-                error = (model(x[idx])-y[idx]).abs()
+                prediction = model(x[idx])
+                error = (prediction-y[idx]).abs()
                 loss = error.mean()
                 if boundary:
                     weights = bands[idx // 8]
                     loss = loss + 0.1 * (error * weights).sum() / weights.sum()
+                if projection:
+                    loss = loss + .002 * projection_loss(operator, prediction, scans, idx)
                 loss.backward()
                 opt.step()
                 total += loss.detach()*len(idx)
@@ -95,4 +104,3 @@ def main(boundary=False):
 
 if __name__ == "__main__":
     main()
-

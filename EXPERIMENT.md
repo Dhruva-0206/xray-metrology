@@ -21,3 +21,11 @@ No deferrals. All 47 CNN false passes measured exactly six pixels across eight g
 Run .\gpu.ps1 boundary.py, then .\.cpu\Scripts\python.exe -m src.decisions --boundary and .\.cpu\Scripts\python.exe -m src.compare_edges. Results go to outputs/boundary_v1. Only training uses reference masks as supervision. Add 0.1 times the mean absolute error in a three-column band centered on each facing mask pixel on shared rows 54 through 74 to global image L1. Keep the optimizer, initialization, batch order, epoch budget and validation selection criterion fixed.
 
 Epoch 8 had the lowest validation image L1 (0.007458). Mean facing-edge L1 fell from 0.03765 to 0.02934. Gap MAE rose from 0.314 to 0.321 px, with signed bias -0.081 px. False passes increased from 47 to 50 of 256 and false fails from 1 to 2 of 256. No reviews. Of 512 decisions, 502 stayed the same, three improved and seven worsened. This single-seed comparison does not establish general superiority of either loss. Keep the cutoff fixed for the projection experiment.
+
+## Projection-loss validation run
+
+Run .\gpu.ps1 projector.py, then .\gpu.ps1 projection_train.py. Score with .\.cpu\Scripts\python.exe -m src.decisions --projection and .\.cpu\Scripts\python.exe -m src.compare_projection after scoring the preceding models. Files live in outputs/projection_v1.
+
+CNN 3 adds 0.002 times mean absolute projection error in noise standard deviations to image L1. Each scan contributes equally using only its acquired angles and matching detector blur. The fixed coefficient keeps a residual of one at 0.002 loss units. This is one exploratory weight. The CUDA forward check on geometry 0 matched clean sums to 0.000035. Tests include SciPy agreement, finite differences and masking unobserved views.
+
+Best validation image L1 was 0.00889 at epoch 6. Gap MAE was 0.335 px and signed bias was -0.113 px. False passes 47/256, false fails 1/256, reviews 0/512. Relative to CNN 1, four calls improved and four worsened. Mean standardized absolute projection residual computed via SciPy was 1.081 for image-only, 1.666 for boundary and 1.325 for projection. This weight and training budget did not beat image-only on either residuals or decisions. The simulator and differentiable operator share the same geometry assumptions. These results do not establish real-world accuracy.

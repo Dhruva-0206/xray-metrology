@@ -65,6 +65,8 @@ def run(out=OUT):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--boundary", action="store_true")
-    run(OUT.with_name("boundary_v1") if parser.parse_args().boundary else OUT)
-
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--boundary", action="store_true")
+    group.add_argument("--projection", action="store_true")
+    args = parser.parse_args()
+    run(OUT.with_name("projection_v1") if args.projection else OUT.with_name("boundary_v1") if args.boundary else OUT)
