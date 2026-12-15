@@ -29,3 +29,18 @@ Run .\gpu.ps1 projector.py, then .\gpu.ps1 projection_train.py. Score with .\.cp
 CNN 3 adds 0.002 times mean absolute projection error in noise standard deviations to image L1. Each scan contributes equally using only its acquired angles and matching detector blur. The fixed coefficient keeps a residual of one at 0.002 loss units. This is one exploratory weight. The CUDA forward check on geometry 0 matched clean sums to 0.000035. Tests include SciPy agreement, finite differences and masking unobserved views.
 
 Best validation image L1 was 0.00889 at epoch 6. Gap MAE was 0.335 px and signed bias was -0.113 px. False passes 47/256, false fails 1/256, reviews 0/512. Relative to CNN 1, four calls improved and four worsened. Mean standardized absolute projection residual computed via SciPy was 1.081 for image-only, 1.666 for boundary and 1.325 for projection. This weight and training budget did not beat image-only on either residuals or decisions. The simulator and differentiable operator share the same geometry assumptions. These results do not establish real-world accuracy.
+
+## Combined validation run
+
+Run .\gpu.ps1 combined_train.py then use the CPU environment to run python -m src.decisions --combined, python -m src.compare_projection --combined and python -m src.compare_all after scoring the other three models. The comparison is in outputs/combined_v1/comparison.json.
+
+CNN 4 used global L1 plus 0.1 times facing-band L1 plus 0.002 times standardized projection L1. Epoch 8 was selected and reloaded. All models saw the same 512 validation scans from 64 underlying geometries. No deferrals.
+
+| CNN | Gap MAE (px) | Signed bias (px) | Edge L1 | Projection residual | False passes / 256 | False fails / 256 |
+|---|---:|---:|---:|---:|---:|---:|
+| Image | .314 | -.089 | .03765 | 1.081 | 47 | 1 |
+| Boundary | .321 | -.081 | .02934 | 1.666 | 50 | 2 |
+| Projection | .335 | -.113 | .06563 | 1.325 | 47 | 1 |
+| Combined | .316 | -.058 | .03786 | 1.722 | 47 | 2 |
+
+Compared with image-only, the combined model corrected three decisions and introduced four errors. Signed bias moved closer to zero, but absolute error did not improve. These single-seed validation results do not demonstrate a benefit for the combined loss at the chosen weights and budget.

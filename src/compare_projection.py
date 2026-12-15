@@ -7,8 +7,11 @@ import numpy as np
 import json
 
 
-def main():
-    runs = [read_run(s+"_v1") for s in ("image","boundary","projection")]
+def main(combined=False):
+    names = ["image", "boundary", "projection"]
+    if combined:
+        names.append("combined")
+    runs = [read_run(s+"_v1") for s in names]
     ids = runs[0][0]
     for other, _, _ in runs[1:]:
         np.testing.assert_array_equal(ids, other)
@@ -25,10 +28,13 @@ def main():
                 q = gaussian_filter1d(q,blur,axis=0)
             row.append(float(np.mean(np.abs(q-p))/noise))
         scores.append(row)
-    result = dict(zip(("image","boundary","projection"), np.mean(scores,axis=0).tolist()))
+    result = dict(zip(names, np.mean(scores,axis=0).tolist()))
     print(result)
-    (BASE/"outputs/projection_v1/residuals.json").write_text(json.dumps(result,indent=2))
+    (BASE/"outputs"/(names[-1]+"_v1")/"residuals.json").write_text(json.dumps(result,indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--combined", action="store_true")
+    main(parser.parse_args().combined)
