@@ -29,9 +29,9 @@ def summarize(rows):
                 image_l1=float(np.mean([r["l1"] for r in rows])))
 
 
-def run():
+def run(out=OUT):
     root = BASE / "data/synthetic_v1"
-    with np.load(OUT/"validation.npz") as z:
+    with np.load(out/"validation.npz") as z:
         ids, images, epoch = z["ids"], z["images"], int(z["epoch"])
     assert images.shape == (512,128,128) and np.isfinite(images).all()
     with (root/"manifest.csv").open() as f:
@@ -50,7 +50,7 @@ def run():
             records.append(dict(geometry=i,scan=j,method=method,truth=truth,
                                 width=width,status=status,call=decision(width),
                                 l1=float(np.mean(np.abs(im-clean)))))
-    with (OUT/"decisions.csv").open("w", newline="") as f:
+    with (out/"decisions.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(records[0]))
         writer.writeheader()
         writer.writerows(records)
@@ -59,9 +59,12 @@ def run():
         report[m] = summarize([r for r in records if r["method"] == m])
     result = json.dumps(report, indent=2)
     print(result)
-    (OUT/"summary.json").write_text(result)
+    (out/"summary.json").write_text(result)
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--boundary", action="store_true")
+    run(OUT.with_name("boundary_v1") if parser.parse_args().boundary else OUT)
 

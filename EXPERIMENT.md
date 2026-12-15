@@ -15,3 +15,9 @@ Run .\gpu.ps1 train.py followed by .\.cpu\Scripts\python.exe -m src.decisions. O
 | Image CNN | .00536 | .314 | -.089 | 47 | 1 |
 
 No deferrals. All 47 CNN false passes measured exactly six pixels across eight geometries. Applying the same extractor directly to the clean targets misclassified four of 32 failing and one of 32 passing geometries. Integer measurement and the cutoff contribute errors independent of enhancement. Keep the original rule for model comparisons. Evaluate subpixel measurement separately before final testing.
+
+## Boundary-aware validation run
+
+Run .\gpu.ps1 boundary.py, then .\.cpu\Scripts\python.exe -m src.decisions --boundary and .\.cpu\Scripts\python.exe -m src.compare_edges. Results go to outputs/boundary_v1. Only training uses reference masks as supervision. Add 0.1 times the mean absolute error in a three-column band centered on each facing mask pixel on shared rows 54 through 74 to global image L1. Keep the optimizer, initialization, batch order, epoch budget and validation selection criterion fixed.
+
+Epoch 8 had the lowest validation image L1 (0.007458). Mean facing-edge L1 fell from 0.03765 to 0.02934. Gap MAE rose from 0.314 to 0.321 px, with signed bias -0.081 px. False passes increased from 47 to 50 of 256 and false fails from 1 to 2 of 256. No reviews. Of 512 decisions, 502 stayed the same, three improved and seven worsened. This single-seed comparison does not establish general superiority of either loss. Keep the cutoff fixed for the projection experiment.
