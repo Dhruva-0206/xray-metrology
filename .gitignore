@@ -1,0 +1,13 @@
+.venv/
+.cache/
+__pycache__/
+*.zip
+*.part
+*.headers
+*.log
+data/
+outputs/
+*.pt
+*.pdf
+UF_SCAN_Lab_Codex_Handoff.md
+.cpu/
