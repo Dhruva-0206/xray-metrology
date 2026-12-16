@@ -121,3 +121,7 @@ Ran .cpu\Scripts\python.exe -m src.log_run src.cost_audit on validation. Initial
 ## 2026-12-16 — Prevalence sensitivity
 
 Ran .cpu\Scripts\python.exe -m src.log_run src.prevalence in 20261216T134134808161Z (outputs/prevalence_v1), then added flag-first and reran in 20261216T134216158016Z (outputs/prevalence_v2, 7,920 rows including balanced controls). Ran .cpu\Scripts\python.exe -m src.log_run tests in 20261216T134221986136Z, 72 passed. [Methods and results](prevalence.md) show a false-alarm burden beyond the primary review capacity at low prevalence. Reserved splits untouched.
+
+## 2026-12-16 — Constrained specificity sweep
+
+Ran .cpu\Scripts\python.exe -m src.log_run src.specificity. Initial 20261216T134503726308Z stopped on an infeasible fit. Preserved partial outputs/specificity_v1. Added explicit infeasibility logging and exclusion of incomplete policies. Run 20261216T134536648639Z completed in outputs/specificity_v2. Ran .cpu\Scripts\python.exe -m src.log_run tests in 20261216T134538287306Z, 77 passed. [Findings](specificity.md) retain 0.50 because neither fitted baseline cap preserved held sensitivity. No reserved split used.
