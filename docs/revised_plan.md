@@ -27,3 +27,5 @@ The proposed contribution is a controlled comparison of localized physical hypot
 ## Milestone tracking
 
 The passive benchmark and first data and literature audits are complete. [Pilot 1](active_pilot.md) covers spatially separated localization, an offline SAM 3 interface check, and the first one-view experiment. Checkpoint access is pending. No deployable angle advantage was established. Investigate template and update errors before scaling to learned acquisition.
+
+[Localization and background study](localization_study.md) found sensitivity to gap and exterior errors with few decision changes from angle reselection. Test current-view scoring robustness before learning a scheduler.

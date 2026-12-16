@@ -65,7 +65,10 @@ def fit(a):
 
 
 def templates(a):
-    pars=fit(a)
+    return render_templates(a,fit(a))
+
+
+def render_templates(a,pars):
     y0,x0,dy,dx,center,gap,cl,cr=pars[:8]
     y,x=np.indices(a.shape)
     u=(y-y0)*dy+(x-x0)*dx-center

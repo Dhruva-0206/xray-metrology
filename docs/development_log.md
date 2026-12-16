@@ -155,3 +155,7 @@ Local D-drive runs via src.log_run, UTC IDs. src.one_view 20261216T190551016688Z
 ## 2026-12-17 — Geometry mixture pilot
 
 Runs in UTC order via src.log_run on D. src.shape_mix 20261216T191508583253Z, src.shape_mix_score 20261216T191558473529Z, src.shape_mix_review 20261216T191635652208Z. Tests 20261216T191636585478Z passed 107/107 including cropped projection replay, likelihood signs, additive costs and selector scope. [Findings](shape_mix.md). No changes to existing banks or locks. SAM 3 request pending per user screenshot.
+
+## 2026-12-17 — Localization and exterior sensitivity
+
+Logged CPU runs via src.log_run (UTC). First localization_study 20261216T191917853090Z. Tests 20261216T192050217219Z caught a shared array in the privileged pose diagnostic. Initial scoring 20261216T192115703472Z and plot 20261216T192117494188Z are superseded. After correcting the generator, complete rerun 20261216T192137309067Z, scoring 20261216T192319127717Z, plot 20261216T192320565092Z, tests 20261216T192321426769Z (111 passed), review reranking 20261216T192334880469Z. Verified the reference predictions and compared all feature rows across runs. [Final study](localization_study.md). No SAM weights or original holdouts used.
