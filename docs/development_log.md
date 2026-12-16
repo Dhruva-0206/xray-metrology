@@ -133,3 +133,7 @@ Used .cpu\Scripts\python.exe -m src.log_run with src.fics_sample (20261216T13495
 ## 2026-12-16 — Classifier refinement and FICS registration
 
 Ran .cpu\Scripts\python.exe -m src.log_run for src.fics_register (20261216T135607844650Z), src.refine (20261216T135634006250Z), src.refine_checks (20261216T135718225499Z) and tests (20261216T135720032262Z, 87 passed). Inspected the alignment sheet and compared paired errors. [Methods and results](refinement.md). Carry image-plus-count fusion forward as a candidate. The 10% fit target did not hold on validation. No independent split scored. Local scans, figures and predictions remain on D.
+
+## 2026-12-16 — Method freeze and independent calibration
+
+Ran .cpu\Scripts\python.exe -m src.log_run src.freeze (20261216T141242719029Z), verified checkpoint hashes and pushed 436d9da before calibration. Ran src.calibration_prepare (20261216T141336154695Z) with 40 scene hashes checked. Ran .\gpu.ps1 calibration_gpu.py for inference, src.calibration_templates (20261216T141427798825Z), then the same GPU command for scoring. Torch 2.8.0+cu128 on RTX 5050 Laptop GPU. Tests 20261216T141524479377Z passed 91/91. CPU replay src.calibration_check (20261216T142052868246Z) passed before src.calibration_lock (20261216T142118738732Z). Verified all 55 rows from the saved predictions. [Calibration report](calibration.md). No retuning. Neither test nor shift scenes were opened.
