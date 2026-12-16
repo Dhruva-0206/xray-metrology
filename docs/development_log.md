@@ -129,3 +129,7 @@ Ran .cpu\Scripts\python.exe -m src.log_run src.specificity. Initial 20261216T134
 ## 2026-12-16 — Failure analysis and first FICS profiles
 
 Used .cpu\Scripts\python.exe -m src.log_run with src.fics_sample (20261216T134957718596Z), inspected scout crops, then src.fics_profiles (20261216T135059008019Z). Measured 39/44 raw profiles. Ran src.separability (20261216T135130342172Z), replaced an empty new-miss example with a corrected miss, added paired bootstrap intervals and repeated (20261216T135232979030Z). Verified both final sheets visually. Tests 20261216T135229182578Z passed 82/82. [Results and interpretation](separation.md). Local image fits merit evaluation as the primary score. No reserved synthetic split used. FICS files remain local.
+
+## 2026-12-16 — Classifier refinement and FICS registration
+
+Ran .cpu\Scripts\python.exe -m src.log_run for src.fics_register (20261216T135607844650Z), src.refine (20261216T135634006250Z), src.refine_checks (20261216T135718225499Z) and tests (20261216T135720032262Z, 87 passed). Inspected the alignment sheet and compared paired errors. [Methods and results](refinement.md). Carry image-plus-count fusion forward as a candidate. The 10% fit target did not hold on validation. No independent split scored. Local scans, figures and predictions remain on D.
