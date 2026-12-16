@@ -159,3 +159,7 @@ Runs in UTC order via src.log_run on D. src.shape_mix 20261216T191508583253Z, sr
 ## 2026-12-17 — Localization and exterior sensitivity
 
 Logged CPU runs via src.log_run (UTC). First localization_study 20261216T191917853090Z. Tests 20261216T192050217219Z caught a shared array in the privileged pose diagnostic. Initial scoring 20261216T192115703472Z and plot 20261216T192117494188Z are superseded. After correcting the generator, complete rerun 20261216T192137309067Z, scoring 20261216T192319127717Z, plot 20261216T192320565092Z, tests 20261216T192321426769Z (111 passed), review reranking 20261216T192334880469Z. Verified the reference predictions and compared all feature rows across runs. [Final study](localization_study.md). No SAM weights or original holdouts used.
+
+## 2026-12-17 — Fresh 15-view ML development
+
+Logged UTC runs on D via src.log_run. interpret_bank 20261216T192610972069Z, interpret_features 20261216T192700414589Z, interpret_score 20261216T192825245140Z, post hoc interpret_controls 20261216T192909225972Z, interpret_plot 20261216T192942859394Z, tests 20261216T192943767747Z, interpret_export 20261216T193021438539Z, final tests 20261216T193023749494Z (116 passed). Inspected figure, verified all three model outputs after local reload. [Study](interpretation.md). Basic boosting showed promise. Explicit uncertainty did not consistently reduce loss. Original holdouts untouched.

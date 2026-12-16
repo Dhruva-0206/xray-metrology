@@ -9,19 +9,19 @@ from src.fit_surfaces import templates, support
 OUT = BANK.parent/"shape_mix_v1"
 
 
-def forward(lib,blur,flux):
+def forward(lib,blur,flux,angles=THETA):
     # Rotate shared background once. Even central crop has the same rotation center.
-    base = radon(lib[0].astype(float),THETA)
+    base = radon(lib[0].astype(float),angles)
     delta = lib.astype(float)-lib[0]
     row,col = np.nonzero(np.any(delta!=0,axis=0))
     span = int(np.ceil(np.hypot(row-63.5,col-63.5).max(initial=0)))+3
     if span>=64:
-        return np.stack([flux*gaussian_filter1d(np.exp(-SCALE*radon(a.astype(float),THETA)),
+        return np.stack([flux*gaussian_filter1d(np.exp(-SCALE*radon(a.astype(float),angles)),
                                                  blur,axis=0) for a in lib])
     box = slice(64-span,64+span)
     patch = delta[:,box,box]
     line = np.broadcast_to(base,(12,*base.shape)).copy()
-    for j,angle in enumerate(THETA):
+    for j,angle in enumerate(angles):
         line[:,box,j] += rotate(patch,angle,axes=(1,2),reshape=False,order=1).sum(1)
     return flux*gaussian_filter1d(np.exp(-SCALE*line),blur,axis=1)
 
