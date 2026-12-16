@@ -151,3 +151,7 @@ Ran src.audit_segpcbx via src.log_run (20261216T185227661445Z), then measured an
 ## 2026-12-17 — Active inspection pilot 1
 
 Local D-drive runs via src.log_run, UTC IDs. src.one_view 20261216T190551016688Z, src.pcb_localize 20261216T190702958312Z, src.one_view_score 20261216T190751196198Z, src.one_view_diagnostic 20261216T190849686560Z. Reviewed the query overlay. Official gated checkpoint metadata returned 401 without local authentication. Initial src.sam3_smoke 20261216T190850373408Z failed due to missing torchvision. Installed torchvision 0.26.0+cpu from the PyTorch CPU index in .cpu. Repeat 20261216T190931300812Z passed with fabricated logits only. Tests 20261216T191005747860Z passed 104/104. [Methods and results](active_pilot.md). No real SAM inference, tuning on original holdouts or upload of data.
+
+## 2026-12-17 — Geometry mixture pilot
+
+Runs in UTC order via src.log_run on D. src.shape_mix 20261216T191508583253Z, src.shape_mix_score 20261216T191558473529Z, src.shape_mix_review 20261216T191635652208Z. Tests 20261216T191636585478Z passed 107/107 including cropped projection replay, likelihood signs, additive costs and selector scope. [Findings](shape_mix.md). No changes to existing banks or locks. SAM 3 request pending per user screenshot.
