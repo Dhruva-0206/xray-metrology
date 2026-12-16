@@ -96,14 +96,15 @@ def verify(d,ops):
         print("Checked",v,residual.item(),flush=True)
 
 
-def fit(seed,name,d,val,ops,folder):
+def fit(seed,name,d,val,ops,folder,epochs=8,patience=None):
     torch.manual_seed(seed)
     net=ResidualCNN().to(DEVICE)
     opt=torch.optim.Adam(net.parameters(),lr=.001)
     rng=np.random.default_rng(seed)
     best=float("inf")
     path=folder/(name+".pt")
-    for epoch in range(1,9):
+    stale=0
+    for epoch in range(1,epochs+1):
         batches=[(v,idx) for v in VIEWS for idx in np.split(rng.permutation(len(d["target"])),25)]
         rng.shuffle(batches)
         net.train()
@@ -132,9 +133,17 @@ def fit(seed,name,d,val,ops,folder):
             print(name,epoch,total.item()/len(batches),score,sep=",",file=log)
         print(seed,name,epoch,round(score,6),flush=True)
         if score<best:
+            stale=0
             best=score
             torch.save(dict(weights=net.state_dict(),epoch=epoch,score=best),path)
-    net.load_state_dict(torch.load(path,weights_only=True)["weights"])
+        else:
+            stale+=1
+        if patience and epoch==8:
+            torch.save(torch.load(path,weights_only=True),folder/(name+"_early.pt"))
+        if patience and epoch>=12 and stale>=patience:
+            break
+    checkpoint=torch.load(path,weights_only=True)
+    net.load_state_dict(checkpoint["weights"])
     with torch.no_grad():
         for split,data in [("validation",val),("train",d)]:
             chunks=[]
@@ -144,28 +153,42 @@ def fit(seed,name,d,val,ops,folder):
             images=np.stack(chunks,axis=1)
             assert np.isfinite(images).all()
             if split=="validation":
-                assert abs(np.mean(abs(images-data["target"].reshape(-1,1,2,2,128,128).cpu().numpy()))-best)<1e-6
+                assert abs(np.mean(abs(images-data["target"].reshape(-1,1,2,2,128,128).cpu().numpy()))-checkpoint["score"])<1e-6
             np.save(folder/f"{split}_{name}.npy",images)
 
 
-def main(seeds=(42,)):
+    if patience:
+        export_early(net,folder,name,val)
+
+
+def export_early(net,folder,name,val):
+    checkpoint=torch.load(folder/(name+"_early.pt"),weights_only=True)
+    net.load_state_dict(checkpoint["weights"])
+    with torch.no_grad():
+        y=torch.stack([net(val["x"][v]) for v in VIEWS])
+        assert abs((y-val["target"]).abs().mean().item()-checkpoint["score"])<1e-6
+        images=y.reshape(4,-1,2,2,128,128).transpose(0,1)
+        np.save(folder/f"validation_{name}_early.npy",images.cpu().numpy())
+
+
+def main(seeds=(42,),out=OUT,epochs=8,patience=None):
     torch.backends.cudnn.deterministic=True
-    OUT.mkdir(exist_ok=True)
+    out.mkdir(exist_ok=True)
     d=load_data("train")
     val=load_data("validation")
     assert not set(d["keys"])&set(val["keys"])
     ops={v:Counts(v) for v in VIEWS}
     verify(d,ops)
     for seed in seeds:
-        folder=OUT/str(seed)
+        folder=out/str(seed)
         folder.mkdir()
         (folder/"history.csv").write_text("model,epoch,objective,validation_l1\n")
-        meta=dict(seed=seed,torch=torch.__version__,gpu=torch.cuda.get_device_name(),
+        meta=dict(epochs=epochs,patience=patience,seed=seed,torch=torch.__version__,gpu=torch.cuda.get_device_name(),
                   train=d["keys"],validation=val["keys"],start=time.time(),
                   code=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
         (folder/"run.json").write_text(json.dumps(meta))
         for name in MODELS:
-            fit(seed,name,d,val,ops,folder)
+            fit(seed,name,d,val,ops,folder,epochs,patience)
         meta["end"]=time.time()
         (folder/"run.json").write_text(json.dumps(meta))
 
