@@ -7,10 +7,11 @@ from src.connection_scores import strength
 
 
 def prepare(job):
-    seed,arm = job
-    a = np.load(OUT/f"{seed}_{arm}.npy",mmap_mode="r").reshape(-1,128,128)
-    centers = np.load(OUT/"centers.npy")
-    path = OUT/f"{seed}_{arm}_templates.npy"
+    seed,arm,*extra = job
+    dest = extra[0] if extra else OUT
+    a = np.load(dest/f"{seed}_{arm}.npy",mmap_mode="r").reshape(-1,128,128)
+    centers = np.load(dest/"centers.npy")
+    path = dest/f"{seed}_{arm}_templates.npy"
     if path.exists():
         raise FileExistsError(path)
     lib = np.lib.format.open_memmap(path,"w+",dtype="f",shape=(640,12,128,128))
@@ -19,7 +20,7 @@ def prepare(job):
         lib[n], pars = templates(image)
         scores.append([*strength(image,centers[n//16]),pars[-1]])
     lib.flush()
-    np.save(OUT/f"{seed}_{arm}_strength.npy",np.array(scores))
+    np.save(dest/f"{seed}_{arm}_strength.npy",np.array(scores))
     return job
 
 

@@ -10,8 +10,11 @@ OUT = RUNS.parent/"calibration_v1"
 
 
 @torch.inference_mode()
-def main():
+def main(split="calibration"):
+    assert split in ("calibration","test")
+    OUT = RUNS.parent/("independent_v1" if split=="test" else "calibration_v1")
     lock = json.loads((OUT/"lock.json").read_text())
+    keys = lock["calibration_keys"] if split=="calibration" else json.loads((OUT/"test_keys.json").read_text())
     scoring = (OUT/"templates.ready").exists()
     print(torch.__version__,torch.cuda.get_device_name(),scoring,flush=True)
     for seed in lock["seeds"]:
@@ -35,8 +38,8 @@ def main():
                     keep = np.arange(v)%3==1 if arm=="withheld" else np.ones(v,bool)
                     op.grid = op.grid.reshape(v,128,128,2)[keep].reshape(1,-1,128,2)
                     op.views = int(keep.sum())
-                    for i,key in enumerate(lock["calibration_keys"]):
-                        with np.load(ROOT/"calibration"/f"{key:04}.npz") as z:
+                    for i,key in enumerate(keys):
+                        with np.load(ROOT/split/f"{key:04}.npz") as z:
                             wide = int(z["blur"]>.5)
                             obs = np.concatenate([z[f"counts_{v}_{f}"].transpose(0,2,1)[:,keep] for f in FLUX])
                         raw = torch.tensor(obs.astype(float),device="cuda")[:,None]

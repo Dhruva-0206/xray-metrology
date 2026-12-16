@@ -8,9 +8,11 @@ from src.freeze import OUT as DEST, SEEDS, ARMS, LOCK
 from src.fit_surfaces import templates
 
 
-def main():
+def main(DEST=DEST, split="calibration", keys=None):
+    assert split in ("calibration","test")
     assert LOCK.read_bytes()==(DEST/"lock.json").read_bytes()
     log=json.loads(LOCK.read_text())
+    keys = log["calibration_keys"] if keys is None else keys
     result=[]
     for seed in SEEDS:
         folder=BASE/f"outputs/bridge_models/{seed}"
@@ -34,7 +36,7 @@ def main():
                 edits,_=templates(a)
                 np.testing.assert_array_equal(edits,cached[n])
                 np.testing.assert_allclose(((edits.astype(float)-a)**2).sum((1,2)),cost[n,1],rtol=2e-6,atol=1e-7)
-                with np.load(ROOT/"calibration"/f"{log['calibration_keys'][i]:04}.npz") as z:
+                with np.load(ROOT/split/f"{keys[i]:04}.npz") as z:
                     obs=z[f"counts_{v}_{f}"][slot]
                     blur=float(z["blur"])
                 use=np.arange(v)%3==1 if arm=="withheld" else np.ones(v,bool)
