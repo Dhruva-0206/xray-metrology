@@ -148,7 +148,7 @@ def fit(seed,name,d,val,ops,folder):
             np.save(folder/f"{split}_{name}.npy",images)
 
 
-def main():
+def main(seeds=(42,)):
     torch.backends.cudnn.deterministic=True
     OUT.mkdir(exist_ok=True)
     d=load_data("train")
@@ -156,7 +156,7 @@ def main():
     assert not set(d["keys"])&set(val["keys"])
     ops={v:Counts(v) for v in VIEWS}
     verify(d,ops)
-    for seed in (42,):
+    for seed in seeds:
         folder=OUT/str(seed)
         folder.mkdir()
         (folder/"history.csv").write_text("model,epoch,objective,validation_l1\n")
