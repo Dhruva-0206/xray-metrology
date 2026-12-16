@@ -2,7 +2,7 @@
 
 **Project record · 16 December 2026 · Independent undergraduate research**
 
-This is the current project direction. The completed pilot studied clearance between separate objects. V2 now includes matched synthetic bridges and a frozen-model detectability study. Review policies and V2 retraining remain proposed. The earlier clearance documents below preserve the reasoning that led to this decision.
+Historical snapshot. See the [revised plan](revised_plan.md) for the current direction. The completed pilot studied clearance between separate objects. V2 now includes matched synthetic bridges and a frozen-model detectability study. Review policies and V2 retraining remain proposed. The earlier clearance documents below preserve the reasoning that led to this decision.
 
 ## Description
 

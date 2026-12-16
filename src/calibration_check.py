@@ -9,7 +9,7 @@ from src.fit_surfaces import templates
 
 
 def main(DEST=DEST, split="calibration", keys=None):
-    assert split in ("calibration","test")
+    assert split in ("calibration","test","shift")
     assert LOCK.read_bytes()==(DEST/"lock.json").read_bytes()
     log=json.loads(LOCK.read_text())
     keys = log["calibration_keys"] if keys is None else keys

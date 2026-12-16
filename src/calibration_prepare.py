@@ -12,7 +12,7 @@ from src.connection_scores import strength
 def scene(job):
     key, expected, *extra = job
     split = extra[0] if extra else "calibration"
-    assert split in ("calibration","test")
+    assert split in ("calibration","test","shift")
     path = ROOT/split/f"{key:04}.npz"
     if digest(path)!=expected:
         raise ValueError("Scene hash mismatch")

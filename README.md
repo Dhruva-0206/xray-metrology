@@ -1,4 +1,10 @@
-# Solder joint CT pilot
+# X-ray inspection of electronic interconnects
+
+[Revised plan](docs/revised_plan.md) · [Independent test](docs/independent_test.md) · [Distribution shift](docs/shift_evaluation.md) · [SegPCBX audit](docs/segpcbx_audit.md) · [Prior art](docs/active_prior_art.md)
+
+The frozen synthetic study is complete. Fusion reduced false alarms but did not establish fewer missed bridges than image-only verification. Adaptive acquisition and SAM 3 are proposed follow-up studies.
+
+## Original solder joint CT pilot
 
 Python 3.14 on Windows. Run from D:\UF IP in PowerShell with .\run.ps1 or run the commands in that file individually. The local environment inherits system packages to reuse installed NumPy and SciPy. For a clean CPU pilot use a fresh venv and pip install -r requirements.txt. No GPU needed.
 

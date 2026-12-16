@@ -1,7 +1,7 @@
 """Audit the independent outputs and plot paired differences without refitting."""
 import csv
 import numpy as np
-from src.independent_prepare import OUT, locked
+from src.independent_prepare import SPLIT, OUT, locked
 from src.independent_eval import TIE
 
 
@@ -55,7 +55,7 @@ def plot():
     ax.set_ylim(3.55,-.75)
     ax.margins(x=.22)
     ax.set_xlabel("Fusion minus image-only errors per 640 inspections (negative favors fusion)")
-    ax.set_title("Synthetic test   /   64 reviews",loc="left",weight="bold",pad=15)
+    ax.set_title(f"Synthetic {SPLIT}   /   64 reviews",loc="left",weight="bold",pad=15)
     ax.spines[["top","right","left"]].set_visible(False)
     ax.tick_params(axis="y",length=0)
     fig.text(.99,.98,"Paired 95% bootstrap intervals",ha="right",va="top",fontsize=9)

@@ -11,10 +11,10 @@ OUT = RUNS.parent/"calibration_v1"
 
 @torch.inference_mode()
 def main(split="calibration"):
-    assert split in ("calibration","test")
-    OUT = RUNS.parent/("independent_v1" if split=="test" else "calibration_v1")
+    assert split in ("calibration","test","shift")
+    OUT = RUNS.parent/{"test":"independent_v1","shift":"shift_v1","calibration":"calibration_v1"}[split]
     lock = json.loads((OUT/"lock.json").read_text())
-    keys = lock["calibration_keys"] if split=="calibration" else json.loads((OUT/"test_keys.json").read_text())
+    keys = lock["calibration_keys"] if split=="calibration" else json.loads((OUT/f"{split}_keys.json").read_text())
     scoring = (OUT/"templates.ready").exists()
     print(torch.__version__,torch.cuda.get_device_name(),scoring,flush=True)
     for seed in lock["seeds"]:

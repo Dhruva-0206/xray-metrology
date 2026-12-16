@@ -1,4 +1,5 @@
-"""Only independent V2 test scenes, never shift. Verify both locks first."""
+"""V2 test by default, or explicitly --shift. Verify both locks first."""
+import sys
 import csv
 import json
 import numpy as np
@@ -9,7 +10,8 @@ from src.calibration_lock import THRESHOLDS
 from src.calibration_prepare import scene
 from src.calibration_templates import prepare
 
-OUT = RUNS.parent/"independent_v1"
+SPLIT = "shift" if "--shift" in sys.argv else "test"
+OUT = RUNS.parent/("shift_v1" if SPLIT=="shift" else "independent_v1")
 SHA = "a6b461ab3a43d9658c22a9728932effb413e92d2e9420db44826f679420226d8"
 
 
@@ -21,7 +23,8 @@ def locked():
         raise ValueError("Model lock changed")
     lock = json.loads(LOCK.read_text())
     assert lock["columns"]==COLS
-    keys = sorted(k for s,_,k in layout() if s=="test")
+    keys = sorted(k for s,_,k in layout() if s==SPLIT)
+    assert set(keys).isdisjoint(k for s,_,k in layout() if s!=SPLIT)
     assert len(set(keys))==40 and set(keys).isdisjoint(lock["calibration_keys"])
     for seed in SEEDS:
         folder = RUNS/str(seed)
@@ -34,13 +37,13 @@ def locked():
 def main():
     _,_,keys = locked()
     with (ROOT/"manifest.csv").open() as f:
-        hashes = {int(r["key"]):r["sha256"] for r in csv.DictReader(f) if r["split"]=="test"}
+        hashes = {int(r["key"]):r["sha256"] for r in csv.DictReader(f) if r["split"]==SPLIT}
     assert sorted(hashes)==keys
     OUT.mkdir(exist_ok=False)
     (OUT/"lock.json").write_bytes(LOCK.read_bytes())
-    (OUT/"test_keys.json").write_text(json.dumps(keys))
+    (OUT/f"{SPLIT}_keys.json").write_text(json.dumps(keys))
     with ProcessPoolExecutor(4) as pool:
-        data = list(pool.map(scene,[(key,hashes[key],"test") for key in keys]))
+        data = list(pool.map(scene,[(key,hashes[key],SPLIT) for key in keys]))
     for j,name in enumerate(("all","withheld","fbp","centers")):
         a = np.array([d[j] for d in data])
         if j<2:

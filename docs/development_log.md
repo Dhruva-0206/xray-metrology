@@ -141,3 +141,9 @@ Ran .cpu\Scripts\python.exe -m src.log_run src.freeze (20261216T141242719029Z), 
 ## 2026-12-16 — Independent test
 
 Used .cpu\Scripts\python.exe -m src.log_run with src.independent_prepare (20261216T142745738705Z), .\gpu.ps1 independent_gpu.py for inference, src.independent_templates (20261216T142806760815Z), then the same GPU command for costs. Reused calibration kernels with explicit test paths. CPU replay src.independent_check (20261216T143103002032Z) verified 76,800 image costs and 480 sampled projection costs. Ran src.independent_eval once (20261216T143132062112Z). Audited 55 masks and metrics with src.independent_report (20261216T143138278112Z, repeated for plot layout 20261216T143159848616Z). Tests passed 96/96 (20261216T142858405909Z and 20261216T143201227636Z). [Independent results](independent_test.md). Superiority failed. Locks unchanged and shift reserved.
+
+## 2026-12-17 IST — V2 shift closure and active research planning
+
+Used the same locks and GPU kernels with an explicit --shift path, keeping independent test outputs separate. UTC run IDs for prepare 20261216T185033915646Z, templates 20261216T185100637195Z, CPU replay 20261216T185354239753Z, evaluation 20261216T185416855464Z and report 20261216T185422362201Z. Ran gpu.ps1 shift_gpu.py before and after templates. Verified 55 queues and reviewed the plot. [Shift results](shift_evaluation.md) did not satisfy superiority.
+
+Ran src.audit_segpcbx via src.log_run (20261216T185227661445Z), then measured annotation rounding and repeated sites (20261216T185307159039Z) and stored per-label deviations (20261216T185354572517Z). Reviewed the six mask overlays. [PCB9 audit](segpcbx_audit.md). Tests passed 99/99 in 20261216T185356566557Z. Completed [prior-art review](active_prior_art.md) and [revised plan](revised_plan.md). Only aggregate notes enter Git. No new model trained.

@@ -1,7 +1,7 @@
 """One locked evaluation on independent test. No fitting or cutoff selection."""
 import json
 import numpy as np
-from src.independent_prepare import OUT, locked, ARMS, SEEDS, ROOT, COLS
+from src.independent_prepare import SPLIT, OUT, locked, ARMS, SEEDS, ROOT, COLS
 from src.freeze import predict
 from src.matched_review import preference, TIE, QUOTAS
 from src.calibration_lock import outcomes
@@ -49,7 +49,7 @@ def paired(p,call,must,y,draws=5000):
 def main():
     lock, cuts, keys = locked()
     assert (OUT/"verified").exists()
-    assert json.loads((OUT/"test_keys.json").read_text())==keys
+    assert json.loads((OUT/f"{SPLIT}_keys.json").read_text())==keys
     assert not (OUT/"predictions.npz").exists()
     fbp = np.load(OUT/"fbp.npy").reshape(640,2)
     cache = dict(keys=keys)
@@ -78,7 +78,7 @@ def main():
     # All primary calls and review queues are determined before loading outcomes.
     truth = []
     for key in keys:
-        with np.load(ROOT/"test"/f"{key:04}.npz") as z:
+        with np.load(ROOT/SPLIT/f"{key:04}.npz") as z:
             assert sorted(z["bridge"].tolist())==[0,1]
             truth.extend(z["bridge"].tolist()*8)
     y = np.array(truth,bool)
