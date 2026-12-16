@@ -125,3 +125,7 @@ Ran .cpu\Scripts\python.exe -m src.log_run src.prevalence in 20261216T1341348081
 ## 2026-12-16 — Constrained specificity sweep
 
 Ran .cpu\Scripts\python.exe -m src.log_run src.specificity. Initial 20261216T134503726308Z stopped on an infeasible fit. Preserved partial outputs/specificity_v1. Added explicit infeasibility logging and exclusion of incomplete policies. Run 20261216T134536648639Z completed in outputs/specificity_v2. Ran .cpu\Scripts\python.exe -m src.log_run tests in 20261216T134538287306Z, 77 passed. [Findings](specificity.md) retain 0.50 because neither fitted baseline cap preserved held sensitivity. No reserved split used.
+
+## 2026-12-16 — Failure analysis and first FICS profiles
+
+Used .cpu\Scripts\python.exe -m src.log_run with src.fics_sample (20261216T134957718596Z), inspected scout crops, then src.fics_profiles (20261216T135059008019Z). Measured 39/44 raw profiles. Ran src.separability (20261216T135130342172Z), replaced an empty new-miss example with a corrected miss, added paired bootstrap intervals and repeated (20261216T135232979030Z). Verified both final sheets visually. Tests 20261216T135229182578Z passed 82/82. [Results and interpretation](separation.md). Local image fits merit evaluation as the primary score. No reserved synthetic split used. FICS files remain local.
