@@ -26,4 +26,4 @@ The proposed contribution is a controlled comparison of localized physical hypot
 
 ## Milestone tracking
 
-The passive benchmark and first data and literature audits are complete. The active extension is still a proposal. The next deliverables are a leakage-resistant site manifest and one-extra-view feasibility protocol. No SAM 3 training, V3 acquisition experiment or physical scanner validation has been completed.
+The passive benchmark and first data and literature audits are complete. [Pilot 1](active_pilot.md) covers spatially separated localization, an offline SAM 3 interface check, and the first one-view experiment. Checkpoint access is pending. No deployable angle advantage was established. Investigate template and update errors before scaling to learned acquisition.
