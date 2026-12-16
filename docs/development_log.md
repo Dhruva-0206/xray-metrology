@@ -1,0 +1,64 @@
+# Research development log
+
+[Project overview](project.md) · [Critical review](critical_review.md) · [Bridge protocol](bridge_protocol.md)
+
+Keep an entry for each change, including failed runs. Record date, research question, data version, exact command, environment, assumptions, controls, metrics with denominators, limitations, artifacts and next decision. Never put access tokens, private source data or restricted images in Git.
+
+## 16 December 2026 — earlier work reconstructed from saved records
+
+- Storage moved to D drive. The system CPU environment works. Windows application control blocked native CUDA PyTorch and scikit-image imports. SciPy replaced the blocked projector. Docker Desktop with D-drive disk and CUDA PyTorch 2.8 passed GPU training. [Setup and pilot](../README.md).
+- V1 CT pipeline and geometry splits, four eight-epoch CNN runs, loss choices, decision errors and model comparisons are preserved in [EXPERIMENT.md](../EXPERIMENT.md). Last pushed pilot revision 57276c9. Read the model history CSVs in outputs/*_v1. Earlier runs do not have complete console transcripts.
+- FICS transfer resumed after connection drops. WinRAR and nested CRC checks passed after Python encountered Deflate64. One exported XY slice missing. [Local audit](../outputs/fics/review.md). Access requests and data limitations are recorded in the project overview.
+- [Literature review](literature_review.md), [prior art](evidence_matrix.md), [research gap](research_gap.md), [hypotheses](hypotheses.md) and [industry review](applicability.md) motivated a shift from experimental clearance to bridge verification. No universal six-pixel tolerance was established.
+- V1 extractor audit reused frozen validation predictions. [Commands and results](measurement_results.md). The first attempt to write the report failed due to a concatenated shell argument. Corrected and verified the file. The six-pixel advantage is threshold sensitive. No V1 bridge claims.
+
+## 16 December 2026 — V2 matched scenes, first generation
+
+**Goal.** Isolate changes due to adding a bridge and quantify connectivity changes during sampling alone. No model optimization or test performance evaluation.
+
+**Commands** from the project root with D-drive cache and CPU interpreter, in order.
+
+1. `.\.cpu\Scripts\python.exe -m src.bridge_v2` — 360 files in 23.4 seconds. Refuses to overwrite the dataset. Four workers. See [generation log](../outputs/bridge_v2/generation.log).
+2. `.\.cpu\Scripts\python.exe -m src.audit_bridge_v2` — [audit](../outputs/bridge_v2/audit.json) and [sampling table](../outputs/bridge_v2/sampling.csv).
+3. `.\.cpu\Scripts\python.exe -m unittest discover -s tests -v` — [all 18 passed](../outputs/bridge_v2/tests.log).
+4. `.\.cpu\Scripts\python.exe -m src.log_run tests` — verify the persistent run logger. For future local Python runs use the same prefix followed by a project module and arguments. It stores UTC times, status, command, revision, source and manifest hashes and stdout/stderr in a unique outputs/runs directory. GPU runs and external actions require separate logging. Version result directories before repeating experiments. The logger preserves console records but does not snapshot mutable model files.
+
+**Design.** [Config](../data/synthetic_v2/config.json) and [SHA-256 manifest](../data/synthetic_v2/manifest.csv). Seed 26401. Python 3.14.2, NumPy 2.4.0, SciPy 1.17.1. The 360 scene IDs split into 200 training and 40 each validation, calibration, test and shifted-shape stress test. Each file contains an open and connected twin in shuffled order. Keep metadata, slot and scene identifiers out of prediction features. 720 clean targets, 5,760 scans, 638,469,360 bytes in NPZ files. Groups are scenes, not individual scans.
+
+**Geometry.** Prelocalized 128-square 2D superellipses. Local-axis separation ranges from 0.35 to 6.5 pixels, including a continuous band around six. The added tapered, curved neck has minimum transverse width 0.5, 1, 2, 3 or 5 pixels. Check connectivity on a separate local 16 samples/pixel grid before rendering area coverage with 8 × 8 subpixels per pixel. The fine grid uses the same geometry equations, not independent physical truth. Shift cases change orientation, shape exponent and pad shape together. No single-factor attribution for that split.
+
+**Acquisition.** 15, 30, 60 or 120 uniform views over 180 degrees. Ideal line integrals converted to transmission with scale 0.04. Detector blur sigma 0.35 or 0.95 bins assigned per scene. Poisson counts with 2,000 or 20,000 incident photons per detector bin per view. Independent count draws for twins. Fixed per-view exposure means total dose differs by view count. No fixed-dose claim. FBP uses negative log normalized counts clipped at one then divides by scale. V1 linear projection loss needs modification for this noise/blur model.
+
+**File schema.** The first axis of clean, ideal, counts and FBP is the shuffled twin index. bridge contains the matching binary truth. counts_V_F and fbp_V_F use view count V and flux F. Counts are detector by view. Angles are theta[::120//V]. centers_yx gives common seeds. gap_px is the open twin parameter and neck_px the connected twin parameter. Calibration, test and shift were checked structurally only.
+
+**Audit and findings.** All files passed hash, unique open-image, label ordering, monotonic material addition, dimensions and finite FBP checks. All 16 scans of one training scene reproduced their stored reconstructions. On clean targets at 0.5, four-neighbor connectivity disconnected 31/200 training bridges and connected 26/200 open pairs. Eight-neighbor counts were 24 and 32. Validation figures were 7/40 and 6/40 for four neighbors, 2/40 and 7/40 for eight. These are failures of the sampled representation plus rule. Avoid assigning them to AI. No V2 training.
+
+**Next decision.** Audit by neck width and gap, then compare clean vs FBP vs frozen V1 outputs on identical scans. Predefine a fixed connectivity comparator and retain the alternative as sensitivity analysis. Report conditional losses, rescues, and unresolved cases separately. Plan an independently simulated mismatch set and justify sample size before confirmatory evaluation.
+
+
+## 16 December 2026 — V2 frozen transfer and detectability
+
+[Protocol](detectability_protocol.md). Ran .\gpu.ps1 frozen_transfer.py with PyTorch 2.8 CUDA in offline Docker. Saved prediction arrays, console and checkpoint SHA-256 metadata under outputs/detectability_v1. No retraining. Scored training and validation separately. No calibration, test or shift cases read for inference or evaluation.
+
+CPU commands used .\.cpu\Scripts\python.exe -m src.log_run followed by the module below. UTC run folders in outputs/runs are the record of parameters, source hashes, exit status and console.
+- tests 062038695682Z passed. src.detectability 062042511427Z stopped because six validation FBP calls had missing seeds. Preserved calls and failure log. Initial code assumed no reviews. Updated bootstrap endpoint to error OR review, recording this post hoc change. Raw outcome counts remain separate.
+- src.detectability 062108598284Z passed. src.detectability_figures 062157892123Z passed. tests 062159623237Z passed all 20. Folder prefix 20261216T. Figures inspected. Examples are first matching validation cases, not prevalence estimates.
+
+Validation only, four neighbors, 40 scenes × 2 twins × 8 conditions. Each method has 320 true bridges and 320 open cases. Lost and recovered refer to bridges called correctly then missed or missed then corrected. Invented and cleared refer to open pairs. Transitions from missing seeds are excluded from those four columns.
+
+| Method | Miss | Alarm | Review | Lost / 224 | Recovered / 93 | Invented / 244 | Cleared / 73 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FBP | 93 | 73 | 6 | — | — | — | — |
+| Gaussian | 90 | 81 | 0 | 2 | 5 | 9 | 1 |
+| Image | 94 | 74 | 0 | 3 | 2 | 2 | 1 |
+| Boundary | 96 | 73 | 0 | 5 | 3 | 1 | 1 |
+| Projection | 86 | 75 | 0 | 1 | 8 | 3 | 1 |
+| Combined | 105 | 72 | 0 | 12 | 1 | 0 | 1 |
+
+All 12 combined losses were also connected in clean targets, across four base scenes. All three new projection-model false connections had clear clean targets, across two scenes. Thresholded connectivity changed. The result does not establish destruction of physical material. FBP misses by thickness 0.5/1/2/3/5 px were 51/39/3/0/0 of 64 each. The narrowest gap group accounted for 72/73 FBP false alarms. All six reviews occurred at 15 views and flux 2000. See summary.csv for blur, flux, gap, width, angle budget and eight-neighbor sensitivity. Paired_deltas.csv reports exploratory 10,000 paired scene resamples, seed 26402, percentile 95% intervals in percentage points. CNN 3 vs FBP bridge miss-or-review difference -3.125 pp [-5.938,-0.938]. No multiple-comparison adjustment. Do not infer superiority from this selected comparison.
+
+Limitations include known centers, shared simulation, training only on open V1 pairs, small strata and fixed exposure per view. Next check intensity cutoff sensitivity and contrast with a calibrated image-only baseline before V2 training.
+
+## Repository workflow
+
+After each major completed milestone, update this log, run relevant tests and push the reviewed source, tests and documentation to the private repository. Verify the project owner's GitHub identity as sole author and committer, omit attribution trailers, and check remote attribution after pushing. Keep datasets, model weights, generated outputs, raw logs, personal files, credentials and environments local.
