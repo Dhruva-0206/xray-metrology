@@ -27,7 +27,7 @@ def features(x):
     return np.column_stack((np.ones(len(x)), side, score, score * side))
 
 
-def calibrate(a, errors, b):
+def calibrate(a, errors, b, *, return_weights=False):
     def objective(w):
         z = a @ w
         penalty = w.copy()
@@ -37,7 +37,7 @@ def calibrate(a, errors, b):
     fit = minimize(objective, np.zeros(a.shape[1]), jac=True, method="L-BFGS-B")
     if not fit.success:
         raise RuntimeError(fit.message)
-    return expit(b @ fit.x)
+    return fit.x if return_weights else expit(b @ fit.x)
 
 
 def review(x, p, ratio, quota, tie):
