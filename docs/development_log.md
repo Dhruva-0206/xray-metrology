@@ -113,3 +113,7 @@ Started a resumable transfer of the requested UF pcb9.zip into the D-drive proje
 ## 2026-12-16 — Risk-aware inspection
 
 Added three review allocations and matched image-only controls. Ran .cpu\Scripts\python.exe -m src.log_run src.risk_audit (20261216T132716572799Z) and .cpu\Scripts\python.exe -m src.log_run tests (20261216T132755451984Z, 63 passed). Local outputs/risk_v1 contains 240 per-seed rows across two arms, three workloads and eight policies, plus masks, summaries and paired contrasts. See [protocol and findings](risk_policies.md). At 10% review the miss-first allocation averaged 5.4 fewer misses and 7.4 more false alarms with all counts versus unrestricted image ranking. Both intervals crossed zero. No policy selected. Calibration, test and shift splits remain reserved.
+
+## 2026-12-16 — Cost scenarios and grouped calibration
+
+Ran .cpu\Scripts\python.exe -m src.log_run src.cost_audit on validation. Initial run 20261216T133707854186Z (outputs/cost_v1) showed pass-queue saturation. Added a fixed pass-first comparator and repeated in 20261216T133744903440Z (outputs/cost_v2). Local CSVs hold per-seed costs, summaries and calibration diagnostics. NPZs retain folds, probabilities and input hashes. Ran .cpu\Scripts\python.exe -m src.log_run tests in 20261216T133746341697Z, 68 passed. [Results](cost_audit.md) show no incremental loss reduction from calibration at the primary workload over the best available comparator at each ratio. Reserved splits untouched.
