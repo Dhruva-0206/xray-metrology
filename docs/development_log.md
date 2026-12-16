@@ -62,3 +62,8 @@ Limitations include known centers, shared simulation, training only on open V1 p
 ## Repository workflow
 
 After each major completed milestone, update this log, run relevant tests and push the reviewed source, tests and documentation to the private repository. Verify the project owner's GitHub identity as sole author and committer, omit attribution trailers, and check remote attribution after pushing. Keep datasets, model weights, generated outputs, raw logs, personal files, credentials and environments local.
+
+## 16 December 2026 — frozen threshold sensitivity
+
+[Protocol and findings](threshold_sensitivity.md). Ran .\.cpu\Scripts\python.exe -m src.log_run src.threshold_sweep (20261216T062652765402Z) and .\.cpu\Scripts\python.exe -m src.log_run tests (20261216T062719789668Z). Both passed, 24 tests. Stored train and validation calls, selected.json and validation.csv in outputs/threshold_v1. Calls axes are acquisition, adjacency (4,8), method, threshold. Metadata columns are key, views, flux, slot, truth. Existing output folders are protected against overwrite. No weights changed. No reserved splits scored. FBP gained the most from cutoff selection, with a false-alarm tradeoff. Treat apparent bridge erasure as threshold-dependent. Next train bridge-aware baselines using V2 training only.
+Git whitespace check flagged a trailing blank line in the new test module. Removed it before commit.
