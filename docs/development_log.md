@@ -117,3 +117,7 @@ Added three review allocations and matched image-only controls. Ran .cpu\Scripts
 ## 2026-12-16 — Cost scenarios and grouped calibration
 
 Ran .cpu\Scripts\python.exe -m src.log_run src.cost_audit on validation. Initial run 20261216T133707854186Z (outputs/cost_v1) showed pass-queue saturation. Added a fixed pass-first comparator and repeated in 20261216T133744903440Z (outputs/cost_v2). Local CSVs hold per-seed costs, summaries and calibration diagnostics. NPZs retain folds, probabilities and input hashes. Ran .cpu\Scripts\python.exe -m src.log_run tests in 20261216T133746341697Z, 68 passed. [Results](cost_audit.md) show no incremental loss reduction from calibration at the primary workload over the best available comparator at each ratio. Reserved splits untouched.
+
+## 2026-12-16 — Prevalence sensitivity
+
+Ran .cpu\Scripts\python.exe -m src.log_run src.prevalence in 20261216T134134808161Z (outputs/prevalence_v1), then added flag-first and reran in 20261216T134216158016Z (outputs/prevalence_v2, 7,920 rows including balanced controls). Ran .cpu\Scripts\python.exe -m src.log_run tests in 20261216T134221986136Z, 72 passed. [Methods and results](prevalence.md) show a false-alarm burden beyond the primary review capacity at low prevalence. Reserved splits untouched.
