@@ -10,7 +10,7 @@ from src.material_bank import (ANGLES, BASE, NAMES, SCALE, backproject, controls
 from src.sensitivity_bank import saddle, contrast
 from src.shape_mix import forward, nll
 
-OUT = BASE/"outputs/neck_v1"
+OUT = BASE/"outputs/neck_v2"
 SETS = {"fit":(90000,320),"calibration":(91000,120),"nominal":(92000,160),"shift":(93000,160)}
 
 
@@ -22,20 +22,24 @@ def interrupted(lib,pars):
     v = (y-cy)*dx-(x-cx)*dy
     half = np.clip(.4*gap,.25,.75)
     cut = np.clip(half+.5-abs(u),0,1)
-    shoulder = (abs(u)>half+.5)&(abs(u)<6)&(abs(v)<4)
+    shoulder = (abs(u)>half+.5)&(abs(u)<8)&(abs(v)<10)
     out = lib.copy()
     for i in range(12):
         if i%4==0:
             continue
         removed = (lib[i]-lib[i-i%4])*cut
         out[i] -= removed
-        capacity = 1-lib[i,shoulder]
-        priority = (u[shoulder]**2+v[shoulder]**2).argsort(kind="stable")
+        zone = shoulder
+        capacity = np.clip(1-lib[i,zone].astype(float),0,1)
+        if capacity.sum()<removed.sum():
+            zone = (abs(u)>half+.5)&(abs(u)<20)&(abs(v)<24)
+            capacity = np.clip(1-lib[i,zone].astype(float),0,1)
+        priority = (u[zone]**2+v[zone]**2).argsort(kind="stable")
         amount = capacity[priority].astype(float)
         if amount.sum()<removed.sum():
             raise ValueError("No shoulder capacity")
         add = np.clip(removed.sum()-(amount.cumsum()-amount),0,amount)
-        out[i,shoulder] += add[np.argsort(priority)]
+        out[i,zone] += add[np.argsort(priority)]
     return out
 
 
@@ -107,12 +111,17 @@ def extract(job):
             for k,(im,raw) in enumerate(zip(images,counts))]
 
 
-def main():
+def main(resume=False):
     import torch
     net = network()
-    OUT.mkdir(exist_ok=False)
+    OUT.mkdir(exist_ok=resume)
     with ProcessPoolExecutor(4) as pool,torch.inference_mode():
         for group,(first,size) in SETS.items():
+            if resume and (OUT/f"{group}.npz").exists():
+                from src.neck_score import data
+                data(group)
+                print("Reused complete bank",group,flush=True)
+                continue
             rows = []
             for start in range(0,size,10):
                 jobs = []
@@ -127,4 +136,5 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    import sys
+    main(sys.argv[1:]==["--resume"])

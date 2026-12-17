@@ -232,3 +232,7 @@ Protocol f1f75fa. Bank 20261217T135614779586Z and frozen scoring 20261217T135727
 
 Organized the README around research questions, the frozen evaluation, matched controls and separate physical evidence. Preserved the early pilot in pilot_archive.md. Added the research notebook index, aggregate results, local figures and an arithmetic check. Update the main README at critical milestones or by explicit request. Routine runs belong here. Link the Word research report when complete.
 Verification run 20261217T184537935099Z passed. Regenerated the three figures and ran tools/check_results.py with site packages disabled.
+
+## 2026-12-18 — Connectivity-aware detection and hard negatives
+
+Protocol fbee0fc. Capacity failures 20261217T185051041461Z and 20261217T185111456229Z are described in the study. Training and calibration 20261217T185257821793Z. Bank completion 20261217T185333047917Z. Locked scoring 20261217T185410929934Z and live replay 20261217T185412556527Z. Figure 20261217T185520012496Z. Final tests 20261217T185520720199Z passed 182/182. [Study and limitations](neck_study.md).

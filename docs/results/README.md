@@ -38,3 +38,7 @@ The policy label `initial_15` is the frozen detector. `adaptive_stop95` means a 
 | [pcb-depth.csv](pcb-depth.csv) | Edge retention from each reference index to an aligned offset. Correlation is recorded for the same-plane export check only. |
 
 The physical tables describe localization and stability. The simulation's bridge labels do not apply to these rows.
+
+## Interrupted-neck development
+
+[Summary](neck-summary.csv) · [Paired changes](neck-contrasts.csv) · [Strata](neck-strata.csv). See the [study](../neck_study.md) for definitions. Locked operating points and descriptive ROC comparisons are separate.

@@ -1,0 +1,13 @@
+{
+  "target": 0.8,
+  "old_threshold": 0.46954309423565055,
+  "thresholds": {
+    "frozen": 0.5882738843488778,
+    "base": 0.6027276857586142,
+    "topology": 0.6508330441073993,
+    "hard": 0.5176128735241498,
+    "combined": 0.44619178181737007
+  },
+  "model_hash": "127505b933869cbe27edd965b13f2f304b054232c0d42092c2eb9576c16dc3a2",
+  "calibration_hash": "0bb4d4ae435d00937cf13093fe440acb909e388d5e48671ad044655eb40abd6f"
+}

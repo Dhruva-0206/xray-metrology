@@ -36,3 +36,7 @@ Use the [project overview](../README.md) for the current claims and the [aggrega
 [Development log](development_log.md) · [Research roadmap](revised_plan.md) · [Aggregate results](results/README.md) · [Source](../src/) · [Tests](../tests/)
 
 The thesis-style Word report will be linked from the main README when complete. The development log is the chronological record for routine changes.
+
+## 07 · Connectivity-aware development
+
+[Central-cut protocol](neck_protocol.md) · [Hard-negative study](neck_study.md) · [Model lock](neck_lock.json)
