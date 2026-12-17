@@ -42,3 +42,5 @@ Seed 17061 plus geometry ID determines shape. IDs 0–447 train, 448–511 valid
 Projection arrays are detector by view. Every geometry has 30 or 60 evenly spaced angles over [0,180), detector Gaussian sigma 0 or 0.9 bins and independent additive Gaussian SD 0.15 or 0.8 in unit-pixel line sums. These are stylized parallel-beam scans. Each projection_j and fbp_j corresponds to row j of settings. The manifest includes fixed baseline estimates for all splits. Reserve test rows until final scoring.
 
 Validation only, 64 geometries with 512 paired scans. Both methods returned 512 measurements. Continuous-reference MAE and signed bias in pixels were 0.327 and -0.013 for FBP, 0.303 and +0.126 for Gaussian after FBP. Raster MAE was 0.227 and 0.268 respectively. Report both references and account for repeated scans per geometry. No pass/fail claim follows from mean error alone.
+
+[SAM 3 visual prompt study](docs/sam3_visual.md) compares one, three and five positive exemplars with a matched text control on PCB9.

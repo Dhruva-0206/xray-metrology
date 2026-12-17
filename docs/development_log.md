@@ -167,3 +167,7 @@ Logged UTC runs on D via src.log_run. interpret_bank 20261216T192610972069Z, int
 ## 2026-12-17 — Pretrained SAM 3 zero-shot run
 
 Authenticated download to D. Resumed interrupted ranges at chunk 375, verified full digest. GPU dependencies packed to a local tar and unpacked into RAM. Offline CUDA probe returned no detections. Normalized empty native-size mask arrays, checked nonempty dimensions. CPU hash verification 20261217T081244558937Z, tests 20261217T081248365714Z (118 passed). Ran sam3_gpu.ps1 and src.sam3_compare 20261217T081632130341Z. Verified 336 tiles and inspected the overlay. [Report](sam3_zero_shot.md). No matched detections on the fixed text prompt. No weights, account information or board data in Git.
+
+## 2026-12-17 — SAM 3 visual prompts
+
+Offline sam3_gpu.ps1 -Visual on D. Fixed support strip, four prompt conditions, 192 tiles, visual.log in outputs/localize_v1. Verified the support overlay and inspected the final sheet. Tests 20261217T085015600517Z and 20261217T085505391450Z passed 121/121. src.sam3_visual_score 20261217T085815629437Z checked manifest identity, prompt coverage and mask matching. src.sam3_visual_errors 20261217T085822285475Z mapped unmatched centers to component labels. [Report](sam3_visual.md). Only local caches contain masks and images.
