@@ -1,4 +1,4 @@
-param([switch]$Probe,[switch]$Visual,[switch]$Negative)
+param([switch]$Probe,[switch]$Visual,[switch]$Negative,[switch]$Strip)
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
 $env:TEMP=$env:TMP=Join-Path $root '.cache'
@@ -16,11 +16,12 @@ if ($Visual) {
     $module="src.sam3_visual"
     $argsForModel=@()
 }
-if ($Negative) {
+if ($Negative -or $Strip) {
     if ($Probe -or $Visual) {throw "Choose one mode"}
     $module="src.sam3_negative"
     $argsForModel=@()
 }
+if ($Strip) { $argsForModel=@("--strip") }
 docker --context desktop-linux run --rm --network none --gpus all --shm-size 512m `
   --mount "type=bind,source=$root\src,target=/project/src,readonly" `
   --mount "type=bind,source=$root\pcb9.zip,target=/project/pcb9.zip,readonly" `

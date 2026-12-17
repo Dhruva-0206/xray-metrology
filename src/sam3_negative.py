@@ -51,12 +51,13 @@ def prompts(proc,im,boxes):
     return ready
 
 
-def main():
+def main(strip_only=False):
     import torch
     from transformers import Sam3Model,Sam3Processor
     cache = BASE/".cache/sam3"
     proc = Sam3Processor.from_pretrained(cache,local_files_only=True)
     net = Sam3Model.from_pretrained(cache,local_files_only=True).to("cuda").eval()
+    regions = {"strip":(736,992,864,1632)} if strip_only else REGIONS
     DEST.mkdir(exist_ok=True)
     with zipfile.ZipFile(BASE/"pcb9.zip") as z,torch.inference_mode():
         a = json.loads(z.read("annotations/coco_annotation_pcb9.json"))
@@ -67,9 +68,12 @@ def main():
         d = ImageDraw.Draw(preview)
         for j,b in enumerate(boxes):
             d.rectangle([4*v for v in b],outline="cyan" if j<10 else "orange",width=2)
-        preview.save(DEST/"library.png")
+        if strip_only:
+            configs = {k:v for k,v in configs.items() if k.endswith("_k1_n0")}
+        else:
+            preview.save(DEST/"library.png")
         print("Sets",SETS,"negatives",NEG,flush=True)
-        for group,window in REGIONS.items():
+        for group,window in regions.items():
             for r in a["images"]:
                 roi = layer(z,r).crop(window)
                 padded = np.pad(np.asarray(roi),32,mode="reflect")
@@ -107,4 +111,5 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    import sys
+    main("--strip" in sys.argv)

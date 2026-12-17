@@ -50,3 +50,5 @@ Validation only, 64 geometries with 512 paired scans. Both methods returned 512 
 [PCB9 hybrid segmentation and apparent gap evaluation](docs/hybrid.md)
 
 [PCB9 depth-dependent boundary errors and classifier ablation](docs/depth.md)
+
+[Uncertainty-aware gap correction and review](docs/correction.md)

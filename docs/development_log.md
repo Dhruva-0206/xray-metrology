@@ -183,3 +183,7 @@ Reused the three cached one-shot orders. Ran src.hybrid 20261217T100133369751Z a
 ## 2026-12-17 — Depth and feature ablation
 
 Initial run 20261217T100611339076Z. Standardized paired CSV columns across layers. Tests 20261217T100658361747Z passed 133/133. Final src.depth run 20261217T100702229681Z reproduced 24 baseline rows. Checked paired counts and all eight variants. [Study and interpretation](depth.md).
+
+## 2026-12-17 — Measurement correction and selective review
+
+Offline sam3_gpu.ps1 -Strip completed six images and 30 tiles, peak GPU allocation 5250 MiB. Tests 20261217T101202797460Z passed 138/138. src.correction 20261217T101304437956Z used 305 development edges. Checked per-image coverage, constant control and review tradeoffs. [Results and reproducibility](correction.md).

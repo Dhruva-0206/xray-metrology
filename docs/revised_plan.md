@@ -37,3 +37,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Hybrid evaluation](hybrid.md) completed on PCB9. Independent clearance validation remains open.
 
 [Depth analysis and feature ablation](depth.md) completed. Retain intensity-only selection as a control and evaluate refinement reliability on fresh regions.
+
+[Correction pilot](correction.md) completed on a separate PCB9 strip. Investigate layer-4 coverage and validate uncertainty rankings before acquisition decisions.
