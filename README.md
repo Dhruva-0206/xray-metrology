@@ -251,7 +251,7 @@ python -m src.unseen_plot
 python -m unittest discover -s tests -v
 ```
 
-The latest recorded suite passed **190 tests**. The [same-machine replay](docs/physical_validation.md) checked 17 artifacts from the V3 and physical studies. This replay predates the equal-material extension. Complete experimental runs also need local checkpoints, historical fitting banks and authorized datasets. The [replay manifest](docs/replay_manifest.json) records checksums and environment details.
+The latest recorded suite passed **203 tests**. The [same-machine replay](docs/physical_validation.md) checked 17 artifacts from the V3 and physical studies. This replay predates the equal-material extension. Complete experimental runs also need local checkpoints, historical fitting banks and authorized datasets. The [replay manifest](docs/replay_manifest.json) records checksums and environment details.
 
 ### Repository guide
 
@@ -266,8 +266,12 @@ The latest recorded suite passed **190 tests**. The [same-machine replay](docs/p
 
 ## Next experiments
 
-The [equal-photon experiment](docs/photon_study.md) found no clear weighted-loss advantage for ten new adaptive angles over ten independent repeat exposures. A threshold-only comparison will test how much of the observed effect can be achieved with the original measurements. Both questions precede a new methodology freeze and independent evaluation. The existing holdouts remain retired.
+The [threshold study](docs/threshold_study.md) and [connectivity study](docs/connect_study.md) are complete. A confirmatory holdout is now running for a connectivity classifier trained on varied interruption shapes with randomised projector and beam physics. It covers nine conditions, including an independently written projector, fan-beam geometry, beam hardening with scatter, joint-centre error, and two settings outside the training range. The [protocol](docs/final_protocol.md) and [model lock](docs/final_lock.json) were committed before any test scene was generated. Development results are not reported as findings until that test is scored.
 
 **Long-form research report** · A thesis-style Word document is planned. The research notebook contains the current detailed record.
+
+## License
+
+Code and documentation written for this project are released under the [MIT License](LICENSE). Third-party datasets and images used in the physical studies, including FICS PCB and SegPCBX, are not redistributed here and remain under their original terms.
 
 <!-- Link the completed Word report here. Refresh the overview at critical milestones or on explicit request. -->
