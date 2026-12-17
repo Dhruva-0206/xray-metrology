@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse-view X-ray inspection of solder bridges: interactive results</title>
+<meta name="description" content="Interactive companion to a simulation study of sparse-view X-ray CT inspection of solder bridges. Explore locked test scenes, detector decisions and stress conditions.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#explorer">Skip to the scene explorer</a>
+
+<header class="masthead">
+  <h1>Sparse-view X-ray inspection of solder bridges</h1>
+  <p class="byline">Dhruva Somen Chakrabarty · Simulation study, December 2026</p>
+  <nav class="links" aria-label="Project links">
+    <a href="https://github.com/Dhruva-0206/xray-metrology">Code and full record</a>
+    <a href="https://github.com/Dhruva-0206/xray-metrology/blob/main/docs/final_study.md">Confirmatory study</a>
+    <a href="https://github.com/Dhruva-0206/xray-metrology/blob/main/docs/final_protocol.md">Protocol</a>
+  </nav>
+</header>
+
+<main>
+<section class="lede" aria-labelledby="summary">
+  <h2 id="summary">Summary</h2>
+  <p>A thin solder bridge between two joints is a short circuit. A hairline crack through a joint neck is the opposite problem: the joints look connected but are not. With only 15 X-ray views, both are hard to see.</p>
+  <p>Earlier detectors in this project mostly judged where material sat, not whether it formed a continuous path. A classifier that reads small patches of the raw and enhanced reconstruction, trained on varied break shapes with randomised scanner physics, changed that. On fresh test scenes it called <strong>25.2 percentage points fewer</strong> unseen break shapes bridges than the locked detector (95% interval 23.2 to 27.2), while keeping the same sensitivity to real bridges (+1.1 points, interval −0.4 to +2.6).</p>
+  <p class="note">Everything here is a two-dimensional simulation with known joint positions. The test protocol, models and decision cutoffs were committed before any test scene was generated. Numbers on this page are read from that single scoring run.</p>
+</section>
+
+<section id="explorer" aria-labelledby="explorer-title">
+  <h2 id="explorer-title">Figure 1. One test scene, seven versions</h2>
+  <p>Each scene comes in matched versions that contain exactly the same amount of solder. Only the arrangement differs: a bridge, a thinned bridge, an open pair, or a bridge broken by a crack. The staircase crack and void chain never appeared in training. Pick a version and compare what the scanner records with what each detector concludes.</p>
+
+  <form class="controls" id="controls" aria-describedby="controls-help">
+    <p id="controls-help" class="visually-hidden">Changing any control updates the images and decisions below.</p>
+    <label>Condition
+      <select name="condition" id="condition">
+        <option value="standard">Standard simulator</option>
+        <option value="fan">Fan beam</option>
+        <option value="physics">Beam hardening and scatter</option>
+      </select>
+    </label>
+    <label>Scene
+      <select name="scene" id="scene">
+        <option value="0">Scene A</option>
+        <option value="37">Scene B</option>
+        <option value="74">Scene C</option>
+        <option value="111">Scene D</option>
+      </select>
+    </label>
+    <label>Photons per detector bin
+      <select name="flux" id="flux">
+        <option value="2000">2,000 (low dose)</option>
+        <option value="20000" selected>20,000</option>
+      </select>
+    </label>
+    <fieldset class="variants">
+      <legend>Version</legend>
+      <div id="variant-list" class="variant-list">
+        <label><input type="radio" name="variant" value="bridge" checked> Bridge</label>
+        <label><input type="radio" name="variant" value="shaved"> Thinned bridge</label>
+        <label><input type="radio" name="variant" value="open"> Open pair</label>
+        <label><input type="radio" name="variant" value="central"> Central cut</label>
+        <label><input type="radio" name="variant" value="varied_a_local"> Random cut</label>
+        <label><input type="radio" name="variant" value="stepped_local"> Staircase crack <span class="tag">unseen</span></label>
+        <label><input type="radio" name="variant" value="beaded_local"> Void chain <span class="tag">unseen</span></label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="panels" id="panels">
+    <figure class="panel">
+      <img id="img-truth" src="img/standard-0-bridge-truth.png" width="64" height="64" alt="Ground truth attenuation map of a bridged joint pair">
+      <div class="neck"><img class="zoom" id="zoom-truth" src="img/standard-0-bridge-truth-zoom.png" width="16" height="16" alt="Magnified neck region of the ground truth"><span>Neck close-up</span></div>
+      <figcaption><b>Ground truth.</b> The simulated part.</figcaption>
+    </figure>
+    <figure class="panel">
+      <img id="img-fbp" src="img/standard-0-bridge-20000-fbp.png" width="64" height="64" alt="Filtered backprojection from 15 views">
+      <div class="neck"><img class="zoom" id="zoom-fbp" src="img/standard-0-bridge-20000-fbp-zoom.png" width="16" height="16" alt="Magnified neck region of the filtered backprojection"><span>Neck close-up</span></div>
+      <figcaption><b>Raw reconstruction.</b> Filtered backprojection from 15 noisy views.</figcaption>
+    </figure>
+    <figure class="panel">
+      <img id="img-cnn" src="img/standard-0-bridge-20000-cnn.png" width="64" height="64" alt="Reconstruction after the denoising network">
+      <div class="neck"><img class="zoom" id="zoom-cnn" src="img/standard-0-bridge-20000-cnn-zoom.png" width="16" height="16" alt="Magnified neck region after denoising"><span>Neck close-up</span></div>
+      <figcaption><b>Enhanced.</b> After the denoising network. Cleaner, but hairline cracks fade.</figcaption>
+    </figure>
+    <figure class="panel panel-sino">
+      <img id="img-sino" src="img/standard-0-bridge-20000-sino.png" width="88" height="15" alt="Sinogram of the 15 measured views">
+      <figcaption><b>Measurements.</b> The 15 projections, one row per angle.</figcaption>
+    </figure>
+  </div>
+
+  <div class="verdict" aria-live="polite">
+    <p class="truth-line" id="truth-line">Truth: <strong>connected</strong> (bridge).</p>
+    <table class="decisions">
+      <caption class="visually-hidden">Decisions for the selected case</caption>
+      <thead><tr><th scope="col">Detector</th><th scope="col">Score</th><th scope="col">Locked cutoff</th><th scope="col">Decision</th></tr></thead>
+      <tbody id="decisions">
+        <tr><th scope="row">Patch classifier (new)</th><td colspan="3">Enable JavaScript to see decisions.</td></tr>
+        <tr><th scope="row">Locked feature detector</th><td colspan="3"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">Scenes A to D are fixed test indices (1, 38, 75 and 112 of 150), chosen before any score was read. Mistakes are shown as they occurred. Cutoffs were set on separate calibration scenes for each condition, at 80% sensitivity to connected pairs.</p>
+</section>
+
+<section aria-labelledby="tradeoff-title">
+  <h2 id="tradeoff-title">Figure 2. What a stricter or looser cutoff costs</h2>
+  <p>Any detector can call fewer cracks bridges by raising its cutoff, but it will then miss more real bridges. A fair comparison holds sensitivity fixed. Move the slider to choose how many connected pairs must be caught, and read the share of unseen cracks each detector still calls a bridge.</p>
+  <div class="controls compact">
+    <label>Condition
+      <select id="curve-condition">
+        <option value="pooled">All nine conditions (average)</option>
+      </select>
+    </label>
+    <label class="slider">Sensitivity to connected pairs: <output id="target-out" for="target">80%</output>
+      <input type="range" id="target" min="0" max="48" step="1" value="30" aria-describedby="target-help">
+    </label>
+    <p id="target-help" class="visually-hidden">Sets the fraction of connected pairs that must be detected.</p>
+  </div>
+  <figure class="chart">
+    <div id="curve" class="chart-box" role="img" aria-label="False alarms on unseen cracks against sensitivity, for the new and locked detectors"><noscript><p class="note">This chart is drawn with JavaScript. At 80% sensitivity, averaged over nine conditions, the new classifier calls 31.0% of unseen cracks bridges and the locked detector 57.6%.</p></noscript></div>
+    <figcaption id="curve-readout">At 80% sensitivity, averaged over nine conditions.</figcaption>
+  </figure>
+  <p class="caption">Operating points are computed on the test scenes themselves, so this figure is descriptive. The confirmatory comparison uses cutoffs fixed in advance on calibration scenes (Figure 3).</p>
+</section>
+
+<section aria-labelledby="stress-title">
+  <h2 id="stress-title">Figure 3. Nine test conditions</h2>
+  <p>The classifier was tested under conditions it was not built on: a projector written independently of the training simulator, divergent fan-beam rays, a polychromatic beam with scatter, errors in the joint positions, and two settings deliberately outside the training range.</p>
+  <figure class="chart">
+    <div id="dumbbell" class="chart-box" role="img" aria-label="Unseen cracks called bridges in each condition, new classifier and locked detector"><noscript><p class="note">This chart is drawn with JavaScript. The table below holds the same numbers.</p></noscript></div>
+    <figcaption>Share of unseen cracks called bridges at locked cutoffs. Each row is one condition, 150 test scenes.</figcaption>
+  </figure>
+  <details class="table-view" open>
+    <summary>Table view</summary>
+    <div class="table-scroll">
+    <table class="results">
+      <thead>
+        <tr><th scope="col">Condition</th><th scope="col">New classifier (%)</th><th scope="col">Locked detector (%)</th><th scope="col">Change, points [95% CI]</th><th scope="col">Sensitivity change</th><th scope="col">Open-pair alarm change</th></tr>
+      </thead>
+      <tbody>
+<!-- results:start -->
+<tr><th scope="row">Standard</th><td>23.2</td><td>46.2</td><td>−23.0 [−29.3, −16.7]</td><td>+3.8</td><td>+2.3</td></tr>
+<tr><th scope="row">Shifted geometry</th><td>35.0</td><td>60.0</td><td>−25.0 [−31.4, −18.3]</td><td>+0.5</td><td>+6.7</td></tr>
+<tr><th scope="row">Independent projector</th><td>23.8</td><td>49.7</td><td>−25.9 [−32.2, −19.5]</td><td>+5.7</td><td>+3.0</td></tr>
+<tr><th scope="row">Fan beam</th><td>22.3</td><td>54.8</td><td>−32.4 [−38.9, −25.7]</td><td>+0.5</td><td>+1.7</td></tr>
+<tr><th scope="row">Fan beam, close source</th><td>19.2</td><td>59.4</td><td>−40.2 [−45.8, −34.2]</td><td>−5.0</td><td>−1.7</td></tr>
+<tr><th scope="row">Hardening and scatter</th><td>37.2</td><td>60.4</td><td>−23.2 [−29.2, −16.8]</td><td>+3.2</td><td>0.0</td></tr>
+<tr><th scope="row">Strong hardening and scatter</th><td>65.6</td><td>73.9</td><td>−8.3 [−12.8, −3.8]</td><td>+2.0</td><td>−2.7</td></tr>
+<tr><th scope="row">Centre error 0.5 px</th><td>28.6</td><td>53.5</td><td>−24.9 [−31.3, −18.5]</td><td>+2.5</td><td>+6.3</td></tr>
+<tr><th scope="row">Fan, physics and centre error</th><td>33.7</td><td>57.3</td><td>−23.7 [−29.8, −17.4]</td><td>−3.2</td><td>−1.0</td></tr>
+<!-- results:end -->
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+
+<section aria-labelledby="limits-title">
+  <h2 id="limits-title">What this does not show</h2>
+  <ul class="limits">
+    <li>The scenes are two-dimensional simulations. No real scanner, board or electrical test was involved.</li>
+    <li>The joint positions are given to every detector. Only small position errors (0.5 px) were tested.</li>
+    <li>The gain shrank to 8.3 points under the strongest beam physics, where every detector, including the ideal observer, degraded.</li>
+    <li>False alarms on clearly open pairs rose slightly, by 1.6 points on average and by about 6 points under shifted geometry and position error.</li>
+    <li>Each scanner condition needs its own calibration. A single cutoff carried across conditions changed sensitivity by up to 25 points.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="method-title">
+  <h2 id="method-title">Method in brief</h2>
+  <p>Joint pairs are drawn on an 8× sub-pixel lattice and projected at 15 angles with Poisson noise at 2,000 or 20,000 photons. Every break keeps exactly the bridge's amount of material, moved beside the opening, so a detector cannot succeed by measuring mass. The new classifier is a small convolutional network on 33 × 81 patches aligned with the two joint centres, using the filtered backprojection and the denoised image as two channels. It was trained on 3,000 scenes with a randomly chosen projector, source distance, X-ray spectrum, scatter and position error.</p>
+  <p>The comparison detectors are the project's earlier 47-feature model (locked, unchanged), the same model refitted on the new training scenes, and the original V3 detector. Intervals come from 5,000 paired bootstrap draws over test scenes.</p>
+</section>
+</main>
+
+<footer class="colophon">
+  <p>Code and text under the MIT License. Model lock SHA-256 <code>5e34d53d…8c8061e32b5</code>. This page has no trackers, no external fonts and no third-party scripts.</p>
+</footer>
+
+<script src="data/demo.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
