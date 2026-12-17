@@ -1,0 +1,17 @@
+{
+  "target": 0.8,
+  "neck_policy": "2a7428786ee80b1bec719512eaab85927fbaf452663dbcea3fafa7d2c34e92ee",
+  "cutoffs": {
+    "patch": 0.19384300708770752,
+    "combined": 0.4648676557700084,
+    "refit": 0.4832536593069258,
+    "v3": 0.5791850857175421
+  },
+  "calibration_scores": "1120d77a2977f58337b591f38c91c6378721f11612c6c08c5770980b8f4e11a4",
+  "files": {
+    "cnn_seed0.pt": "ee64c3be38a6ba4f4b274f76c71f511eee2b11402d69412b6406d2eec3a711b0",
+    "cnn_seed1.pt": "2ba78fe633128dc173e024dec689b21d2449f9c319aafca29601c7f72988be0f",
+    "cnn_seed2.pt": "19d508f486fd5725a3477d6675e88df0d096e846dfac7c24ee09b6801560d21e",
+    "refit.joblib": "3ce331967bad46772de34965b7e150c50f1d71c317fcd077e660bff2c2907c22"
+  }
+}
