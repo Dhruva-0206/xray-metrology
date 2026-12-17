@@ -36,6 +36,14 @@ A separate experiment exposed a more fundamental limitation. When a simulated br
 
 [Study protocol](docs/final_v3_protocol.md) · [Independent evaluation](docs/final_v3.md) · [Equal-material controls](docs/material_controls.md) · [Critical review](docs/final_referee_review.md)
 
+### Key findings
+
+| Question | Answer on fresh, locked-protocol test scenes |
+|---|---|
+| Do 25 views beat 15? | **No.** With a cost-calibrated threshold, 15 views beat 25 adaptively chosen views: loss −0.032 [−0.056, −0.008]. The apparent benefit of extra views was a threshold effect worth about ten times any angle or photon effect. Miss reduction is bought with lower specificity. [Study](docs/threshold_study.md) |
+| Why are interrupted bridges called connected? | The 15 views carry far more bridge-versus-cut information than earlier detectors used. The denoising network discards part of it. [Study](docs/connect_study.md) |
+| Can a detector recover that information? | **Partly.** A classifier on raw and enhanced reconstruction patches more than halved nominal central-cut false alarms (52.5% → 24.5%), −18.5 points pooled [−22.9, −14.3], at unchanged sensitivity. Transfer to new slit shapes was not confirmed: −3.1 [−6.5, +0.4]. [Study](docs/connect_study.md) |
+
 > **Scope.** Bridge labels come from the synthetic generator. FICS and SegPCBX supply physical X-ray images for separate localization and measurement studies. Electrical continuity on manufactured boards remains unverified.
 
 ## Research questions
