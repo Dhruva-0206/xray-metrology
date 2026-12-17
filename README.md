@@ -2,7 +2,13 @@
 
 [Revised plan](docs/revised_plan.md) · [Independent test](docs/independent_test.md) · [Distribution shift](docs/shift_evaluation.md) · [SegPCBX audit](docs/segpcbx_audit.md) · [Prior art](docs/active_prior_art.md)
 
-The frozen synthetic study is complete. Fusion reduced false alarms but did not establish fewer missed bridges than image-only verification. [Active inspection pilot](docs/active_pilot.md) reports the one-view feasibility experiment, PCB9 localization baseline and [SAM 3 zero-shot follow-up](docs/sam3_zero_shot.md).
+The frozen V2 synthetic study is complete. Fusion reduced false alarms but did not establish fewer missed bridges than image-only verification. [Active inspection pilot](docs/active_pilot.md) reports the one-view feasibility experiment, PCB9 localization baseline and [SAM 3 zero-shot follow-up](docs/sam3_zero_shot.md).
+
+## Final V3 evidence and paper review
+
+[Internal referee report](docs/final_referee_review.md) · [Novelty reassessment](docs/final_novelty.md) · [Independent synthetic holdout](docs/final_v3.md) · [Physical studies and replay audit](docs/physical_validation.md)
+
+The frozen method uses 15 views. Its pooled cost comparison against adaptive 95% stopping was inconclusive. The physical studies evaluate localization and measurement stability. Independent real bridge labels remain unavailable.
 
 ## Original solder joint CT pilot
 

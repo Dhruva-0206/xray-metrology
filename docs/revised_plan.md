@@ -55,3 +55,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Final V3 holdout](final_v3.md) closed. The primary cost contrast was inconclusive. Retire keys 70000–70399 and 71000–71399. Keep future physical validation separate.
 
 [Physical image studies and same-machine V3 replay](physical_validation.md) completed. Independent physical bridge labels and scanner correspondence remain unresolved.
+
+[Final referee review](final_referee_review.md) and [novelty update](final_novelty.md) distinguish the original active-inspection hypothesis from the frozen benchmark. Preserve retired holdouts and separate physical feasibility from synthetic defect outcomes.
