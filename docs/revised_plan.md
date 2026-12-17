@@ -31,3 +31,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Localization and background study](localization_study.md) found sensitivity to gap and exterior errors with few decision changes from angle reselection. Test current-view scoring robustness before learning a scheduler.
 
 [Fresh 15-view interpretation study](interpretation.md) evaluated boosted evidence models and error-aware review. Preserve keys 20000–20479 as development only. Next compare nuisance-aware training against the simpler boosted controls.
+
+[Negative prompts and robustness](sam3_negative_results.md) evaluated three orders and six locked confidence cutoffs. Negative via and pad boxes suppressed true matches along with false positives. Keep fixed-cutoff controls and obtain independent regions before further selection.

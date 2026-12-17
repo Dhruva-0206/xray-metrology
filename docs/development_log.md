@@ -171,3 +171,7 @@ Authenticated download to D. Resumed interrupted ranges at chunk 375, verified f
 ## 2026-12-17 — SAM 3 visual prompts
 
 Offline sam3_gpu.ps1 -Visual on D. Fixed support strip, four prompt conditions, 192 tiles, visual.log in outputs/localize_v1. Verified the support overlay and inspected the final sheet. Tests 20261217T085015600517Z and 20261217T085505391450Z passed 121/121. src.sam3_visual_score 20261217T085815629437Z checked manifest identity, prompt coverage and mask matching. src.sam3_visual_errors 20261217T085822285475Z mapped unmatched centers to component labels. [Report](sam3_visual.md). Only local caches contain masks and images.
+
+## 2026-12-17 — SAM 3 robustness and confidence optimization
+
+Ran sam3_gpu.ps1 -Negative offline and checked library.png. Three positive exemplar orders × three shot counts × two negative settings on 72 tuning and 192 query tiles. Tests 20261217T094728007166Z passed 125/125. Tuned with src.sam3_negative_score --tune (20261217T095006329936Z), committed protocol 9b11b15 before scoring query labels and verified threshold SHA-256. Query run 20261217T095613543163Z and paired audit src.sam3_negative_report 20261217T095629927219Z passed. Reviewed chart and all 12 summaries. [Findings](sam3_negative_results.md). No model training or new board data.
