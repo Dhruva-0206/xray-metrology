@@ -43,3 +43,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Layer 4 recovery and review ranking](recovery.md) completed on development data. Keep both risk controls and verify compact-array behavior on independent pitches and via arrays.
 
 [Sequential controller study](adaptive.md) compared uniform, random, static and adaptive scanning. Angle superiority remains unsupported. Validate stopping under shift before escalating scheduler complexity.
+
+[Stopping stress test](stopping.md) completed. Preserve both raw and scaled controls. Investigate full-scan misses before confirmatory work.

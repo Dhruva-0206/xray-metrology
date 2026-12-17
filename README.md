@@ -56,3 +56,5 @@ Validation only, 64 geometries with 512 paired scans. Both methods returned 512 
 [Layer 4 recovery and spatial review validation](docs/recovery.md)
 
 [Sequential X-ray acquisition and matched scanning budgets](docs/adaptive.md)
+
+[Adaptive stopping, confidence calibration and geometry shift](docs/stopping.md)

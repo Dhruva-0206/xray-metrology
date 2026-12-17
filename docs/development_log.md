@@ -195,3 +195,7 @@ Initial recovery run 20261217T125836376969Z. Added per-site peak, overlap and cl
 ## 2026-12-17 — Sequential acquisition controller
 
 Bank 20261217T130212065656Z generated 320 development scenes. Replay 20261217T130308290702Z logged 13 trajectories per case. Initial score 20261217T130359184328Z. Added online stopping callback. Tests 20261217T130439557561Z passed 145/145. Final scoring 20261217T130446089173Z. Verified first-crossing decisions against 25-view calls for every policy. [Methods and results](adaptive.md).
+
+## 2026-12-17 — Confidence calibration and stopping robustness
+
+Generated disjoint banks 20261217T131004421824Z. Locked temperatures 20261217T131114737971Z before evaluation 20261217T131146323810Z. Added callback parity and early miss reporting without changing calibration. Tests 20261217T131230050797Z passed 150/150. Final score 20261217T131234080470Z verified all 7,680 scaled 95% stopping traces. [Protocol and results](stopping.md).
