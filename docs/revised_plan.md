@@ -45,3 +45,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Sequential controller study](adaptive.md) compared uniform, random, static and adaptive scanning. Angle superiority remains unsupported. Validate stopping under shift before escalating scheduler complexity.
 
 [Stopping stress test](stopping.md) completed. Preserve both raw and scaled controls. Investigate full-scan misses before confirmatory work.
+
+[Full-scan sensitivity study](sensitivity.md) completed. Revalidate earlier checkpoints before combining the improved readout with stopping. Retain the frozen comparator and track thin bridges and alarm rates under shift.

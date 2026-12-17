@@ -58,3 +58,5 @@ Validation only, 64 geometries with 512 paired scans. Both methods returned 512 
 [Sequential X-ray acquisition and matched scanning budgets](docs/adaptive.md)
 
 [Adaptive stopping, confidence calibration and geometry shift](docs/stopping.md)
+
+[False-negative diagnosis and 25-view sensitivity](docs/sensitivity.md)

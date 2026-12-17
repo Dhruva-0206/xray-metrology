@@ -199,3 +199,7 @@ Bank 20261217T130212065656Z generated 320 development scenes. Replay 20261217T13
 ## 2026-12-17 — Confidence calibration and stopping robustness
 
 Generated disjoint banks 20261217T131004421824Z. Locked temperatures 20261217T131114737971Z before evaluation 20261217T131146323810Z. Added callback parity and early miss reporting without changing calibration. Tests 20261217T131230050797Z passed 150/150. Final score 20261217T131234080470Z verified all 7,680 scaled 95% stopping traces. [Protocol and results](stopping.md).
+
+## 2026-12-17 — Bridge sensitivity and missed defects
+
+Feature bank 20261217T131546724129Z and historical diagnosis 20261217T131614840418Z. Policy locked 20261217T131722358787Z. Tests 20261217T131742992335Z passed 155/155. Evaluation 20261217T131812144773Z checked locked thresholds, matched alarm rates, ablations and width strata. [Study and limitations](sensitivity.md).
