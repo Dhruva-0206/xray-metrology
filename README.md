@@ -46,3 +46,5 @@ Validation only, 64 geometries with 512 paired scans. Both methods returned 512 
 [SAM 3 visual prompt study](docs/sam3_visual.md) compares one, three and five positive exemplars with a matched text control on PCB9.
 
 [Negative prompts and confidence transfer](docs/sam3_negative_results.md) reports paired PCB9 results over three exemplar orders.
+
+[PCB9 hybrid segmentation and apparent gap evaluation](docs/hybrid.md)

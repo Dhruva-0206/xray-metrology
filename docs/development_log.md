@@ -175,3 +175,7 @@ Offline sam3_gpu.ps1 -Visual on D. Fixed support strip, four prompt conditions, 
 ## 2026-12-17 — SAM 3 robustness and confidence optimization
 
 Ran sam3_gpu.ps1 -Negative offline and checked library.png. Three positive exemplar orders × three shot counts × two negative settings on 72 tuning and 192 query tiles. Tests 20261217T094728007166Z passed 125/125. Tuned with src.sam3_negative_score --tune (20261217T095006329936Z), committed protocol 9b11b15 before scoring query labels and verified threshold SHA-256. Query run 20261217T095613543163Z and paired audit src.sam3_negative_report 20261217T095629927219Z passed. Reviewed chart and all 12 summaries. [Findings](sam3_negative_results.md). No model training or new board data.
+
+## 2026-12-17 — Hybrid segmentation and gap evaluation
+
+Reused the three cached one-shot orders. Ran src.hybrid 20261217T100133369751Z and verified the disk baseline, seven summaries and paired layer differences. Tests 20261217T100211181509Z passed 129/129. [Protocol, outputs and limitations](hybrid.md).
