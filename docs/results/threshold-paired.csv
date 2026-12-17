@@ -1,0 +1,16 @@
+contrast,domain,a,b,delta,lo,hi
+primary,nominal,scout_recalibrated,adaptive_recalibrated,0.02125,-0.005,0.045625
+primary,shift,scout_recalibrated,adaptive_recalibrated,-0.085,-0.12689062499999998,-0.044375
+primary,pooled,scout_recalibrated,adaptive_recalibrated,-0.031875,-0.055625,-0.008429687500000112
+rule,nominal,scout_recalibrated,scout_locked,-0.17875,-0.247515625,-0.10998437500000023
+rule,shift,scout_recalibrated,scout_locked,-0.45,-0.54,-0.364375
+rule,pooled,scout_recalibrated,scout_locked,-0.314375,-0.3681328125,-0.2584375
+practical,nominal,scout_recalibrated,adaptive_locked,-0.191875,-0.265,-0.120625
+practical,shift,scout_recalibrated,adaptive_locked,-0.395,-0.47876562500000003,-0.315625
+practical,pooled,scout_recalibrated,adaptive_locked,-0.2934375,-0.35031249999999997,-0.2396875
+photons,nominal,concentrated_recalibrated,scout_recalibrated,0.018125,-0.0025,0.0375
+photons,shift,concentrated_recalibrated,scout_recalibrated,-0.021875,-0.05625,0.01125
+photons,pooled,concentrated_recalibrated,scout_recalibrated,-0.001875,-0.021570312499999997,0.0178125
+angles,nominal,adaptive_recalibrated,repeat_recalibrated,-0.08125,-0.109375,-0.05125
+angles,shift,adaptive_recalibrated,repeat_recalibrated,0.0375,-0.00125,0.079375
+angles,pooled,adaptive_recalibrated,repeat_recalibrated,-0.021875,-0.04625,0.003445312499999889

@@ -50,3 +50,7 @@ The physical tables describe localization and stability. The simulation's bridge
 ## Equal photon budgets
 
 [Summary](photon-summary.csv) · [Paired intervals](photon-paired.csv). Differences subtract the named comparator from adaptive. Scout only uses less incident fluence. See the [study](../photon_study.md).
+
+## Threshold-only decisions
+
+[Summary](threshold-summary.csv) · [Paired contrasts](threshold-paired.csv). Rows give arm, decision rule (locked V3 cutoff or calibration-fitted cost cutoff), domain and flux. Contrasts subtract B from A as labelled. `thin` counts half-pixel bridges. See the [study](../threshold_study.md).

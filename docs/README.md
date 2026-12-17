@@ -46,3 +46,7 @@ The thesis-style Word report will be linked from the main README when complete. 
 ## 08 · Equal photon budgets
 
 [Protocol](photon_protocol.md) · [Adaptive angles versus repeat exposures](photon_study.md)
+
+## 09 · Threshold-only decisions
+
+[Protocol](threshold_protocol.md) · [Calibration lock](threshold_lock.json) · [Threshold versus added measurements](threshold_study.md)

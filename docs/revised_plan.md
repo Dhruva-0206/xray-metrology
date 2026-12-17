@@ -65,3 +65,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Unseen interruption study](unseen_study.md) complete. Retire 100000–100149 and 101000–101149. Carry the locked hard-negative and combined models forward without selecting a winner here. Next compare matched total photon budgets.
 
 [Equal-photon evaluation](photon_study.md) complete. Retire 110000–110159 and 111000–111159. Next compare threshold-only changes against additional measurements on fresh scenes.
+
+[Threshold-only study](threshold_study.md) complete. A calibration-fitted cost cutoff on the original 15 views beat recalibrated 25 adaptive views, −0.032 [−0.056, −0.008], at the price of lower specificity. Retire keys 120000–122399. Next test whether a projection-domain connectivity statistic reduces cut false alarms at locked sensitivity.

@@ -248,3 +248,7 @@ Linked the locked training and no-retraining studies with their figures. The sta
 ## 2026-12-18 — Equal incident photon budgets
 
 Protocol 960701f. Fresh banks 20261217T191221191299Z. Tests 20261217T191308512100Z passed 190/190. Paired scoring 20261217T191412312892Z. The primary adaptive versus repeat contrast was inconclusive. [Report](photon_study.md).
+
+## 2026-12-18 — Threshold-only decisions versus added measurements
+
+Combined roadmap steps 4–6. Protocol and code bd06f4e. Calibration bank 20261217T193057810815Z. Cutoff lock 20261217T193245076376Z (SHA-256 0dbb84bce98feab2b026a0e9b094cf36bf144997a47d376119a888fe47c01bae), committed in 61df318 before test generation. Test bank 20261217T193251287520Z. Single scoring run 20261217T193629720039Z. Tests 20261217T193734293092Z passed. Primary recalibrated scout minus recalibrated adaptive −0.0319 [−0.0556, −0.0084], meeting the 0.05 non-inferiority margin and superiority. Specificity fell to 49.4% nominal and 66.0% shifted. Extended tools/check_results.py to verify the photon and threshold tables. [Report](threshold_study.md).

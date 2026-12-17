@@ -63,6 +63,33 @@ def main():
                     (r["group"],r["reference"],r["metric"])==("pooled","frozen",metric))
         check(isclose(change*n,count) and isclose(change,float(pair["mean"])),metric)
     print("Locked training and transfer comparisons verified")
+    photon = {(r["domain"],r["arm"]):r for r in rows("photon-summary") if r["flux"]=="all"}
+    for (group,arm),r in photon.items():
+        check(isclose((5*int(r["misses"])+int(r["alarms"]))/int(r["cases"]),float(r["loss"])),"photon "+arm)
+    for r in rows("photon-paired"):
+        if r["domain"]!="pooled":
+            delta = float(photon[r["domain"],"adaptive"]["loss"])-float(photon[r["domain"],r["control"]]["loss"])
+            check(isclose(delta,float(r["delta"]),abs_tol=1e-12),"photon contrast")
+    repeat = next(r for r in rows("photon-paired") if (r["domain"],r["control"])==("pooled","repeat"))
+    check(float(repeat["lo"])<0<float(repeat["hi"]),"photon primary")
+    print("Photon adaptive minus repeat",round(float(repeat["delta"]),5))
+    summary = {(r["domain"],r["arm"],r["rule"]):r for r in rows("threshold-summary") if r["flux"]=="all"}
+    check(len(summary)==16,"threshold inventory")
+    for r in summary.values():
+        m,a = int(r["misses"]),int(r["alarms"])
+        check(int(r["cases"])==1600 and isclose((5*m+a)/1600,float(r["loss"])) and
+              isclose(1-m/800,float(r["sensitivity"])) and isclose(1-a/800,float(r["specificity"])),"threshold row")
+    pairs = {(r["contrast"],r["domain"]):r for r in rows("threshold-paired")}
+    def loss(group,label):
+        arm,rule = label.rsplit("_",1)
+        return float(summary[group,arm,rule]["loss"])
+    for (name,group),r in pairs.items():
+        groups = ("nominal","shift") if group=="pooled" else (group,)
+        delta = sum(loss(g,r["a"])-loss(g,r["b"]) for g in groups)/len(groups)
+        check(isclose(delta,float(r["delta"]),abs_tol=1e-12),name)
+    primary = pairs["primary","pooled"]
+    check(float(primary["hi"])<0<.05,"threshold primary")
+    print("Threshold-only minus adaptive",round(float(primary["delta"]),5),"upper",round(float(primary["hi"]),5))
     filtered = [r for r in rows("pcb-spatial") if r["model"]=="intensity"]
     check([sum(int(r[k]) for r in filtered) for k in ("labels","tp","pred","matched","refs")]
           ==[422,387,595,535,618],"PCB9")
