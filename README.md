@@ -15,6 +15,7 @@
   <a href="#method">Method</a> ·
   <a href="#results">Results</a> ·
   <a href="#controls">Controls</a> ·
+  <a href="#transfer">Transfer</a> ·
   <a href="#physical">Real images</a> ·
   <a href="#reproduce">Reproduce</a> ·
   <a href="docs/README.md">Research notebook</a>
@@ -31,7 +32,7 @@ A thin connection between adjacent solder joints can disappear during reconstruc
 
 This project studies that decision for a prelocalized pair in a two-dimensional CT simulation. A residual convolutional network enhances the reconstruction. A classifier combines the shape of the gap with evidence from the measured projections. On **800 previously unseen geometries**, a fixed 15-view detector achieved **79.0% sensitivity** and **87.25% specificity**. Its estimated inspection cost was lower than that of adaptive scanning with a 95% confidence stop, but the paired interval included zero.
 
-A separate experiment exposed a more fundamental limitation. When a simulated bridge was cut and its material redistributed beside the opening, the detector still reported a connection in **644 of 960 cases**. The location of material matters, yet the detector often fails to resolve a small break in the connection.
+A separate experiment exposed a more fundamental limitation. When a simulated bridge was cut and its material redistributed beside the opening, the detector still reported a connection in **644 of 960 cases**. A follow-up detector trained on interrupted bridges reduced false alarms on unfamiliar breaks, but it also missed more connected pairs. The [transfer study](#transfer) quantifies this tradeoff.
 
 [Study protocol](docs/final_v3_protocol.md) · [Independent evaluation](docs/final_v3.md) · [Equal-material controls](docs/material_controls.md) · [Critical review](docs/final_referee_review.md)
 
@@ -145,6 +146,42 @@ A secondary ideal-observer analysis found that some failures occurred even when 
 
 [Control protocol](docs/material_protocol.md) · [Generator](src/material_bank.py) · [Analysis and limitations](docs/material_controls.md) · [Paired score comparisons](docs/results/material-contrasts.csv)
 
+<a id="transfer"></a>
+## Can a detector learn to recognize a break?
+
+The central-cut failure motivated two changes. First, a new image feature measures the strongest continuous path through the reconstructed gap. A path is only as strong as its weakest pixel. Second, the detector compares measured counts against templates of both intact and interrupted connections. Together these changes extend the feature set from 26 to 47. Hard-negative training adds interrupted examples that look connected but have no continuous path on the simulation grid.
+
+### Training and calibration
+
+Four boosted classifiers separated the effects of the new features and hard negatives. The study used 320 fitting scenes, 120 calibration scenes and 320 evaluation scenes. Every detector received the same 15 projections. Thresholds targeted 80% sensitivity on calibration data. The original V3 holdout stayed closed.
+
+![False alarms for disconnected cuts at equal observed sensitivity, alongside performance at locked calibration thresholds](docs/figures/neck.png)
+
+*Figure 4. The left panel uses evaluation labels for a descriptive comparison at 80% sensitivity. The right panel applies locked calibration thresholds. Only the latter measures transfer of the operating point.*
+
+With locked thresholds, the combined model flagged **293 of 640** central cuts, down from **380** for recalibrated V3. The paired reduction was 13.59 percentage points (95% interval 9.06–18.28). Sensitivity increased from 70.94% to 75.86%, while false alarms on ordinary opens increased from 6.56% to 11.09%.
+
+[Training protocol](docs/neck_protocol.md) · [Feature design and ablations](docs/neck_study.md) · [Model lock](docs/neck_lock.json) · [Results](docs/results/neck-summary.csv)
+
+### Transfer to unfamiliar interruptions
+
+A second experiment used the saved detectors and cutoffs on **300 new geometries and 9,000 scans**. Each included two photon levels, five familiar configurations and ten controlled variants. The primary comparison covered 4,800 disconnected cases with offset, oblique, wavy or double cuts. The material removed from each slit was restored locally or on the flanks. The centered width control was excluded from the primary endpoint.
+
+![False alarms on four unseen slit geometries and a centered reference, comparing recalibrated V3 with the combined model](docs/figures/unseen.png)
+
+*Figure 5. Each example shows the same simulated joint geometry. Rates average both material redistribution strategies. Parent gaps were restricted to 1.5–6.5 pixels so the slits fit between the joint bodies.*
+
+| Locked detector | False alarms on unseen cuts | Sensitivity on connected pairs | Intact score higher than cut |
+|---|---:|---:|---:|
+| Original V3 cutoff | 74.83% | 80.75% | 67.57% |
+| Recalibrated V3, primary comparator | 71.17% | 77.25% | 67.57% |
+| Hard negatives only | 66.02% | 75.25% | 71.40% |
+| New features and hard negatives | 67.31% | 74.67% | 73.34% |
+
+The combined detector produced **185 fewer false alarms and 31 additional misses** than recalibrated V3. The pooled false-alarm reduction was 3.85 percentage points (95% interval 1.40–6.23). The shifted-domain interval included zero. Even a narrower centered slit caused frequent errors. The results leave open whether the detector can distinguish unfamiliar interruptions reliably enough to justify replacing the frozen baseline.
+
+[Transfer protocol](docs/unseen_protocol.md) · [No-retraining evaluation](docs/unseen_study.md) · [Paired intervals](docs/results/unseen-paired.csv) · [Live inference](src/neck_live.py)
+
 <a id="physical"></a>
 ## Physical X-ray studies
 
@@ -168,7 +205,8 @@ SAM 3 was evaluated separately using text, visual examples and negative prompts.
 | [V1 · Clearance metrology](docs/measurement_results.md) | How much error comes from the measurement algorithm? Linear interpolation reduced CNN 1 clearance errors from 48 to 3 in the pilot. These were separate joints with positive gaps. |
 | [V2 · Bridge verification](docs/independent_test.md) | Does projection evidence improve decisions under a review limit? Fusion reduced alarms but increased automatic misses. The primary criterion failed. |
 | [V3 · Acquisition](docs/final_v3.md) | When does the decision benefit justify another projection? The frozen 15-view policy was competitive, with a clear sensitivity tradeoff under shift. |
-| [Equal-material stress test](docs/material_controls.md) | Would a narrow break still trigger a bridge call? The observed failure motivates explicit interrupted-neck controls. |
+| [Equal-material stress test](docs/material_controls.md) | Would a narrow break still trigger a bridge call? The observed failure motivated explicit interrupted-neck controls. |
+| [Connectivity and transfer](docs/unseen_study.md) | How much of the training gain survives a change in slit geometry? The combined detector reduced false alarms on average but lost sensitivity. |
 
 ## Interpretation and related work
 
@@ -191,7 +229,7 @@ From the repository root, the following command uses only Python's standard libr
 python tools/check_results.py
 ```
 
-It checks the arithmetic for all 66 policy–domain rows, primary contrast, selected subgroups and material controls. The bootstrap distributions and model predictions require the original experiment inputs.
+It checks the arithmetic for all 66 policy–domain rows, primary contrast, selected subgroups, material controls and both interrupted-bridge studies. The bootstrap distributions and model predictions require the original experiment inputs.
 
 ### Regenerate the figures and run tests
 
@@ -200,10 +238,12 @@ The recorded environment used Python 3.14.2 on Windows. Use a dedicated environm
 ```bash
 python -m pip install -r requirements-active.txt
 python -m src.readme_figures
+python -m src.neck_plot
+python -m src.unseen_plot
 python -m unittest discover -s tests -v
 ```
 
-The latest recorded suite passed **176 tests**. The [same-machine replay](docs/physical_validation.md) checked 17 artifacts from the V3 and physical studies. This replay predates the equal-material extension. Complete experimental runs also need local checkpoints, historical fitting banks and authorized datasets. The [replay manifest](docs/replay_manifest.json) records checksums and environment details.
+The latest recorded suite passed **186 tests**. The [same-machine replay](docs/physical_validation.md) checked 17 artifacts from the V3 and physical studies. This replay predates the equal-material extension. Complete experimental runs also need local checkpoints, historical fitting banks and authorized datasets. The [replay manifest](docs/replay_manifest.json) records checksums and environment details.
 
 ### Repository guide
 
@@ -211,14 +251,14 @@ The latest recorded suite passed **176 tests**. The [same-machine replay](docs/p
 |---|---|
 | [Research notebook](docs/README.md) | Topic index, protocols, results and reviews |
 | [Aggregate results](docs/results/README.md) | Downloadable CSV evidence and field definitions |
-| [Figures](docs/figures/) | Three reproducible illustrations used above |
+| [Figures](docs/figures/) | Five reproducible illustrations used above |
 | [Source guide](src/README.md) · [Tests](tests/) | Simulation, acquisition, measurement and validation code |
 | [Development log](docs/development_log.md) | Run identifiers, checks and methodological changes |
 | [Research roadmap](docs/revised_plan.md) | Original questions, decisions and remaining experiments |
 
 ## Next experiments
 
-The immediate question is whether explicit interrupted-bridge hypotheses can reduce false alarms at matched sensitivity. Subsequent experiments will test unseen interruption shapes, equal-photon acquisition budgets and threshold-only controls before freezing any revised detector on fresh scenes. The existing holdouts remain retired.
+The next comparison holds total incident photons constant while changing the angles at which they are spent. A threshold-only comparison will test how much of the observed effect can be achieved with the original measurements. Both questions precede a new methodology freeze and independent evaluation. The existing holdouts remain retired.
 
 **Long-form research report** · A thesis-style Word document is planned. The research notebook contains the current detailed record.
 

@@ -240,3 +240,7 @@ Protocol fbee0fc. Capacity failures 20261217T185051041461Z and 20261217T18511145
 ## 2026-12-18 — Unseen interruptions without retraining
 
 Protocol 0e259ef. Bank 20261217T185932643014Z. Tests 20261217T190048655037Z passed 186/186. Locked scoring 20261217T190141483795Z included 180 live traces. Figure 20261217T190151726267Z inspected. Saved policy and bundle hashes matched before and after. [Results](unseen_study.md).
+
+## 2026-12-18 — README milestone
+
+Linked the locked training and no-retraining studies with their figures. The standard-library checker verifies the two central-cut counts and paired changes on unfamiliar interruptions. The original V3 decision stands.

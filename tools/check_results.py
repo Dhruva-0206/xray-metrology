@@ -48,6 +48,21 @@ def main():
                 (r["group"],r["a"],r["b"],r["metric"])==("pooled","cut","open","call_delta"))
     check(isclose(change,float(pair["mean"])),"cut versus open")
     print("Cut minus open false-alarm rate",format(change,".3%"))
+    central = {r["method"]:r for r in rows("neck-summary")
+               if r["group"]=="pooled" and r["mode"]=="locked"}
+    transfer = {r["method"]:r for r in rows("unseen-summary") if r["group"]=="pooled"}
+    for name,cuts in (("frozen",380),("combined",293)):
+        check(isclose(float(central[name]["cut"])*640,cuts),"central cut")
+        check(central[name]["threshold"]==transfer[name]["threshold"],"fixed threshold")
+        r = transfer[name]
+        mean = sum(float(r[k]) for k in ("offset","oblique","wave","double"))/4
+        check(isclose(mean,float(r["unseen"])),"unseen mixture")
+    for metric,n,count in (("unseen",4800,-185),("sensitivity",1200,-31)):
+        change = float(transfer["combined"][metric])-float(transfer["frozen"][metric])
+        pair = next(r for r in rows("unseen-paired") if
+                    (r["group"],r["reference"],r["metric"])==("pooled","frozen",metric))
+        check(isclose(change*n,count) and isclose(change,float(pair["mean"])),metric)
+    print("Locked training and transfer comparisons verified")
     filtered = [r for r in rows("pcb-spatial") if r["model"]=="intensity"]
     check([sum(int(r[k]) for r in filtered) for k in ("labels","tp","pred","matched","refs")]
           ==[422,387,595,535,618],"PCB9")
