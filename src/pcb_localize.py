@@ -41,19 +41,26 @@ def classical(im):
 def load_sam():
     import torch
     from transformers import Sam3Model,Sam3Processor
-    cache = BASE/".cache/hf"
+    cache = BASE/".cache/sam3"
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    processor = Sam3Processor.from_pretrained("facebook/sam3",cache_dir=cache)
-    model = Sam3Model.from_pretrained("facebook/sam3",cache_dir=cache).to(device).eval()
+    processor = Sam3Processor.from_pretrained(cache,local_files_only=True)
+    model = Sam3Model.from_pretrained(cache,local_files_only=True).to(device).eval()
+    print("Loaded SAM 3",torch.__version__,device,flush=True)
 
     @torch.inference_mode()
     def infer(im):
         rgb = Image.fromarray(np.clip((np.asarray(im,dtype=float)-55)*3,0,255).astype("uint8")).convert("RGB")
         inputs = processor(images=rgb,text="solder ball",return_tensors="pt").to(device)
-        output = model(**inputs)
+        with torch.autocast("cuda",dtype=torch.bfloat16,enabled=device=="cuda"):
+            output = model(**inputs)
         batch = processor.post_process_instance_segmentation(
             output,threshold=.5,mask_threshold=.5,target_sizes=inputs["original_sizes"].tolist())
-        return batch[0]["masks"].detach().cpu().numpy()
+        masks = batch[0]["masks"]
+        if len(masks)==0:
+            return np.empty((0,im.height,im.width),dtype=bool)
+        if tuple(masks.shape[1:])!=(im.height,im.width):
+            raise ValueError("Unexpected mask resolution")
+        return masks.bool().cpu().numpy()
     return infer
 
 
@@ -72,7 +79,14 @@ def main():
     import sys
     sam = "--sam3" in sys.argv
     model = load_sam() if sam else classical
+    if sam and "--probe" in sys.argv:
+        with zipfile.ZipFile(BASE/"pcb9.zip") as z:
+            pic = Image.open(io.BytesIO(z.read("layer_images/pcb9_layer1_top1092.png"))).convert("L")
+            print("Probe masks",model(pic.crop((960,992,1152,1184))).shape)
+        return
     dest = OUT/("sam3" if sam else "classical")
+    if sam:
+        print("Probe masks",model(Image.new("L",(SIZE,SIZE))).shape,flush=True)
     dest.mkdir(parents=True,exist_ok=False)
     rows, manifest = [],[]
     sheet = Image.new("RGB",(6*256,512))
@@ -107,6 +121,7 @@ def main():
                             ImageDraw.Draw(canvas).polygon([(u-l,v-t) for u,v in zip(poly[::2],poly[1::2])],fill=1)
                         yy,xx = np.nonzero(canvas)
                         gt.append((cx,cy,set((yy*4096+xx).tolist())))
+                print("Image",r["id"],region,"predictions",len(pred),flush=True)
                 pairs,matrix = evaluate(gt,pred)
                 rows.append(dict(image=r["id"],region=region,labels=len(gt),pred=len(pred),tp=len(pairs),
                                  fp=len(pred)-len(pairs),fn=len(gt)-len(pairs),

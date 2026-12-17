@@ -2,7 +2,7 @@
 
 [Revised plan](docs/revised_plan.md) · [Independent test](docs/independent_test.md) · [Distribution shift](docs/shift_evaluation.md) · [SegPCBX audit](docs/segpcbx_audit.md) · [Prior art](docs/active_prior_art.md)
 
-The frozen synthetic study is complete. Fusion reduced false alarms but did not establish fewer missed bridges than image-only verification. [Active inspection pilot](docs/active_pilot.md) reports the one-view feasibility experiment, PCB9 localization baseline and SAM 3 access status.
+The frozen synthetic study is complete. Fusion reduced false alarms but did not establish fewer missed bridges than image-only verification. [Active inspection pilot](docs/active_pilot.md) reports the one-view feasibility experiment, PCB9 localization baseline and [SAM 3 zero-shot follow-up](docs/sam3_zero_shot.md).
 
 ## Original solder joint CT pilot
 

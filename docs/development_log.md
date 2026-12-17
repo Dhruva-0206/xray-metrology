@@ -163,3 +163,7 @@ Logged CPU runs via src.log_run (UTC). First localization_study 20261216T1919178
 ## 2026-12-17 — Fresh 15-view ML development
 
 Logged UTC runs on D via src.log_run. interpret_bank 20261216T192610972069Z, interpret_features 20261216T192700414589Z, interpret_score 20261216T192825245140Z, post hoc interpret_controls 20261216T192909225972Z, interpret_plot 20261216T192942859394Z, tests 20261216T192943767747Z, interpret_export 20261216T193021438539Z, final tests 20261216T193023749494Z (116 passed). Inspected figure, verified all three model outputs after local reload. [Study](interpretation.md). Basic boosting showed promise. Explicit uncertainty did not consistently reduce loss. Original holdouts untouched.
+
+## 2026-12-17 — Pretrained SAM 3 zero-shot run
+
+Authenticated download to D. Resumed interrupted ranges at chunk 375, verified full digest. GPU dependencies packed to a local tar and unpacked into RAM. Offline CUDA probe returned no detections. Normalized empty native-size mask arrays, checked nonempty dimensions. CPU hash verification 20261217T081244558937Z, tests 20261217T081248365714Z (118 passed). Ran sam3_gpu.ps1 and src.sam3_compare 20261217T081632130341Z. Verified 336 tiles and inspected the overlay. [Report](sam3_zero_shot.md). No matched detections on the fixed text prompt. No weights, account information or board data in Git.
