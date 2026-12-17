@@ -63,3 +63,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Connectivity-aware development](neck_study.md) completed. Preserve the combined candidate and earlier baseline for unseen interruption geometries. Do not tune on the 92000 and 93000 evaluation blocks.
 
 [Unseen interruption study](unseen_study.md) complete. Retire 100000–100149 and 101000–101149. Carry the locked hard-negative and combined models forward without selecting a winner here. Next compare matched total photon budgets.
+
+[Equal-photon evaluation](photon_study.md) complete. Retire 110000–110159 and 111000–111159. Next compare threshold-only changes against additional measurements on fresh scenes.

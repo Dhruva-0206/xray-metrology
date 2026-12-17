@@ -42,3 +42,7 @@ The thesis-style Word report will be linked from the main README when complete. 
 [Central-cut protocol](neck_protocol.md) · [Hard-negative study](neck_study.md) · [Model lock](neck_lock.json)
 
 [Unseen geometry protocol](unseen_protocol.md) · [Transfer evaluation](unseen_study.md)
+
+## 08 · Equal photon budgets
+
+[Protocol](photon_protocol.md) · [Adaptive angles versus repeat exposures](photon_study.md)

@@ -244,3 +244,7 @@ Protocol 0e259ef. Bank 20261217T185932643014Z. Tests 20261217T190048655037Z pass
 ## 2026-12-18 — README milestone
 
 Linked the locked training and no-retraining studies with their figures. The standard-library checker verifies the two central-cut counts and paired changes on unfamiliar interruptions. The original V3 decision stands.
+
+## 2026-12-18 — Equal incident photon budgets
+
+Protocol 960701f. Fresh banks 20261217T191221191299Z. Tests 20261217T191308512100Z passed 190/190. Paired scoring 20261217T191412312892Z. The primary adaptive versus repeat contrast was inconclusive. [Report](photon_study.md).

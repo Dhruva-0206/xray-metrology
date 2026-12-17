@@ -46,3 +46,7 @@ The physical tables describe localization and stability. The simulation's bridge
 ## Transfer to new interruption shapes
 
 [Summary](unseen-summary.csv) · [Paired contrasts](unseen-paired.csv) · [Subgroups](unseen-strata.csv). See the [no-retraining study](../unseen_study.md). Absolute rows report the combined model alone. Other contrasts subtract the named comparator.
+
+## Equal photon budgets
+
+[Summary](photon-summary.csv) · [Paired intervals](photon-paired.csv). Differences subtract the named comparator from adaptive. Scout only uses less incident fluence. See the [study](../photon_study.md).
