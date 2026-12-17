@@ -1,0 +1,38 @@
+# Research notebook
+
+Use the [project overview](../README.md) for the current claims and the [aggregate tables](results/README.md) to check the numbers. Earlier notes preserve decisions as they were made. A proposal in a historical note may have been superseded.
+
+## Reading paths
+
+| Question | Start here | Evidence |
+|---|---|---|
+| What is the primary result? | [Frozen protocol](final_v3_protocol.md) | [Holdout](final_v3.md) · [Selection record](acquisition_selection.json) |
+| Does the model recognize a broken bridge? | [Control design](material_protocol.md) | [Equal-material experiment](material_controls.md) |
+| What was measured on real boards? | [PCB9 archive](segpcbx_audit.md) | [Physical validation](physical_validation.md) · [Replay checksums](replay_manifest.json) |
+| What is original and what remains open? | [Referee report](final_referee_review.md) | [Novelty update](final_novelty.md) · [Next steps](revised_plan.md) |
+
+## 01 · Question and prior work
+
+[Original project](project.md) · [Pilot record](../EXPERIMENT.md) · [Pilot setup](pilot_archive.md) · [Critical review](critical_review.md) · [Literature review](literature_review.md) · [Evidence matrix](evidence_matrix.md) · [Research gap](research_gap.md) · [Applicability](applicability.md) · [Active inspection precedents](active_prior_art.md) · [Hypotheses](hypotheses.md)
+
+## 02 · Reconstruction, geometry and verification
+
+[Measurement audit](measurement_results.md) · [Bridge protocol](bridge_protocol.md) · [CNN training](bridge_training.md) · [Detectability protocol](detectability_protocol.md) · [Ideal observer](ideal_observer.md) · [Projection review](projection_review.md) · [Matched review](matched_review.md) · [Fitted geometry](fitted_geometry.md) · [Robustness](robustness.md)
+
+## 03 · V2 inspection decisions
+
+[Risk policies](risk_policies.md) · [Cost audit](cost_audit.md) · [Prevalence](prevalence.md) · [Specificity](specificity.md) · [Failure analysis](failure_analysis.md) · [Feature separation](separation.md) · [Refinement](refinement.md) · [Threshold sensitivity](threshold_sensitivity.md) · [Method freeze](method_freeze.md) · [Model hashes](frozen_v1.json) · [Calibration](calibration.md) · [Calibration lock](calibrated_v1.json) · [Independent test](independent_test.md) · [Shift](shift_evaluation.md)
+
+## 04 · Real-image localization and measurement
+
+[SAM 3 text prompts](sam3_zero_shot.md) · [Visual prompts](sam3_visual.md) · [Negative-prompt protocol](sam3_negative_protocol.md) · [Exemplar robustness](sam3_negative_results.md) · [Hybrid segmentation](hybrid.md) · [Depth and ablation](depth.md) · [Gap correction](correction.md) · [Layer 4 recovery](recovery.md) · [Extended validation](physical_validation.md)
+
+## 05 · V3 sequential inspection
+
+[First pilot](active_pilot.md) · [Shape mixtures](shape_mix.md) · [Horizon](horizon.md) · [Localization uncertainty](localization_study.md) · [Evidence interpretation](interpretation.md) · [Angle policies](adaptive.md) · [Stopping and calibration](stopping.md) · [Defect sensitivity](sensitivity.md) · [Integration](integrated.md) · [Acquisition costs](acquisition_cost.md) · [Final V3](final_v3.md)
+
+## 06 · Project records
+
+[Development log](development_log.md) · [Research roadmap](revised_plan.md) · [Aggregate results](results/README.md) · [Source](../src/) · [Tests](../tests/)
+
+The thesis-style Word report will be linked from the main README when complete. The development log is the chronological record for routine changes.

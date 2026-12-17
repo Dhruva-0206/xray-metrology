@@ -227,3 +227,8 @@ Reviewed through ea023a8. Checked primary loss arithmetic against archived aggre
 ## 2026-12-17 — Equal-material controls and shortcut analysis
 
 Protocol f1f75fa. Bank 20261217T135614779586Z and frozen scoring 20261217T135727725345Z passed all 60 live checks. Post hoc ideal-observer bound and figure 20261217T135822179825Z. Test run 20261217T135907054316Z incorrectly expected exact L1 conservation after subpixel averaging. Corrected that test to an upper bound, preserving exact integrated mass checks and all experimental outputs. Final tests 20261217T135929341682Z passed 176/176. [Results and caveats](material_controls.md).
+
+## 2026-12-18 — Research overview and navigation
+
+Organized the README around research questions, the frozen evaluation, matched controls and separate physical evidence. Preserved the early pilot in pilot_archive.md. Added the research notebook index, aggregate results, local figures and an arithmetic check. Update the main README at critical milestones or by explicit request. Routine runs belong here. Link the Word research report when complete.
+Verification run 20261217T184537935099Z passed. Regenerated the three figures and ran tools/check_results.py with site packages disabled.

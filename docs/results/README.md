@@ -1,0 +1,40 @@
+# Aggregate results
+
+[Overview](../../README.md) · [Research notebook](../README.md) · [Arithmetic check](../../tools/check_results.py) · [Figure code](../../src/readme_figures.py)
+
+These tables are snapshots of the recorded experiments. They contain aggregate results only. No raw scans, per-case masks or learned weights are included. Treat repeated views, flux levels and depth slices as correlated observations.
+
+## V3 synthetic holdout
+
+[Protocol](../final_v3_protocol.md) · [Analysis](../final_v3.md)
+
+| Table | Unit and interpretation |
+|---|---|
+| [v3-summary.csv](v3-summary.csv) | One domain and policy per row. Each row covers 800 bridges and 800 opens. Misses and alarms are counts. Views and loss are means per case. |
+| [v3-strata.csv](v3-strata.csv) | Counts by simulated neck width in pixels or photons per bin per view. Each field partitions the same cases. Never add the two partitions together. |
+| [v3-intervals.csv](v3-intervals.csv) | Point estimates and 95% whole-scene bootstrap limits. Rates are fractions. |
+| [v3-paired.csv](v3-paired.csv) | Frozen 15-view result minus the listed control. Negative cost favors the fixed scan. |
+
+The policy label `initial_15` is the frozen detector. `adaptive_stop95` means a stop at 95% confidence or a cap at 25 views. `static` ranks angles once. `uniform` splits wide angular gaps. `random0` is one seeded sequence per case. AUC measures ranking. Brier score is mean squared probability error. ECE uses ten equal-width probability bins.
+
+## Equal-material stress test
+
+[Protocol](../material_protocol.md) · [Analysis](../material_controls.md)
+
+| Table | Unit and interpretation |
+|---|---|
+| [material-rates.csv](material-rates.csv) | Positive calls per configuration. Pooled rows combine both domains. A positive call is an error on open, cut and flank cases. |
+| [material-contrasts.csv](material-contrasts.csv) | Paired differences A minus B, or within-pair probability of ranking A above B with half credit for ties. The log-sum is the scalar projection diagnostic. |
+| [material-strata.csv](material-strata.csv) | Positive-call counts by width, photon flux or parent gap. Gap codes 0–3 divide at 1.5, 4 and 5.5 pixels. |
+
+## Physical images
+
+[Study and measurement conventions](../physical_validation.md)
+
+| Table | Unit and interpretation |
+|---|---|
+| [fics-depth.csv](fics-depth.csv) | Pilot, near and far bands cover offsets of 0–5, 6–15 and 16–40 slices. Drift is in pixels for paired measurable profiles. |
+| [pcb-spatial.csv](pcb-spatial.csv) | One fold, image and method per row. TP counts matched objects. Matched edges are compared with reference and proposed edge totals. Training totals repeat across images within a fold. |
+| [pcb-depth.csv](pcb-depth.csv) | Edge retention from each reference index to an aligned offset. Correlation is recorded for the same-plane export check only. |
+
+The physical tables describe localization and stability. The simulation's bridge labels do not apply to these rows.
