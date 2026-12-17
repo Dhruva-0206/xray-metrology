@@ -64,3 +64,5 @@ Validation only, 64 geometries with 512 paired scans. Both methods returned 512 
 [Integrated adaptive bridge detection and confidence stopping](docs/integrated.md)
 
 [Cost-sensitive selection and frozen 15-view method](docs/acquisition_cost.md)
+
+[Final independent V3 synthetic evaluation](docs/final_v3.md) and [locked protocol](docs/final_v3_protocol.md)

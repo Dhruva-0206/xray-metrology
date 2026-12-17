@@ -51,3 +51,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [End-to-end checkpoint evaluation](integrated.md) completed on fresh synthetic cases. Keep the 15-view and full controls. Quantify false-negative costs and validate selected policies independently.
 
 [Acquisition policy selection](acquisition_cost.md) froze the improved 15-view detector for independent testing. Preserve adaptive 90%, 95% and 25-view comparators. Keep the 61000 and 62000 series as development evidence.
+
+[Final V3 holdout](final_v3.md) closed. The primary cost contrast was inconclusive. Retire keys 70000–70399 and 71000–71399. Keep future physical validation separate.

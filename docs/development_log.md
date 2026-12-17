@@ -211,3 +211,7 @@ Bank 20261217T132044810935Z. Verified prior features to float32 equality after o
 ## 2026-12-17 — Cost-sensitive policy evaluation and selection
 
 Run 20261217T133016232871Z compared 33 policies across 210 scenarios. Selected initial 15 at the reference price. Added explicit view cap with unchanged defaults. Tests 20261217T133116166463Z passed 163/163. Live run 20261217T133120367903Z verified all 24 traces. [Method, assumptions and results](acquisition_cost.md).
+
+## 2026-12-17 — Independent V3 synthetic evaluation
+
+Recorded protocol 47d8685 before bank run 20261217T133417748336Z. Regression tests 20261217T133540663585Z passed 167/167. Scoring 20261217T133631096043Z verified both hashes and 24 live paths. Plot 20261217T133639457334Z inspected. Checked all 66 costs and 210 scenarios. No retuning. [Results, limits and retirement](final_v3.md).
