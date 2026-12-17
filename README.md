@@ -54,6 +54,9 @@ A separate experiment exposed a more fundamental limitation. When a simulated br
 | What happens when the joint geometry changes? | [Independent nominal and shifted cohorts](docs/final_v3.md) | Fixed-view sensitivity fell from 85.6% to 72.4%. |
 | Can the detector distinguish a bridge from a narrow break? | [Five matched configurations](docs/material_controls.md) | A central cut triggered far more false alarms than the same material placed on the flanks. |
 | Do better masks produce better gap measurements? | [PCB9 boundary ablation](docs/hybrid.md) | On 299 shared pairs, SAM 3 refinement reduced mean absolute error by only 0.024 pixels. |
+| Is angle choice or photon count worth more? | [Equal-photon comparison](docs/photon_study.md) | Ten adaptive angles were no clearly better than ten repeat exposures of the same views. |
+| Can a calibrated threshold replace extra measurements? | [Threshold-only decisions](docs/threshold_study.md) | Yes. With a cost-calibrated cutoff, 15 views beat 25 adaptive views, at lower specificity. |
+| Can a classifier recover connectivity evidence? | [Count-domain patch classifier](docs/connect_study.md) | Central-cut false alarms fell from 52.5% to 24.5% at unchanged sensitivity. Transfer to new slit shapes was not confirmed. |
 
 <a id="method"></a>
 ## Method
@@ -215,6 +218,8 @@ SAM 3 was evaluated separately using text, visual examples and negative prompts.
 | [V3 · Acquisition](docs/final_v3.md) | When does the decision benefit justify another projection? The frozen 15-view policy was competitive, with a clear sensitivity tradeoff under shift. |
 | [Equal-material stress test](docs/material_controls.md) | Would a narrow break still trigger a bridge call? The observed failure motivated explicit interrupted-neck controls. |
 | [Connectivity and transfer](docs/unseen_study.md) | How much of the training gain survives a change in slit geometry? The combined detector reduced false alarms on average but lost sensitivity. |
+| [Photons versus angles](docs/photon_study.md) · [Threshold only](docs/threshold_study.md) | Is the acquisition benefit really about measurement? Most of it came from the decision threshold. |
+| [Count-domain classifier](docs/connect_study.md) | Is connectivity evidence lost in reconstruction? An ideal-observer analysis and a patch classifier showed that the existing views carry much more of it than earlier detectors used. |
 
 ## Interpretation and related work
 
@@ -223,7 +228,7 @@ Task-adaptive angle selection, sequential stopping and few-shot interconnect seg
 Three limitations shape the conclusions.
 
 1. **Generalization.** The detector assumes an already located joint pair in a 2D simulation. Geometry shift changes several factors simultaneously. Real boards introduce additional scanner and material variation.
-2. **Acquisition.** Extra angles add photons and change the checkpoint classifier. The current results cannot isolate the value of angle choice alone.
+2. **Acquisition.** The equal-photon and threshold-only studies separated angle choice, photon count and the decision rule. Those conclusions assume the stated 5:1 miss cost and this simulator.
 3. **Physical evidence.** Repeated slices share sites. Component masks and apparent gaps cannot establish physical dimensions or electrical continuity without independent reference measurements.
 
 <a id="reproduce"></a>
