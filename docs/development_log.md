@@ -179,3 +179,7 @@ Ran sam3_gpu.ps1 -Negative offline and checked library.png. Three positive exemp
 ## 2026-12-17 — Hybrid segmentation and gap evaluation
 
 Reused the three cached one-shot orders. Ran src.hybrid 20261217T100133369751Z and verified the disk baseline, seven summaries and paired layer differences. Tests 20261217T100211181509Z passed 129/129. [Protocol, outputs and limitations](hybrid.md).
+
+## 2026-12-17 — Depth and feature ablation
+
+Initial run 20261217T100611339076Z. Standardized paired CSV columns across layers. Tests 20261217T100658361747Z passed 133/133. Final src.depth run 20261217T100702229681Z reproduced 24 baseline rows. Checked paired counts and all eight variants. [Study and interpretation](depth.md).

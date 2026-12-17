@@ -48,3 +48,5 @@ Validation only, 64 geometries with 512 paired scans. Both methods returned 512 
 [Negative prompts and confidence transfer](docs/sam3_negative_results.md) reports paired PCB9 results over three exemplar orders.
 
 [PCB9 hybrid segmentation and apparent gap evaluation](docs/hybrid.md)
+
+[PCB9 depth-dependent boundary errors and classifier ablation](docs/depth.md)

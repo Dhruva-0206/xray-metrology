@@ -35,3 +35,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Negative prompts and robustness](sam3_negative_results.md) evaluated three orders and six locked confidence cutoffs. Negative via and pad boxes suppressed true matches along with false positives. Keep fixed-cutoff controls and obtain independent regions before further selection.
 
 [Hybrid evaluation](hybrid.md) completed on PCB9. Independent clearance validation remains open.
+
+[Depth analysis and feature ablation](depth.md) completed. Retain intensity-only selection as a control and evaluate refinement reliability on fresh regions.
