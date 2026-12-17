@@ -1,0 +1,12 @@
+{
+  "miss_cost": 5,
+  "margin": 0.05,
+  "source": "74289cecae1582fbcc2e7b8f33876738dad34fd0fea4fd5c069e9dbbe8819756",
+  "cutoffs": {
+    "scout": -2.226089834240068,
+    "concentrated": -2.5201151121969563,
+    "repeat": -2.34891113552284,
+    "adaptive": -1.5676478266395104
+  },
+  "calibration_scores": "e21469edd8354dcb049cf880bdbbc1014a7d856921e22dc4560651d1b6275ac6"
+}
