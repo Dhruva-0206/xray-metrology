@@ -54,3 +54,7 @@ The thesis-style Word report will be linked from the main README when complete. 
 ## 10 · Count-domain connectivity classifier
 
 [Protocol](connect_protocol.md) · [Model lock](connect_lock.json) · [Patch classifier versus locked detectors](connect_study.md)
+
+## 11 · Stress-tested varied-shape classifier
+
+[Protocol](final_protocol.md) · [Lock](final_lock.json) · [Confirmatory holdout under nine conditions](final_study.md)

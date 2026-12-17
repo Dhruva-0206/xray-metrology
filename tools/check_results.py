@@ -101,6 +101,18 @@ def main():
     central = pairs["central","central_cut","combined","pooled"]
     check(float(primary["lo"])<0<float(primary["hi"]) and float(central["hi"])<0,"connect endpoints")
     print("Unseen-slit alarm change",round(float(primary["delta"]),5),"central cut",round(float(central["delta"]),5))
+    final = {(r["condition"],r["method"],r["rule"]):r for r in rows("final-summary")}
+    check(len(final)==72,"final inventory")
+    conds = sorted({c for c,_,_ in final})
+    for r in rows("final-paired"):
+        cs = conds if r["condition"]=="pooled" else [r["condition"]]
+        delta = sum(float(final[c,"patch",r["rule"]][r["metric"]])-float(final[c,r["reference"],r["rule"]][r["metric"]])
+                    for c in cs)/len(cs)
+        check(isclose(delta,float(r["delta"]),abs_tol=1e-9),"final "+r["metric"])
+    fp = {(r["rule"],r["metric"],r["reference"],r["condition"]):r for r in rows("final-paired")}
+    primary,sens = fp["own","held","combined","pooled"],fp["own","sensitivity","combined","pooled"]
+    check(float(primary["hi"])<0 and float(sens["lo"])>-.05,"final success")
+    print("Held-out shape alarm change",round(float(primary["delta"]),5),"sensitivity lower",round(float(sens["lo"]),5))
     filtered = [r for r in rows("pcb-spatial") if r["model"]=="intensity"]
     check([sum(int(r[k]) for r in filtered) for k in ("labels","tp","pred","matched","refs")]
           ==[422,387,595,535,618],"PCB9")

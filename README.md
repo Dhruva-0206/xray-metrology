@@ -42,7 +42,8 @@ A separate experiment exposed a more fundamental limitation. When a simulated br
 |---|---|
 | Do 25 views beat 15? | **No.** With a cost-calibrated threshold, 15 views beat 25 adaptively chosen views: loss −0.032 [−0.056, −0.008]. The apparent benefit of extra views was a threshold effect worth about ten times any angle or photon effect. Miss reduction is bought with lower specificity. [Study](docs/threshold_study.md) |
 | Why are interrupted bridges called connected? | The 15 views carry far more bridge-versus-cut information than earlier detectors used. The denoising network discards part of it. [Study](docs/connect_study.md) |
-| Can a detector recover that information? | **Partly.** A classifier on raw and enhanced reconstruction patches more than halved nominal central-cut false alarms (52.5% → 24.5%), −18.5 points pooled [−22.9, −14.3], at unchanged sensitivity. Transfer to new slit shapes was not confirmed: −3.1 [−6.5, +0.4]. [Study](docs/connect_study.md) |
+| Can a detector recover that information? | **Largely, on familiar breaks.** A classifier on raw and enhanced reconstruction patches more than halved nominal central-cut false alarms (52.5% → 24.5%) at unchanged sensitivity. Trained on the central cut alone, it did not confirm transfer to new slit shapes. [Study](docs/connect_study.md) |
+| Does it work on unseen break shapes and realistic conditions? | **Yes, in simulation.** Trained on varied break shapes with randomised projector and beam physics, it called 25.2 points fewer never-seen break types bridges [−27.2, −23.2] at unchanged sensitivity. The gain held across nine conditions: an independent projector, fan beam, beam hardening with scatter, joint-centre error and two out-of-range settings. [Study](docs/final_study.md) |
 
 > **Scope.** Bridge labels come from the synthetic generator. FICS and SegPCBX supply physical X-ray images for separate localization and measurement studies. Electrical continuity on manufactured boards remains unverified.
 
@@ -271,7 +272,10 @@ The latest recorded suite passed **203 tests**. The [same-machine replay](docs/p
 
 ## Next experiments
 
-The [threshold study](docs/threshold_study.md) and [connectivity study](docs/connect_study.md) are complete. A confirmatory holdout is now running for a connectivity classifier trained on varied interruption shapes with randomised projector and beam physics. It covers nine conditions, including an independently written projector, fan-beam geometry, beam hardening with scatter, joint-centre error, and two settings outside the training range. The [protocol](docs/final_protocol.md) and [model lock](docs/final_lock.json) were committed before any test scene was generated. Development results are not reported as findings until that test is scored.
+The [stress-tested holdout](docs/final_study.md) met its prespecified criterion. Two experiments remain before the final write-up:
+
+* whether a few neck-aligned extra projections help once the detector reads connectivity;
+* whether the gap between measured information and detector performance carries over to 3D cone-beam geometry.
 
 **Long-form research report** · A thesis-style Word document is planned. The research notebook contains the current detailed record.
 

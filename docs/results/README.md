@@ -58,3 +58,11 @@ The physical tables describe localization and stability. The simulation's bridge
 ## Count-domain connectivity classifier
 
 [Summary](connect-summary.csv) · [Paired contrasts](connect-paired.csv) · [Strata](connect-strata.csv) · [Post hoc matched sensitivity](connect-posthoc.csv). Rates are fractions of cases at calibration-locked cutoffs. `unseen` averages the eight new slit cases. Paired rows subtract the reference from the patch classifier. The post hoc table uses evaluation-label cutoffs and is descriptive only. See the [study](../connect_study.md).
+
+## Varied-shape development
+
+Development only, keys 150000–160399, with cutoffs set at 80% sensitivity on each evaluation set: [arm comparison](varied-dev.csv) · [stress](varied-dev-stress.csv) · [domain-randomised model](varied-dev-robust.csv). Columns give the fractions of open, flank, central, varied and held-out interruption cases called bridges. `_2afc` is within-pair ranking, `_ideal` is the exact likelihood-ratio observer, and `_fraction` is (2AFC − 0.5)/(ideal − 0.5).
+
+## Stress-tested confirmatory holdout
+
+[Summary](final-summary.csv) · [Paired contrasts](final-paired.csv). `rule` is `own` for each condition's calibration cutoff (prespecified) or `standard` for the standard-condition cutoff (calibration transfer). `held` covers the staircase and void-chain families that never enter training. Paired rows subtract the reference from the patch classifier, with pooled rows averaging the nine conditions equally. See the [study](../final_study.md).
