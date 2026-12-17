@@ -60,3 +60,5 @@ Validation only, 64 geometries with 512 paired scans. Both methods returned 512 
 [Adaptive stopping, confidence calibration and geometry shift](docs/stopping.md)
 
 [False-negative diagnosis and 25-view sensitivity](docs/sensitivity.md)
+
+[Integrated adaptive bridge detection and confidence stopping](docs/integrated.md)

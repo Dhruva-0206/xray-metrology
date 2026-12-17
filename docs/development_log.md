@@ -203,3 +203,7 @@ Generated disjoint banks 20261217T131004421824Z. Locked temperatures 20261217T13
 ## 2026-12-17 — Bridge sensitivity and missed defects
 
 Feature bank 20261217T131546724129Z and historical diagnosis 20261217T131614840418Z. Policy locked 20261217T131722358787Z. Tests 20261217T131742992335Z passed 155/155. Evaluation 20261217T131812144773Z checked locked thresholds, matched alarm rates, ablations and width strata. [Study and limitations](sensitivity.md).
+
+## 2026-12-17 — End-to-end acquisition and stopping
+
+Bank 20261217T132044810935Z. Verified prior features to float32 equality after observing floating-point summation differences. Locked readouts and calibration 20261217T132233989540Z. Tests 20261217T132259508156Z and 20261217T132330573708Z passed. Initial score 20261217T132342511244Z. Added post hoc 15-view comparison. Final tests 20261217T132424238842Z and evaluation 20261217T132428294960Z passed. [Results and live interface](integrated.md).
