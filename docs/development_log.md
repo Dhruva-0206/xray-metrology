@@ -215,3 +215,7 @@ Run 20261217T133016232871Z compared 33 policies across 210 scenarios. Selected i
 ## 2026-12-17 — Independent V3 synthetic evaluation
 
 Recorded protocol 47d8685 before bank run 20261217T133417748336Z. Regression tests 20261217T133540663585Z passed 167/167. Scoring 20261217T133631096043Z verified both hashes and 24 live paths. Plot 20261217T133639457334Z inspected. Checked all 66 costs and 210 scenarios. No retuning. [Results, limits and retirement](final_v3.md).
+
+## 2026-12-17 — Extended physical validation and reproducibility
+
+FICS 20261217T134022349703Z and PCB9 depth 20261217T134107794422Z. Replay 20261217T134203736554Z matched 15 artifacts. Two-way spatial study 20261217T134313121438Z repeated in 20261217T134436463781Z with two matching tables. Tests 20261217T134523580127Z passed 171/171. [Report, dependency caveat and scope](physical_validation.md).

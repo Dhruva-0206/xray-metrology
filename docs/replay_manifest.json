@@ -1,0 +1,89 @@
+{
+  "python": "3.14.2",
+  "system": "Windows",
+  "packages": {
+    "numpy": "2.4.0",
+    "scipy": "1.17.1",
+    "pillow": "12.1.0",
+    "scikit-learn": "1.9.0",
+    "torch": "2.11.0",
+    "matplotlib": "3.10.8",
+    "threadpoolctl": "3.6.0",
+    "joblib": "1.5.3"
+  },
+  "files": {
+    "grid.csv": {
+      "check": "byte equality",
+      "sha256": "f4f35c07d5d25c4f0a731007bf74f2612862162f82f9105917bb783626d7c326"
+    },
+    "intervals.csv": {
+      "check": "byte equality",
+      "sha256": "57d1ee2ca0cc0494028875e1df5ccb3953e95b6e5b8056a69e32840fdb4e747e"
+    },
+    "nominal.npz": {
+      "check": "array equality",
+      "sha256": "8e6bfa78c031c44a4fcd37c514025b411ece61656205a7ff698fdda55e20df34"
+    },
+    "nominal_scores.npz": {
+      "check": "array equality",
+      "sha256": "68d49c773cb38b22113f557e56549b1a017e2d22e657dc2e9e511037a124f460"
+    },
+    "paired.csv": {
+      "check": "byte equality",
+      "sha256": "8db14a993c0e1e3b122f1dcf4895ba96a5f4d1f772f29e3174c82cd6a8a36561"
+    },
+    "shift.npz": {
+      "check": "array equality",
+      "sha256": "8a593f71f9874f0ea8d5943c24ba6cd3eef16cc77cb44903eb5e5eb419d1e545"
+    },
+    "shift_scores.npz": {
+      "check": "array equality",
+      "sha256": "124ac41c740dca816f21ec85d476cb234be4221122ff5cce715dacbc3bd3194f"
+    },
+    "strata.csv": {
+      "check": "byte equality",
+      "sha256": "76817b0274aaa47bfbf7afe0382387119c14d596700286fd0e11c26d7c72903b"
+    },
+    "summary.csv": {
+      "check": "byte equality",
+      "sha256": "c6ccf8693044d51bc53306a1aa78a02bb3ae481c3954149dc0850d5edfe31864"
+    },
+    "fics.csv": {
+      "check": "byte equality",
+      "sha256": "d8326843d8e152866ed7d063130706acb8bdd0a8ca3f62aba722e684db0a9e46"
+    },
+    "fics_summary.csv": {
+      "check": "byte equality",
+      "sha256": "c1c3044b639ba0293cff47287498f1a3d017268d2c7ad3da44556adeb7d82051"
+    },
+    "pcb_depth.csv": {
+      "check": "byte equality",
+      "sha256": "d63c392be5ccbe150f569eb863ff5199e797ad94db1eb8f9db4fc7aede4ebe71"
+    },
+    "pcb_drift.csv": {
+      "check": "byte equality",
+      "sha256": "929b64f604029800d431995f6b0abf69f87a2f4aed55cfc82649475df52c5ca8"
+    },
+    "pcb_gaps.csv": {
+      "check": "byte equality",
+      "sha256": "9e2216917d7d7a8c682ac583134a8a12ac60a680d7fccd5f10a53ba334694854"
+    },
+    "pcb_localization.csv": {
+      "check": "byte equality",
+      "sha256": "b438b54eabbbda244ea019135d8fe3db48d196c0a7ad58d6082a3018ffffe1d6"
+    },
+    "layers.csv": {
+      "sha256": "a4affffbcb413ea3da93a31e81eb2cd1590120ad52e3448c0c8d6804a6d8f691",
+      "check": "byte equality"
+    },
+    "errors.csv": {
+      "sha256": "09551d9ac7693a85012bb10d09cae950dd4487c8d736f11082fcb61521ef11d4",
+      "check": "byte equality"
+    }
+  },
+  "inputs": {
+    "acquisition_selection.json": "5d08ae1fdb198d2bc5a158723003db02a09ac0fc376b5b9120a464d6326cee1a",
+    "policy.json": "74289cecae1582fbcc2e7b8f33876738dad34fd0fea4fd5c069e9dbbe8819756",
+    "frontal.npy": "c5b3591f37e62eb70c1d0ba6b95d6a3b68c1cb5c8073b5fa6bff46f54d34868b"
+  }
+}
