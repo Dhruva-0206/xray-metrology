@@ -41,3 +41,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Correction pilot](correction.md) completed on a separate PCB9 strip. Investigate layer-4 coverage and validate uncertainty rankings before acquisition decisions.
 
 [Layer 4 recovery and review ranking](recovery.md) completed on development data. Keep both risk controls and verify compact-array behavior on independent pitches and via arrays.
+
+[Sequential controller study](adaptive.md) compared uniform, random, static and adaptive scanning. Angle superiority remains unsupported. Validate stopping under shift before escalating scheduler complexity.

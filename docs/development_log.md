@@ -191,3 +191,7 @@ Offline sam3_gpu.ps1 -Strip completed six images and 30 tiles, peak GPU allocati
 ## 2026-12-17 — Layer 4 diagnosis and review ranking
 
 Initial recovery run 20261217T125836376969Z. Added per-site peak, overlap and classifier diagnostics. Tests 20261217T125918278330Z passed 141/141. Final src.recovery run 20261217T125923452557Z reproduced baseline strip coverage and evaluated two detectors across four budgets. [Results and limitations](recovery.md).
+
+## 2026-12-17 — Sequential acquisition controller
+
+Bank 20261217T130212065656Z generated 320 development scenes. Replay 20261217T130308290702Z logged 13 trajectories per case. Initial score 20261217T130359184328Z. Added online stopping callback. Tests 20261217T130439557561Z passed 145/145. Final scoring 20261217T130446089173Z. Verified first-crossing decisions against 25-view calls for every policy. [Methods and results](adaptive.md).
