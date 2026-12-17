@@ -223,3 +223,7 @@ FICS 20261217T134022349703Z and PCB9 depth 20261217T134107794422Z. Replay 202612
 ## 2026-12-17 — Final internal paper review and novelty reassessment
 
 Reviewed through ea023a8. Checked primary loss arithmetic against archived aggregates and compared the original hypothesis with implemented inputs, controls and endpoints. Refreshed the literature search. No model changes or tuning. [Review and revisions](final_referee_review.md) · [Prior art](final_novelty.md).
+
+## 2026-12-17 — Equal-material controls and shortcut analysis
+
+Protocol f1f75fa. Bank 20261217T135614779586Z and frozen scoring 20261217T135727725345Z passed all 60 live checks. Post hoc ideal-observer bound and figure 20261217T135822179825Z. Test run 20261217T135907054316Z incorrectly expected exact L1 conservation after subpixel averaging. Corrected that test to an upper bound, preserving exact integrated mass checks and all experimental outputs. Final tests 20261217T135929341682Z passed 176/176. [Results and caveats](material_controls.md).

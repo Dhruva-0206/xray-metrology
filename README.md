@@ -74,3 +74,5 @@ Validation only, 64 geometries with 512 paired scans. Both methods returned 512 
 [Final independent V3 synthetic evaluation](docs/final_v3.md) and [locked protocol](docs/final_v3_protocol.md)
 
 [Extended FICS and SegPCBX validation and V3 reproducibility audit](docs/physical_validation.md)
+
+[Equal-material shortcut analysis](docs/material_controls.md) found that 644 of 960 simulated interrupted bridges triggered false alarms.
