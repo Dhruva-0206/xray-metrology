@@ -39,3 +39,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Depth analysis and feature ablation](depth.md) completed. Retain intensity-only selection as a control and evaluate refinement reliability on fresh regions.
 
 [Correction pilot](correction.md) completed on a separate PCB9 strip. Investigate layer-4 coverage and validate uncertainty rankings before acquisition decisions.
+
+[Layer 4 recovery and review ranking](recovery.md) completed on development data. Keep both risk controls and verify compact-array behavior on independent pitches and via arrays.

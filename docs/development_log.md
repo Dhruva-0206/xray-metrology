@@ -187,3 +187,7 @@ Initial run 20261217T100611339076Z. Standardized paired CSV columns across layer
 ## 2026-12-17 — Measurement correction and selective review
 
 Offline sam3_gpu.ps1 -Strip completed six images and 30 tiles, peak GPU allocation 5250 MiB. Tests 20261217T101202797460Z passed 138/138. src.correction 20261217T101304437956Z used 305 development edges. Checked per-image coverage, constant control and review tradeoffs. [Results and reproducibility](correction.md).
+
+## 2026-12-17 — Layer 4 diagnosis and review ranking
+
+Initial recovery run 20261217T125836376969Z. Added per-site peak, overlap and classifier diagnostics. Tests 20261217T125918278330Z passed 141/141. Final src.recovery run 20261217T125923452557Z reproduced baseline strip coverage and evaluated two detectors across four budgets. [Results and limitations](recovery.md).

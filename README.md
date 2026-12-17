@@ -52,3 +52,5 @@ Validation only, 64 geometries with 512 paired scans. Both methods returned 512 
 [PCB9 depth-dependent boundary errors and classifier ablation](docs/depth.md)
 
 [Uncertainty-aware gap correction and review](docs/correction.md)
+
+[Layer 4 recovery and spatial review validation](docs/recovery.md)
