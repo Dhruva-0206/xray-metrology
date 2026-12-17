@@ -42,3 +42,7 @@ The physical tables describe localization and stability. The simulation's bridge
 ## Interrupted-neck development
 
 [Summary](neck-summary.csv) · [Paired changes](neck-contrasts.csv) · [Strata](neck-strata.csv). See the [study](../neck_study.md) for definitions. Locked operating points and descriptive ROC comparisons are separate.
+
+## Transfer to new interruption shapes
+
+[Summary](unseen-summary.csv) · [Paired contrasts](unseen-paired.csv) · [Subgroups](unseen-strata.csv). See the [no-retraining study](../unseen_study.md). Absolute rows report the combined model alone. Other contrasts subtract the named comparator.

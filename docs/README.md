@@ -40,3 +40,5 @@ The thesis-style Word report will be linked from the main README when complete. 
 ## 07 · Connectivity-aware development
 
 [Central-cut protocol](neck_protocol.md) · [Hard-negative study](neck_study.md) · [Model lock](neck_lock.json)
+
+[Unseen geometry protocol](unseen_protocol.md) · [Transfer evaluation](unseen_study.md)

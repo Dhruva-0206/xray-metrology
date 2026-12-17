@@ -236,3 +236,7 @@ Verification run 20261217T184537935099Z passed. Regenerated the three figures an
 ## 2026-12-18 — Connectivity-aware detection and hard negatives
 
 Protocol fbee0fc. Capacity failures 20261217T185051041461Z and 20261217T185111456229Z are described in the study. Training and calibration 20261217T185257821793Z. Bank completion 20261217T185333047917Z. Locked scoring 20261217T185410929934Z and live replay 20261217T185412556527Z. Figure 20261217T185520012496Z. Final tests 20261217T185520720199Z passed 182/182. [Study and limitations](neck_study.md).
+
+## 2026-12-18 — Unseen interruptions without retraining
+
+Protocol 0e259ef. Bank 20261217T185932643014Z. Tests 20261217T190048655037Z passed 186/186. Locked scoring 20261217T190141483795Z included 180 live traces. Figure 20261217T190151726267Z inspected. Saved policy and bundle hashes matched before and after. [Results](unseen_study.md).
