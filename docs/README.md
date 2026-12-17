@@ -50,3 +50,7 @@ The thesis-style Word report will be linked from the main README when complete. 
 ## 09 · Threshold-only decisions
 
 [Protocol](threshold_protocol.md) · [Calibration lock](threshold_lock.json) · [Threshold versus added measurements](threshold_study.md)
+
+## 10 · Count-domain connectivity classifier
+
+[Protocol](connect_protocol.md) · [Model lock](connect_lock.json) · [Patch classifier versus locked detectors](connect_study.md)

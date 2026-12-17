@@ -17,6 +17,7 @@ SEEDS = (0,1,2)
 TESTS = {"central":("central_nominal","central_shift"),"unseen":("unseen_nominal","unseen_shift")}
 UNSEEN = slice(7,15)   # offset, oblique, wave and double slits, both compensation modes
 CENTRE = 2
+CONNECTED = [1,4]   # bridge and shaved in both variant layouts
 
 
 def digest(path):
@@ -120,11 +121,11 @@ def main(expected):
             width = d["meta"][:,1]
             for method,s in score_all(models,d).items():
                 hit = s>=cut[method]
-                sens = hit[...,POS].mean((1,2))
+                sens = hit[...,CONNECTED].mean((1,2))
                 rank = ((s[...,1]>s[...,CENTRE])+.5*(s[...,1]==s[...,CENTRE])).mean(1)
                 row = dict(family=family,domain=domain,method=method,scenes=len(s),
                            sensitivity=sens.mean(),open=hit[...,0].mean(),central_cut=hit[...,CENTRE].mean(),
-                           flank=hit[...,3].mean(),rank=rank.mean())
+                           flank=hit[...,3].mean(),rank=rank.mean(),unseen="")
                 per[family,domain,method,"sensitivity"] = sens
                 per[family,domain,method,"central_cut"] = hit[...,CENTRE].mean(1)
                 if family=="unseen":
@@ -137,10 +138,10 @@ def main(expected):
                 for w in np.unique(width):
                     sel = width==w
                     strata.append(dict(family=family,domain=domain,method=method,field="width",value=w,
-                                       rate=hit[sel][...,POS].mean()))
+                                       rate=hit[sel][...,CONNECTED].mean()))
                 for f,flux in enumerate((2000,20000)):
                     strata.append(dict(family=family,domain=domain,method=method,field="flux",value=flux,
-                                       rate=hit[:,f][...,POS].mean()))
+                                       rate=hit[:,f][...,CONNECTED].mean()))
                 summary.append(row)
     rng = np.random.default_rng(140903)
     for family,metric in (("unseen","unseen"),("unseen","sensitivity"),("central","central_cut"),

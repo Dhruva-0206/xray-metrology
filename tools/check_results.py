@@ -90,6 +90,17 @@ def main():
     primary = pairs["primary","pooled"]
     check(float(primary["hi"])<0<.05,"threshold primary")
     print("Threshold-only minus adaptive",round(float(primary["delta"]),5),"upper",round(float(primary["hi"]),5))
+    connect = {(r["family"],r["domain"],r["method"]):r for r in rows("connect-summary")}
+    check(len(connect)==16,"connectivity inventory")
+    pairs = {(r["family"],r["metric"],r["reference"],r["domain"]):r for r in rows("connect-paired")}
+    for (family,metric,ref,domain),r in pairs.items():
+        doms = ("nominal","shift") if domain=="pooled" else (domain,)
+        delta = sum(float(connect[family,d,"patch"][metric])-float(connect[family,d,ref][metric]) for d in doms)/len(doms)
+        check(isclose(delta,float(r["delta"]),abs_tol=1e-9),"connect "+metric)
+    primary = pairs["unseen","unseen","combined","pooled"]
+    central = pairs["central","central_cut","combined","pooled"]
+    check(float(primary["lo"])<0<float(primary["hi"]) and float(central["hi"])<0,"connect endpoints")
+    print("Unseen-slit alarm change",round(float(primary["delta"]),5),"central cut",round(float(central["delta"]),5))
     filtered = [r for r in rows("pcb-spatial") if r["model"]=="intensity"]
     check([sum(int(r[k]) for r in filtered) for k in ("labels","tp","pred","matched","refs")]
           ==[422,387,595,535,618],"PCB9")

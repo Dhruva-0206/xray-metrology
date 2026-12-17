@@ -54,3 +54,7 @@ The physical tables describe localization and stability. The simulation's bridge
 ## Threshold-only decisions
 
 [Summary](threshold-summary.csv) · [Paired contrasts](threshold-paired.csv). Rows give arm, decision rule (locked V3 cutoff or calibration-fitted cost cutoff), domain and flux. Contrasts subtract B from A as labelled. `thin` counts half-pixel bridges. See the [study](../threshold_study.md).
+
+## Count-domain connectivity classifier
+
+[Summary](connect-summary.csv) · [Paired contrasts](connect-paired.csv) · [Strata](connect-strata.csv) · [Post hoc matched sensitivity](connect-posthoc.csv). Rates are fractions of cases at calibration-locked cutoffs. `unseen` averages the eight new slit cases. Paired rows subtract the reference from the patch classifier. The post hoc table uses evaluation-label cutoffs and is descriptive only. See the [study](../connect_study.md).

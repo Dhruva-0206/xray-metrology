@@ -67,3 +67,5 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 [Equal-photon evaluation](photon_study.md) complete. Retire 110000–110159 and 111000–111159. Next compare threshold-only changes against additional measurements on fresh scenes.
 
 [Threshold-only study](threshold_study.md) complete. A calibration-fitted cost cutoff on the original 15 views beat recalibrated 25 adaptive views, −0.032 [−0.056, −0.008], at the price of lower specificity. Retire keys 120000–122399. Next test whether a projection-domain connectivity statistic reduces cut false alarms at locked sensitivity.
+
+[Connectivity classifier](connect_study.md) complete. A canonical-patch classifier on raw FBP and CNN channels cut central-cut false alarms by 18.5 points [14.3, 22.9] at unchanged sensitivity on fresh scenes. The held-out slit-shape primary was inconclusive (−3.1 [−6.5, +0.4]) with 6.8 points higher sensitivity. Retire keys 130000–147149. Next train on varied interruption shapes and confirm on fresh held-out families with a different projector.
