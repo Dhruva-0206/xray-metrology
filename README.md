@@ -243,7 +243,7 @@ python -m src.unseen_plot
 python -m unittest discover -s tests -v
 ```
 
-The latest recorded suite passed **186 tests**. The [same-machine replay](docs/physical_validation.md) checked 17 artifacts from the V3 and physical studies. This replay predates the equal-material extension. Complete experimental runs also need local checkpoints, historical fitting banks and authorized datasets. The [replay manifest](docs/replay_manifest.json) records checksums and environment details.
+The latest recorded suite passed **190 tests**. The [same-machine replay](docs/physical_validation.md) checked 17 artifacts from the V3 and physical studies. This replay predates the equal-material extension. Complete experimental runs also need local checkpoints, historical fitting banks and authorized datasets. The [replay manifest](docs/replay_manifest.json) records checksums and environment details.
 
 ### Repository guide
 
@@ -258,7 +258,7 @@ The latest recorded suite passed **186 tests**. The [same-machine replay](docs/p
 
 ## Next experiments
 
-The next comparison holds total incident photons constant while changing the angles at which they are spent. A threshold-only comparison will test how much of the observed effect can be achieved with the original measurements. Both questions precede a new methodology freeze and independent evaluation. The existing holdouts remain retired.
+The [equal-photon experiment](docs/photon_study.md) found no clear weighted-loss advantage for ten new adaptive angles over ten independent repeat exposures. A threshold-only comparison will test how much of the observed effect can be achieved with the original measurements. Both questions precede a new methodology freeze and independent evaluation. The existing holdouts remain retired.
 
 **Long-form research report** · A thesis-style Word document is planned. The research notebook contains the current detailed record.
 
