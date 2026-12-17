@@ -47,8 +47,7 @@ def main():
     if digest(LOCK)!=EXPECTED:
         raise ValueError("Unexpected lock")
     models,record = restore()
-    (DEMO/"data").mkdir(parents=True,exist_ok=True)
-    (DEMO/"img").mkdir(exist_ok=True)
+    (DEMO/"img").mkdir(parents=True,exist_ok=True)
     targets = np.round(np.arange(.5,.981,.01),2)
     curves,scores = {},{}
     for c in CONDITIONS:
@@ -115,7 +114,7 @@ def main():
                 primary=find("pooled","held"),primary_sensitivity=find("pooled","sensitivity"),
                 primary_open=find("pooled","open"))
     # A script file rather than JSON so the page also works when opened from disk.
-    (DEMO/"data/demo.js").write_text("window.DEMO="+json.dumps(data,separators=(",",":"))+";\n")
+    (DEMO/"results.js").write_text("window.DEMO="+json.dumps(data,separators=(",",":"))+";\n")
     def signed(v):
         return "0.0" if abs(v)<.05 else f"{v:+.1f}".replace("-","\u2212")
     rows_html = "\n".join(
