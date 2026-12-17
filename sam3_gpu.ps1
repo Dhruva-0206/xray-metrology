@@ -1,4 +1,4 @@
-param([switch]$Probe,[switch]$Visual)
+param([switch]$Probe,[switch]$Visual,[switch]$Negative)
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
 $env:TEMP=$env:TMP=Join-Path $root '.cache'
@@ -14,6 +14,11 @@ $module="src.pcb_localize"
 if ($Visual) {
     if ($Probe) { throw "Choose one mode" }
     $module="src.sam3_visual"
+    $argsForModel=@()
+}
+if ($Negative) {
+    if ($Probe -or $Visual) {throw "Choose one mode"}
+    $module="src.sam3_negative"
     $argsForModel=@()
 }
 docker --context desktop-linux run --rm --network none --gpus all --shm-size 512m `
