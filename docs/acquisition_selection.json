@@ -1,0 +1,14 @@
+{
+  "integrated_sha256": "74289cecae1582fbcc2e7b8f33876738dad34fd0fea4fd5c069e9dbbe8819756",
+  "domains": [
+    "nominal",
+    "shift"
+  ],
+  "prevalence": 0.5,
+  "miss_cost": 5,
+  "false_alarm_cost": 1,
+  "extra_view_cost": 0.01,
+  "rule": "fewest views within one paired SE, then cost, then name",
+  "minimum": "initial_15",
+  "selected": "initial_15"
+}

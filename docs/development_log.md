@@ -207,3 +207,7 @@ Feature bank 20261217T131546724129Z and historical diagnosis 20261217T1316148404
 ## 2026-12-17 — End-to-end acquisition and stopping
 
 Bank 20261217T132044810935Z. Verified prior features to float32 equality after observing floating-point summation differences. Locked readouts and calibration 20261217T132233989540Z. Tests 20261217T132259508156Z and 20261217T132330573708Z passed. Initial score 20261217T132342511244Z. Added post hoc 15-view comparison. Final tests 20261217T132424238842Z and evaluation 20261217T132428294960Z passed. [Results and live interface](integrated.md).
+
+## 2026-12-17 — Cost-sensitive policy evaluation and selection
+
+Run 20261217T133016232871Z compared 33 policies across 210 scenarios. Selected initial 15 at the reference price. Added explicit view cap with unchanged defaults. Tests 20261217T133116166463Z passed 163/163. Live run 20261217T133120367903Z verified all 24 traces. [Method, assumptions and results](acquisition_cost.md).

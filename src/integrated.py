@@ -79,9 +79,11 @@ def decide(score,j,record,level):
     return call,p,halt
 
 
-def inspect(read,flux,blur,net,models,record,arm="adaptive",level=.95,order=None):
+def inspect(read,flux,blur,net,models,record,arm="adaptive",level=.95,order=None,max_views=25):
     """Consume one 128-bin vector per requested view, caching the initial scan."""
     import torch
+    if max_views-15 not in BUDGETS:
+        raise ValueError("Invalid view cap")
     if arm not in ARMS or level not in LEVELS or (arm=="random0" and order is None):
         raise ValueError("Unknown arm, level or missing random order")
     cache = {int(j):np.asarray(read(int(j))).copy() for j in VISIBLE}
@@ -96,7 +98,7 @@ def inspect(read,flux,blur,net,models,record,arm="adaptive",level=.95,order=None
         score = models[j].decision_function(row[None])[0]
         call,p,stop = decide(score,j,record,level)
         history.append((15+b,bool(call),float(p)))
-        return bool(stop)
+        return bool(stop) or 15+b>=max_views
 
     _,angles = acquire(arm,*setup(image,flux,blur),flux,blur,
                        lambda j:cache[j] if j in cache else read(j),order,halt)
