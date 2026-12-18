@@ -1,0 +1,13 @@
+{
+  "target": 0.8,
+  "cutoffs": {
+    "patch": -0.6847947239875793,
+    "placement": 0.22683656215667725
+  },
+  "calibration_scores": "51f4d32d7920443b8ac9890ded99785460c2e6bd9d4ab6457a4a9519beda2c4b",
+  "files": {
+    "model_seed0.pt": "83e52a017f6b9772e6fa1eab7075f0f305ac4fbf83823a9171d3752a307be2af",
+    "model_seed1.pt": "c6b2e565da03f8755bbdc2239e6cbc05d6dd01dc62c34bad01129046a03399cc",
+    "model_seed2.pt": "947f7fa123dd912ece4d5c841ae413c01f654e52f85e8e033653db4fef8780bc"
+  }
+}
