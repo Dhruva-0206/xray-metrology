@@ -1,0 +1,11 @@
+{
+  "name": "xray-metrology-report",
+  "private": true,
+  "description": "Builds the long-form research report as a Word document.",
+  "scripts": {
+    "build": "node build_report.js"
+  },
+  "dependencies": {
+    "docx": "9.17.0"
+  }
+}

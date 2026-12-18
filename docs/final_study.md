@@ -56,8 +56,8 @@ Rates for held-out shapes, new classifier against the locked combined detector, 
 |---|---:|---:|---:|---:|
 |Standard|23.3% vs 46.3%|−23.0 [−29.3, −16.7]|+3.8|+2.3|
 |Shifted geometry (never trained)|35.0% vs 60.0%|−25.0 [−31.4, −18.3]|+0.5|+6.7|
-|Independent projector|23.7% vs 49.7%|−25.9 [−32.2, −19.5]|+5.7|+3.0|
-|Fan beam, source 320 px|22.3% vs 54.7%|−32.4 [−38.9, −25.7]|+0.5|+1.7|
+|Independent projector|23.8% vs 49.7%|−25.9 [−32.2, −19.5]|+5.7|+3.0|
+|Fan beam, source 320 px|22.3% vs 54.8%|−32.4 [−38.9, −25.7]|+0.5|+1.7|
 |Fan beam, source 200 px (out of range)|19.3% vs 59.4%|−40.2 [−45.8, −34.2]|−5.0|−1.7|
 |Beam hardening and scatter|37.3% vs 60.4%|−23.2 [−29.2, −16.8]|+3.2|0.0|
 |Strong hardening and scatter (out of range)|65.6% vs 73.9%|−8.3 [−12.8, −3.8]|+2.0|−2.7|

@@ -19,7 +19,8 @@
   <a href="#earlier">Earlier studies</a> ·
   <a href="#physical">Real images</a> ·
   <a href="#reproduce">Reproduce</a> ·
-  <a href="docs/README.md">Research notebook</a>
+  <a href="docs/README.md">Research notebook</a> ·
+  <a href="docs/report/xray_solder_bridge_report.pdf">Full report</a>
 </p>
 
 ![A simulated solder-joint pair, 15 X-ray projections, filtered backprojection and a close-up of the reconstructed gap](docs/figures/inspection.png)
@@ -309,9 +310,10 @@ The latest recorded suite passed **215 tests**. The [same-machine replay](docs/p
 | Location | Contents |
 |---|---|
 | [Interactive results](https://xray-metrology-demo.vercel.app/) · [Source](demo/) | Static results page. `python -m src.demo_export --tables` refreshes its tables from the committed CSVs. |
+| [Research report](docs/report/xray_solder_bridge_report.pdf) | Long-form synthesis. Rebuild with `npm install` and `node build_report.js` in [tools/report](tools/report/) after `python -m src.report_figures`. |
 | [Research notebook](docs/README.md) | Topic index, protocols, results and reviews |
 | [Aggregate results](docs/results/README.md) | Downloadable CSV evidence and field definitions |
-| [Figures](docs/figures/) | Five reproducible illustrations used above |
+| [Figures](docs/figures/) | Reproducible illustrations used above and in the report |
 | [Source guide](src/README.md) · [Tests](tests/) | Simulation, acquisition, measurement and validation code |
 | [Development log](docs/development_log.md) | Run identifiers, checks and methodological changes |
 | [Research roadmap](docs/revised_plan.md) | Original questions, decisions and the order of the studies |
@@ -320,7 +322,7 @@ The latest recorded suite passed **215 tests**. The [same-machine replay](docs/p
 
 The planned experiments are complete. Natural extensions include real labelled bridge and break scans, polychromatic 3D physics with board backgrounds, finer volumes for hairline cuts, and a reconstruction that accounts for uneven angle spacing.
 
-**Long-form research report** · A thesis-style report is in preparation. The research notebook contains the detailed record.
+**Long-form research report** · [Word](docs/report/xray_solder_bridge_report.docx) · [PDF](docs/report/xray_solder_bridge_report.pdf). A 31-page synthesis of every study, with its integrity record and reproduction notes. The research notebook contains the detailed record.
 
 ## License
 

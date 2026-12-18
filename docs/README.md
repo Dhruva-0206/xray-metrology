@@ -6,7 +6,9 @@ Use the [project overview](../README.md) for the current claims and the [aggrega
 
 | Question | Start here | Evidence |
 |---|---|---|
-| What is the primary result? | [Frozen protocol](final_v3_protocol.md) | [Holdout](final_v3.md) · [Selection record](acquisition_selection.json) |
+| Where is the whole story in one place? | [Research report](report/xray_solder_bridge_report.pdf) | [Word version](report/xray_solder_bridge_report.docx) |
+| What is the main result? | [Confirmatory protocol](final_protocol.md) | [Stress-tested holdout](final_study.md) · [Lock](final_lock.json) |
+| What did the acquisition study find? | [Frozen protocol](final_v3_protocol.md) | [Holdout](final_v3.md) · [Selection record](acquisition_selection.json) |
 | Does the model recognize a broken bridge? | [Control design](material_protocol.md) | [Equal-material experiment](material_controls.md) |
 | What was measured on real boards? | [PCB9 archive](segpcbx_audit.md) | [Physical validation](physical_validation.md) · [Replay checksums](replay_manifest.json) |
 | What is original and what remains open? | [Critical review](final_review.md) | [Novelty update](final_novelty.md) · [Next steps](revised_plan.md) |

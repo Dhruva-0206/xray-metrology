@@ -9,5 +9,7 @@ data/
 outputs/
 *.pt
 *.pdf
+!docs/report/*.pdf
 *Handoff*.md
 .cpu/
+node_modules/
