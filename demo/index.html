@@ -143,12 +143,12 @@
       </thead>
       <tbody>
 <!-- results:start -->
-<tr><th scope="row">Standard</th><td>23.2</td><td>46.2</td><td>−23.0 [−29.3, −16.7]</td><td>+3.8</td><td>+2.3</td></tr>
+<tr><th scope="row">Standard</th><td>23.3</td><td>46.3</td><td>−23.0 [−29.3, −16.7]</td><td>+3.8</td><td>+2.3</td></tr>
 <tr><th scope="row">Shifted geometry</th><td>35.0</td><td>60.0</td><td>−25.0 [−31.4, −18.3]</td><td>+0.5</td><td>+6.7</td></tr>
 <tr><th scope="row">Independent projector</th><td>23.8</td><td>49.7</td><td>−25.9 [−32.2, −19.5]</td><td>+5.7</td><td>+3.0</td></tr>
 <tr><th scope="row">Fan beam</th><td>22.3</td><td>54.8</td><td>−32.4 [−38.9, −25.7]</td><td>+0.5</td><td>+1.7</td></tr>
-<tr><th scope="row">Fan beam, close source</th><td>19.2</td><td>59.4</td><td>−40.2 [−45.8, −34.2]</td><td>−5.0</td><td>−1.7</td></tr>
-<tr><th scope="row">Hardening and scatter</th><td>37.2</td><td>60.4</td><td>−23.2 [−29.2, −16.8]</td><td>+3.2</td><td>0.0</td></tr>
+<tr><th scope="row">Fan beam, close source</th><td>19.3</td><td>59.4</td><td>−40.2 [−45.8, −34.2]</td><td>−5.0</td><td>−1.7</td></tr>
+<tr><th scope="row">Hardening and scatter</th><td>37.3</td><td>60.4</td><td>−23.2 [−29.2, −16.8]</td><td>+3.2</td><td>0.0</td></tr>
 <tr><th scope="row">Strong hardening and scatter</th><td>65.6</td><td>73.9</td><td>−8.3 [−12.8, −3.8]</td><td>+2.0</td><td>−2.7</td></tr>
 <tr><th scope="row">Centre error 0.5 px</th><td>28.6</td><td>53.5</td><td>−24.9 [−31.3, −18.5]</td><td>+2.5</td><td>+6.3</td></tr>
 <tr><th scope="row">Fan, physics and centre error</th><td>33.7</td><td>57.3</td><td>−23.7 [−29.8, −17.4]</td><td>−3.2</td><td>−1.0</td></tr>
@@ -187,7 +187,7 @@
 <!-- angles:start -->
 <tr><th scope="row">15 views (baseline)</th><td>15</td><td>35.6</td><td>82.1</td><td>96.6</td></tr>
 <tr><th scope="row">20 evenly spaced views</th><td>20</td><td>28.8</td><td>82.2</td><td>96.7</td></tr>
-<tr><th scope="row">15 views + 5 aimed at the joint</th><td>20</td><td>36.1</td><td>79.1</td><td>97.2</td></tr>
+<tr><th scope="row">15 views + 5 aimed at the joint</th><td>20</td><td>36.1</td><td>79.1</td><td>97.3</td></tr>
 <tr><th scope="row">15 views + 5 repeats of one view</th><td>20</td><td>48.2</td><td>78.7</td><td>96.9</td></tr>
 <!-- angles:end -->
       </tbody>
@@ -197,10 +197,38 @@
   <p class="caption">Averaged over nominal and shifted geometry, 200 test scenes each. <a href="https://github.com/Dhruva-0206/xray-metrology/blob/main/docs/angle_study.md">Full study</a>.</p>
 </section>
 
+<section aria-labelledby="cone-title">
+  <h2 id="cone-title">Figure 5. Does the gap to the ideal observer carry over to 3D?</h2>
+  <p>A final check moved the question from 2D slices to 3D volumes scanned with 15 cone-beam views. A 3D classifier with its own locked cutoff was tested on 600 fresh scenes, half with the joints in the plane of the X-ray source's orbit and half well above or below it, where cone-beam sampling is incomplete.</p>
+  <p>Each row shows how often a method ranks a bridge above its own matched crack, for crack shapes the classifier never saw. In 3D the classifier came within 3.3 points of the exact likelihood-ratio observer, against 9.9 points in 2D, and called 6.4% of unseen cracks bridges. The 3D task is also easier, since even the neck-density baseline ranks most pairs correctly, so the comparison is descriptive.</p>
+  <figure class="chart">
+    <div id="cone" class="chart-box" role="img" aria-label="Pairs ranked correctly by the ideal observer, the classifier and a density baseline, in 2D and 3D"><noscript><p class="note">This chart is drawn with JavaScript. The table below holds the same numbers.</p></noscript></div>
+    <figcaption>Share of bridge and crack pairs ranked correctly, higher is better. The axis starts at 80%; chance is 50%. The label beside each row is the classifier's gap to the ideal observer, in percentage points.</figcaption>
+  </figure>
+  <details class="table-view" open>
+    <summary>Table view</summary>
+    <div class="table-scroll">
+    <table class="results">
+      <thead>
+        <tr><th scope="col">Setting</th><th scope="col">Ideal observer (%)</th><th scope="col">Classifier (%)</th><th scope="col">Density baseline (%)</th><th scope="col">Gap (points)</th><th scope="col">Unseen cracks called bridges (%)</th></tr>
+      </thead>
+      <tbody>
+<!-- cone:start -->
+<tr><th scope="row">2D slices (stress-tested holdout)</th><td>96.7</td><td>86.8</td><td>n/a</td><td>9.9</td><td>23.3</td></tr>
+<tr><th scope="row">3D, joints in the orbit plane</th><td>99.8</td><td>96.5</td><td>91.1</td><td>3.3</td><td>5.7</td></tr>
+<tr><th scope="row">3D, joints off the orbit plane</th><td>99.4</td><td>96.1</td><td>90.2</td><td>3.3</td><td>7.2</td></tr>
+<!-- cone:end -->
+      </tbody>
+    </table>
+    </div>
+  </details>
+  <p class="caption">2D: standard condition of the stress-tested holdout, 150 test scenes. 3D: 300 test scenes in each row. <a href="https://github.com/Dhruva-0206/xray-metrology/blob/main/docs/cone_study.md">Full study</a>.</p>
+</section>
+
 <section aria-labelledby="limits-title">
   <h2 id="limits-title">What this does not show</h2>
   <ul class="limits">
-    <li>The scenes are two-dimensional simulations. No real scanner, board or electrical test was involved.</li>
+    <li>All scenes are simulations: two-dimensional in the main study, and coarse 64-voxel volumes without scatter or a board in the 3D check. No real scanner, board or electrical test was involved.</li>
     <li>The joint positions are given to every detector. Only small position errors (0.5 px) were tested.</li>
     <li>The gain shrank to 8.3 points under the strongest beam physics, where every detector, including the ideal observer, degraded.</li>
     <li>False alarms on clearly open pairs rose slightly, by 1.6 points on average and by about 6 points under shifted geometry and position error.</li>

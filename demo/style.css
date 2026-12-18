@@ -160,6 +160,7 @@ td { font-variant-numeric: tabular-nums; }
 .swatch { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.45rem; vertical-align: -0.05rem; }
 .swatch-new { background: var(--series-new); }
 .swatch-old { background: var(--series-old); }
+.swatch-ideal { background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
 
 .call-right::after { content: " (correct)"; color: var(--ink-2); }
 .call-wrong { color: var(--wrong); font-weight: 600; }
@@ -179,6 +180,7 @@ td { font-variant-numeric: tabular-nums; }
 .chart .series-old { stroke: var(--series-old); fill: none; stroke-width: 2; }
 .chart .dot-new { fill: var(--series-new); stroke: var(--paper); stroke-width: 2; }
 .chart .dot-old { fill: var(--series-old); stroke: var(--paper); stroke-width: 2; }
+.chart .dot-ideal { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
 .chart .link-line { stroke: #c9c9c2; stroke-width: 2; }
 .chart .cursor { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
 .chart .hit { fill: transparent; }

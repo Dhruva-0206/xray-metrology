@@ -153,10 +153,10 @@
     tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + "px";
   }
 
-  function legend(box) {
+  function legend(box, items) {
     var l = document.createElement("div");
     l.className = "legend";
-    METHODS.forEach(function (m) {
+    (items || METHODS).forEach(function (m) {
       var span = document.createElement("span");
       var sw = document.createElement("span");
       sw.className = "swatch " + m.swatch;
@@ -328,6 +328,60 @@
   }
   if (angleSelect) angleSelect.addEventListener("change", renderAngles);
 
+  // ---------- Figure 5: 2D against 3D ----------
+  var coneBox = $("cone");
+  var coneTip = coneBox ? makeTooltip(coneBox) : null;
+  if (coneBox && D.cone) {
+    legend(coneBox, [
+      { swatch: "swatch-ideal", name: "Ideal observer" },
+      { swatch: "swatch-new", name: "Classifier" },
+      { swatch: "swatch-old", name: "Density baseline (3D only)" }
+    ]);
+  }
+  function renderCone() {
+    if (!coneBox || !D.cone) return;
+    var rows = D.cone;
+    var W = Math.max(300, coneBox.clientWidth);
+    var narrow = W < 560;
+    var labelW = narrow ? 0 : 250, gapW = 70, rowH = narrow ? 50 : 38;
+    var m = { l: labelW + 10, r: gapW, t: 22, b: 34 };
+    var iw = W - m.l - m.r, H = m.t + rows.length * rowH + m.b;
+    var X = function (v) { return m.l + (v - 80) / 20 * iw; };
+    clear(coneBox);
+    coneBox.appendChild(coneTip);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, "aria-hidden": "true" }, coneBox);
+    [80, 85, 90, 95, 100].forEach(function (v) {
+      el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, class: v === 80 ? "axis" : "grid" }, svg);
+      text(svg, X(v), H - m.b + 18, v + "%", { "text-anchor": "middle" });
+    });
+    text(svg, W - 4, 14, "Gap", { "text-anchor": "end" });
+    rows.forEach(function (r, i) {
+      var y = m.t + i * rowH + (narrow ? 34 : rowH / 2);
+      var band = el("rect", { x: 0, y: m.t + i * rowH, width: W, height: rowH, class: "hit" }, svg);
+      if (narrow) text(svg, m.l, y - 16, r.label, { class: "label-strong" });
+      else text(svg, labelW, y + 4, r.label, { "text-anchor": "end", class: "label-strong" });
+      el("line", { x1: X(r.classifier), x2: X(r.ideal), y1: y, y2: y, class: "link-line" }, svg);
+      if (r.placement !== null) el("circle", { cx: X(r.placement), cy: y, r: 5, class: "dot-old" }, svg);
+      el("circle", { cx: X(r.classifier), cy: y, r: 6, class: "dot-new" }, svg);
+      el("circle", { cx: X(r.ideal), cy: y, r: 5, class: "dot-ideal" }, svg);
+      text(svg, W - 4, y + 4, r.gap.toFixed(1), { "text-anchor": "end", class: "label-strong" });
+      band.addEventListener("pointermove", function (e) {
+        var b = svg.getBoundingClientRect();
+        band.setAttribute("class", "row-hover");
+        svg.insertBefore(band, svg.firstChild);
+        var lines = [
+          { text: r.label },
+          { text: "Ideal observer: " + r.ideal.toFixed(1) + "%" },
+          { text: "Classifier: " + r.classifier.toFixed(1) + "%" }
+        ];
+        if (r.placement !== null) lines.push({ text: "Density baseline: " + r.placement.toFixed(1) + "%" });
+        lines.push({ text: "Unseen cracks called bridges: " + r.called.toFixed(1) + "%" });
+        placeTip(coneTip, coneBox, e.clientX - b.left, y * b.height / H, lines);
+      });
+      band.addEventListener("pointerleave", function () { band.setAttribute("class", "hit"); coneTip.hidden = true; });
+    });
+  }
+
   // Redraw charts at the size they are shown, so text stays legible on phones.
   var pending = null;
   function redraw() {
@@ -335,6 +389,7 @@
     renderCurve();
     renderDumbbell();
     renderAngles();
+    renderCone();
   }
   redraw();
   if (window.ResizeObserver) {

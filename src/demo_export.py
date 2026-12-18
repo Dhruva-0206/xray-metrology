@@ -5,6 +5,8 @@ Every number shown by the demo comes from the confirmatory test sets and the com
 """
 import csv
 import json
+import sys
+from decimal import ROUND_HALF_UP, Decimal
 import numpy as np
 
 from src.final_score import LOCK, digest, load, restore, score_all
@@ -24,6 +26,30 @@ TITLES = {"standard":"Standard","shift":"Shifted geometry","ray":"Independent pr
           "combined":"Fan, physics and centre error"}
 CROP = 32                      # half-width of the displayed field in pixels
 ZOOM = 8                       # half-width of the magnified neck view
+
+
+def pct(v):
+    """Percent to one decimal, halves rounded up, as in the written reports."""
+    return float(Decimal(str(round(100*float(v),9))).quantize(Decimal("0.1"),ROUND_HALF_UP))
+
+
+def final_tables():
+    """Per-condition rates and paired changes from the committed stress-tested holdout."""
+    rows = list(csv.DictReader(open(BASE/"docs/results/final-paired.csv")))
+    summary = list(csv.DictReader(open(BASE/"docs/results/final-summary.csv")))
+    def find(cond,metric):
+        r = next(r for r in rows if r["rule"]=="own" and r["metric"]==metric and r["reference"]=="combined"
+                 and r["condition"]==cond)
+        return [pct(r[k]) for k in ("delta","lo","hi")]
+    def rate(cond,method,metric):
+        r = next(r for r in summary if r["rule"]=="own" and r["condition"]==cond and r["method"]==method)
+        return pct(r[metric])
+    conditions = [dict(id=c,title=TITLES[c],held=find(c,"held"),sensitivity=find(c,"sensitivity"),
+                       open=find(c,"open"),patch=rate(c,"patch","held"),combined=rate(c,"combined","held"),
+                       v3=rate(c,"v3","held"))
+                  for c in CONDITIONS]
+    return dict(conditions=conditions,primary=find("pooled","held"),primary_sensitivity=find("pooled","sensitivity"),
+                primary_open=find("pooled","open"))
 
 
 def png(path,a,lo,hi):
@@ -53,10 +79,59 @@ def angles():
         out[dom] = []
         for arm in ARM_LABEL:
             rs = [r for r in rows if r["arm"]==arm and (dom=="pooled" or r["domain"]==dom)]
-            mean = lambda k: round(100*sum(float(r[k]) for r in rs)/len(rs),1)
+            mean = lambda k: pct(sum(float(r[k]) for r in rs)/len(rs))
             out[dom].append(dict(arm=arm,label=ARM_LABEL[arm],exposures=15 if arm=="base15" else 20,
                                  held=mean("held"),sensitivity=mean("sensitivity"),ideal=mean("held_ideal")))
     return out
+
+
+def cone():
+    """Held-out within-pair ranking in 2D (final study, standard) and 3D (cone-beam check)."""
+    rows = list(csv.DictReader(open(BASE/"docs/results/cone-summary.csv")))
+    final = next(r for r in csv.DictReader(open(BASE/"docs/results/final-summary.csv"))
+                 if r["condition"]=="standard" and r["method"]=="patch" and r["rule"]=="own")
+    out = [dict(id="2d",label="2D slices (stress-tested holdout)",classifier=pct(final["held_2afc"]),
+                ideal=pct(final["held_ideal"]),placement=None,called=pct(final["held"]),scenes=150,
+                gap=pct(float(final["held_ideal"])-float(final["held_2afc"])))]
+    for dom,label in (("mid","3D, joints in the orbit plane"),("off","3D, joints off the orbit plane")):
+        get = lambda m,k: pct(next(r for r in rows if r["domain"]==dom and r["method"]==m)[k])
+        out.append(dict(id=dom,label=label,classifier=get("patch","held_2afc"),ideal=get("patch","held_ideal"),
+                        placement=get("placement","held_2afc"),called=get("patch","held"),scenes=300,
+                        gap=get("patch","held_gap")))
+    return out
+
+
+def tables(data):
+    """Write results.js and fill the static tables from data."""
+    # A script file rather than JSON so the page also works when opened from disk.
+    (DEMO/"results.js").write_text("window.DEMO="+json.dumps(data,separators=(",",":"))+";\n")
+    def signed(v):
+        return "0.0" if abs(v)<.05 else f"{v:+.1f}".replace("-","\u2212")
+    page = (DEMO/"index.html").read_text(encoding="utf-8")
+    def fill(tag,rows_html):
+        nonlocal page
+        a,b = page.index(f"<!-- {tag}:start -->"),page.index(f"<!-- {tag}:end -->")
+        page = page[:a]+f"<!-- {tag}:start -->\n"+rows_html+"\n"+page[b:]
+    fill("results","\n".join(
+        f'<tr><th scope="row">{c["title"]}</th><td>{c["patch"]:.1f}</td><td>{c["combined"]:.1f}</td>'
+        f'<td>{signed(c["held"][0])} [{signed(c["held"][1])}, {signed(c["held"][2])}]</td>'
+        f'<td>{signed(c["sensitivity"][0])}</td><td>{signed(c["open"][0])}</td></tr>' for c in data["conditions"]))
+    fill("angles","\n".join(
+        f'<tr><th scope="row">{r["label"]}</th><td>{r["exposures"]}</td><td>{r["held"]:.1f}</td>'
+        f'<td>{r["sensitivity"]:.1f}</td><td>{r["ideal"]:.1f}</td></tr>' for r in data["angle"]["pooled"]))
+    fill("cone","\n".join(
+        f'<tr><th scope="row">{r["label"]}</th><td>{r["ideal"]:.1f}</td><td>{r["classifier"]:.1f}</td>'
+        f'<td>{"n/a" if r["placement"] is None else format(r["placement"],".1f")}</td>'
+        f'<td>{r["gap"]:.1f}</td><td>{r["called"]:.1f}</td></tr>' for r in data["cone"]))
+    (DEMO/"index.html").write_text(page,encoding="utf-8")
+
+
+def refresh():
+    """Update the study tables in results.js without regenerating scenes or images."""
+    text = (DEMO/"results.js").read_text()
+    data = json.loads(text[len("window.DEMO="):].rstrip().rstrip(";"))
+    data.update(final_tables(),angle=angles(),cone=cone())
+    tables(data)
 
 
 def main():
@@ -75,19 +150,8 @@ def main():
                      for m in ("patch","combined")}
     pooled = {m:[{k:round(float(np.mean([curves[c][m][i][k] for c in CONDITIONS])),4)
                   for k in curves[CONDITIONS[0]][m][0]} for i in range(len(targets))] for m in ("patch","combined")}
-    rows = list(csv.DictReader(open(BASE/"docs/results/final-paired.csv")))
-    summary = list(csv.DictReader(open(BASE/"docs/results/final-summary.csv")))
-    def find(cond,metric):
-        r = next(r for r in rows if r["rule"]=="own" and r["metric"]==metric and r["reference"]=="combined"
-                 and r["condition"]==cond)
-        return [round(float(r[k])*100,1) for k in ("delta","lo","hi")]
-    def rate(cond,method,metric):
-        r = next(r for r in summary if r["rule"]=="own" and r["condition"]==cond and r["method"]==method)
-        return round(float(r[metric])*100,1)
-    conditions = [dict(id=c,title=TITLES[c],held=find(c,"held"),sensitivity=find(c,"sensitivity"),
-                       open=find(c,"open"),patch=rate(c,"patch","held"),combined=rate(c,"combined","held"),
-                       v3=rate(c,"v3","held"))
-                  for c in CONDITIONS]
+    tabs = final_tables()
+    conditions = tabs["conditions"]
     net = network()
     cases = []
     for c in SHOWN:
@@ -129,28 +193,10 @@ def main():
             print(c,n,flush=True)
     angle = angles()
     data = dict(lock=EXPECTED,angle=angle,targets=[float(t) for t in targets],curves=curves,pooled=pooled,
-                conditions=conditions,cases=cases,crop=2*CROP,
-                primary=find("pooled","held"),primary_sensitivity=find("pooled","sensitivity"),
-                primary_open=find("pooled","open"))
-    # A script file rather than JSON so the page also works when opened from disk.
-    (DEMO/"results.js").write_text("window.DEMO="+json.dumps(data,separators=(",",":"))+";\n")
-    def signed(v):
-        return "0.0" if abs(v)<.05 else f"{v:+.1f}".replace("-","\u2212")
-    rows_html = "\n".join(
-        f'<tr><th scope="row">{c["title"]}</th><td>{c["patch"]:.1f}</td><td>{c["combined"]:.1f}</td>'
-        f'<td>{signed(c["held"][0])} [{signed(c["held"][1])}, {signed(c["held"][2])}]</td>'
-        f'<td>{signed(c["sensitivity"][0])}</td><td>{signed(c["open"][0])}</td></tr>' for c in conditions)
-    page = (DEMO/"index.html").read_text(encoding="utf-8")
-    a,b = page.index("<!-- results:start -->"),page.index("<!-- results:end -->")
-    page = page[:a]+"<!-- results:start -->\n"+rows_html+"\n"+page[b:]
-    rows_html = "\n".join(
-        f'<tr><th scope="row">{r["label"]}</th><td>{r["exposures"]}</td><td>{r["held"]:.1f}</td>'
-        f'<td>{r["sensitivity"]:.1f}</td><td>{r["ideal"]:.1f}</td></tr>' for r in angle["pooled"])
-    a,b = page.index("<!-- angles:start -->"),page.index("<!-- angles:end -->")
-    page = page[:a]+"<!-- angles:start -->\n"+rows_html+"\n"+page[b:]
-    (DEMO/"index.html").write_text(page,encoding="utf-8")
+                cases=cases,crop=2*CROP,cone=cone(),**tabs)
+    tables(data)
     print(len(cases),"cases")
 
 
 if __name__=="__main__":
-    main()
+    refresh() if sys.argv[1:]==["--tables"] else main()

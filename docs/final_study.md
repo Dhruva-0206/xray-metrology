@@ -59,7 +59,7 @@ Rates for held-out shapes, new classifier against the locked combined detector, 
 |Independent projector|23.7% vs 49.7%|−25.9 [−32.2, −19.5]|+5.7|+3.0|
 |Fan beam, source 320 px|22.3% vs 54.7%|−32.4 [−38.9, −25.7]|+0.5|+1.7|
 |Fan beam, source 200 px (out of range)|19.3% vs 59.4%|−40.2 [−45.8, −34.2]|−5.0|−1.7|
-|Beam hardening and scatter|37.2% vs 60.4%|−23.2 [−29.2, −16.8]|+3.2|0.0|
+|Beam hardening and scatter|37.3% vs 60.4%|−23.2 [−29.2, −16.8]|+3.2|0.0|
 |Strong hardening and scatter (out of range)|65.6% vs 73.9%|−8.3 [−12.8, −3.8]|+2.0|−2.7|
 |Centre error 0.5 px|28.6% vs 53.5%|−24.9 [−31.3, −18.5]|+2.5|+6.3|
 |Fan, physics and centre error together|33.7% vs 57.3%|−23.7 [−29.8, −17.4]|−3.2|−1.0|
