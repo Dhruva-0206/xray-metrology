@@ -113,6 +113,16 @@ def main():
     primary,sens = fp["own","held","combined","pooled"],fp["own","sensitivity","combined","pooled"]
     check(float(primary["hi"])<0 and float(sens["lo"])>-.05,"final success")
     print("Held-out shape alarm change",round(float(primary["delta"]),5),"sensitivity lower",round(float(sens["lo"]),5))
+    angle = {(r["domain"],r["arm"]):r for r in rows("angle-summary")}
+    check(len(angle)==8,"angle inventory")
+    for r in rows("angle-paired"):
+        doms = ("nominal","shift") if r["domain"]=="pooled" else (r["domain"],)
+        delta = sum(float(angle[d,r["arm"]][r["metric"]])-float(angle[d,r["reference"]][r["metric"]]) for d in doms)/len(doms)
+        check(isclose(delta,float(r["delta"]),abs_tol=1e-9) and float(r["lo"])<=float(r["delta"])<=float(r["hi"]),
+              "angle "+r["contrast"]+" "+r["metric"])
+    ap = next(r for r in rows("angle-paired") if r["contrast"]=="primary" and r["metric"]=="held" and r["domain"]=="pooled")
+    print("Targeted minus repeated held-out alarm change",round(float(ap["delta"]),5),
+          [round(float(ap["lo"]),5),round(float(ap["hi"]),5)])
     filtered = [r for r in rows("pcb-spatial") if r["model"]=="intensity"]
     check([sum(int(r[k]) for r in filtered) for k in ("labels","tp","pred","matched","refs")]
           ==[422,387,595,535,618],"PCB9")

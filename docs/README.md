@@ -58,3 +58,7 @@ The thesis-style Word report will be linked from the main README when complete. 
 ## 11 · Stress-tested varied-shape classifier
 
 [Protocol](final_protocol.md) · [Lock](final_lock.json) · [Confirmatory holdout under nine conditions](final_study.md)
+
+## 12 · Targeted projections
+
+[Protocol](angle_protocol.md) · [Lock](angle_lock.json) · [Aimed, uniform and repeated extra views](angle_study.md)

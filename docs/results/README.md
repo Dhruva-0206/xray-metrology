@@ -66,3 +66,7 @@ Development only, keys 150000–160399, with cutoffs set at 80% sensitivity on e
 ## Stress-tested confirmatory holdout
 
 [Summary](final-summary.csv) · [Paired contrasts](final-paired.csv). `rule` is `own` for each condition's calibration cutoff (prespecified) or `standard` for the standard-condition cutoff (calibration transfer). `held` covers the staircase and void-chain families that never enter training. Paired rows subtract the reference from the patch classifier, with pooled rows averaging the nine conditions equally. See the [study](../final_study.md).
+
+## Targeted projections
+
+[Summary](angle-summary.csv) · [Paired contrasts](angle-paired.csv). One row per domain and arm: `base15`, `uniform20`, `targeted20` (five views within 12° of the joint axis) and `repeat20` (five repeats of the view nearest the axis). `held` covers the staircase and void-chain families. `_2afc` is within-pair ranking and `_ideal` the exact likelihood-ratio observer under that arm's projections. Paired rows subtract `reference` from `arm`; pooled rows average the nominal and shifted domains equally. See the [study](../angle_study.md).
