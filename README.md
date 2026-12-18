@@ -275,7 +275,7 @@ The latest recorded suite passed **215 tests**. The [same-machine replay](docs/p
 | [Development log](docs/development_log.md) | Run identifiers, checks and methodological changes |
 | [Research roadmap](docs/revised_plan.md) | Original questions, decisions and remaining experiments |
 
-## Next experiments
+## Status and extensions
 
 The planned experiments are complete. The [stress-tested holdout](docs/final_study.md) met its prespecified criterion. The [targeted-angle study](docs/angle_study.md) found that evenly spaced extra views help the classifier and aimed ones do not. The [3D cone-beam check](docs/cone_study.md) found the classifier closer to the ideal observer in 3D than in 2D. Natural extensions include real labelled bridge and break scans, polychromatic 3D physics, board backgrounds, and finer volumes for hairline cuts.
 

@@ -1,6 +1,6 @@
 # Critical review of the completed pilot
 
-[Project record](project.md) · [Full numeric tables](../EXPERIMENT.md) · [Local model comparison](../outputs/combined_v1/comparison.json)
+[Project record](project.md) · [Full numeric tables](../EXPERIMENT.md) · Local model comparison (`outputs/combined_v1/comparison.json`, local only)
 
 **Decision as a paper today — reject and invite resubmission.** The engineering work is substantial for an undergraduate project. The strongest result so far is a diagnosis of a measurement confound. The proposed industrial outcome has not been tested.
 
@@ -39,5 +39,3 @@ These are earlier exploratory validation results, with eight acquisition variant
 ## Readiness judgment
 
 Engineering prototype 8/10. Research evidence 5/10. Application relevance 8/10. Demonstrated novelty 4/10. Real-world outcome validation 2/10. These are subjective judgments about different dimensions, not weighted publication scores. The previous broader prototype assessment and the stricter reviewer assessment used different criteria.
-
-For an internship interview, be ready to explain how projections differ from reconstructions, why a ramp filter is used, where the measured edge moves, how gradients propagate, what a projection residual cannot prove, how the split avoids leakage and which claims FICS permits. Demonstrate ownership by reproducing at least one failure and defending the choices and limits, including AI assistance.

@@ -9,5 +9,5 @@ data/
 outputs/
 *.pt
 *.pdf
-UF_SCAN_Lab_Codex_Handoff.md
+*Handoff*.md
 .cpu/

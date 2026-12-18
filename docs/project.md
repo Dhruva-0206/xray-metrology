@@ -16,7 +16,7 @@ The unit of analysis is a prelocalized pair in a simulated two-dimensional cross
 
 ## How the question changed
 
-1. The initial shortlist included retrieval assistance, few-shot segmentation, acquisition planning and measurement reliability. A controlled gap experiment offered known geometry and a decision whose errors could be counted. [Original context, local only](../UF_SCAN_Lab_Codex_Handoff.md).
+1. The initial shortlist included retrieval assistance, few-shot segmentation, acquisition planning and measurement reliability. A controlled gap experiment offered known geometry and a decision whose errors could be counted.
 2. V1 asked whether boundary and projection losses preserved the minimum horizontal gap. The combined CNN reduced absolute signed bias but did not improve the decision count against the image-only CNN.
 3. The reviewer audit exposed substantial quantization effects. The literature review showed prior work on opposing interfaces, measurement uncertainty and task-based evaluation. A calibrated gap margin became the comparator for an uncertainty study.
 4. The industrial review found direct demand for bridge detection and verification of suspected defects. We found no basis for treating six pixels as a manufacturing tolerance. Bridge presence is the proposed primary outcome. Positive clearance remains a diagnostic for separated cases.
@@ -32,7 +32,7 @@ The unit of analysis is a prelocalized pair in a simulated two-dimensional cross
 | [Original novelty assessment](research_gap.md) and [clearance hypotheses](hypotheses.md) | Historical V1 questions and proposed controls |
 | [Industrial need, updated novelty and data feasibility](applicability.md) | Why the application changed and what remains unverified |
 | [Bridge study protocol](bridge_protocol.md) | Proposed V2 steps, comparisons, decision rules and stopping criteria |
-| [Local FICS audit](../outputs/fics/review.md) and [inventory](../outputs/fics/manifest.csv) | Acquisition details, images, limitations and missing export. These files stay local. |
+| Local FICS audit (`outputs/fics/review.md`, local only) and inventory (`outputs/fics/manifest.csv`, local only) | Acquisition details, images, limitations and missing export. These files stay local. |
 
 ## Evidence ledger
 
@@ -43,10 +43,10 @@ The unit of analysis is a prelocalized pair in a simulated two-dimensional cross
 | 2DeteCT | Slice 04531, three scan modes, 16 TIFFs decoded and checked. | Fan-beam pipeline resource. No bridge labels. |
 | FICS | One Rasp Pi Zero Battery assembly. Outer ZIP and five nested archives verified. 1,001 projection TIFFs, 1,001 JPGs, eight previews, 3,123 reconstructed TIFFs and 25 VG Studio files. | No independent gaps or confirmed bridges identified. No model results on this assembly. |
 | SegPCBX | Access requested. Annotated solder balls described by UF. | No download verified. Masks alone do not establish bridging. |
-| Alternative data | XPACT access was unresolved at handoff. The production data in the 2026 bridge paper are confidential. | No verified external labeled bridge test set yet. |
+| Alternative data | XPACT access was unresolved when the project began. The production data in the 2026 bridge paper are confidential. | No verified external labeled bridge test set yet. |
 
 The original FICS ZIP was retrieved from UF using a direct link. Registration requests were reported for FICS and SegPCBX. Access confirmation and redistribution terms have not been verified. Keep archives, contact sheets and local results out of public releases. The FICS ZIP was finalized after the WinRAR test. The original Python error concerned Deflate64 on the README.
 
 ## Provenance
 
-The private [repository](https://github.com/Dhruva-0206/xray-metrology) contains the pilot at 344f4f6, 7979850, bb8ebf4, 23b4789 and 57276c9. AI assistance was used for implementation, analysis and literature synthesis. Git attribution alone does not describe project ownership. Review the methods and verify cited sources before presenting the work. See the [development log](development_log.md) for the [measurement audit](measurement_results.md), V2 generation and [detectability study](detectability_protocol.md). Links to data, outputs and the original handoff require local files.
+The private [repository](https://github.com/Dhruva-0206/xray-metrology) contains the pilot at 344f4f6, 7979850, bb8ebf4, 23b4789 and 57276c9. AI assistance was used for implementation, analysis and literature synthesis. Git attribution alone does not describe project ownership. Review the methods and verify cited sources before presenting the work. See the [development log](development_log.md) for the [measurement audit](measurement_results.md), V2 generation and [detectability study](detectability_protocol.md). Paths under `data/` and `outputs/` refer to local files that are not published.
