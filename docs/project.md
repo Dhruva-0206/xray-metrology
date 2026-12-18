@@ -49,4 +49,4 @@ The original FICS ZIP was retrieved from UF using a direct link. Registration re
 
 ## Provenance
 
-The private [repository](https://github.com/Dhruva-0206/xray-metrology) contains the pilot at 344f4f6, 7979850, bb8ebf4, 23b4789 and 57276c9. See the [development log](development_log.md) for the [measurement audit](measurement_results.md), V2 generation and [detectability study](detectability_protocol.md). Paths under `data/` and `outputs/` refer to local files that are not published.
+The [repository](https://github.com/Dhruva-0206/xray-metrology) contains the pilot at 344f4f6, 7979850, bb8ebf4, 23b4789 and 57276c9. See the [development log](development_log.md) for the [measurement audit](measurement_results.md), V2 generation and [detectability study](detectability_protocol.md). Paths under `data/` and `outputs/` refer to local files that are not published.

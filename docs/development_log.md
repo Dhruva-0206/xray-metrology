@@ -61,7 +61,7 @@ Limitations include known centers, shared simulation, training only on open V1 p
 
 ## Repository workflow
 
-After each major completed milestone, update this log, run relevant tests and push the reviewed source, tests and documentation to the private repository. Verify the project owner's GitHub identity as sole author and committer, omit attribution trailers, and check remote attribution after pushing. Keep datasets, model weights, generated outputs, raw logs, personal files, credentials and environments local.
+After each major completed milestone, update this log, run relevant tests and push the reviewed source, tests and documentation to the repository. Verify the project owner's GitHub identity as sole author and committer, omit attribution trailers, and check remote attribution after pushing. Keep datasets, model weights, generated outputs, raw logs, personal files, credentials and environments local.
 
 ## 16 December 2026 — frozen threshold sensitivity
 
