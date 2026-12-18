@@ -70,3 +70,7 @@ Development only, keys 150000–160399, with cutoffs set at 80% sensitivity on e
 ## Targeted projections
 
 [Summary](angle-summary.csv) · [Paired contrasts](angle-paired.csv). One row per domain and arm: `base15`, `uniform20`, `targeted20` (five views within 12° of the joint axis) and `repeat20` (five repeats of the view nearest the axis). `held` covers the staircase and void-chain families. `_2afc` is within-pair ranking and `_ideal` the exact likelihood-ratio observer under that arm's projections. Paired rows subtract `reference` from `arm`; pooled rows average the nominal and shifted domains equally. See the [study](../angle_study.md).
+
+## 3D cone-beam check
+
+[Summary](cone-summary.csv) · [Intervals](cone-intervals.csv). Summary rows give each domain (`mid`, `off`) and detector (`patch` for the 3D classifier, `placement` for neck density) at the locked cutoffs. `_2afc` is within-pair ranking, `_ideal` the exact likelihood-ratio observer and `_gap` their difference. `held_fraction` is (2AFC − 0.5)/(ideal − 0.5). Interval rows give an estimate and a percentile 95% interval from 5,000 whole-scene draws; pooled rows average the two domains equally, and `patch_minus_placement` rows are paired differences. See the [study](../cone_study.md).

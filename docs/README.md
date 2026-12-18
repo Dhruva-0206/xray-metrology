@@ -62,3 +62,7 @@ The thesis-style Word report will be linked from the main README when complete. 
 ## 12 · Targeted projections
 
 [Protocol](angle_protocol.md) · [Lock](angle_lock.json) · [Aimed, uniform and repeated extra views](angle_study.md)
+
+## 13 · 3D cone-beam check
+
+[Protocol](cone_protocol.md) · [Lock](cone_lock.json) · [Learned 3D classifier against the exact ideal observer](cone_study.md)

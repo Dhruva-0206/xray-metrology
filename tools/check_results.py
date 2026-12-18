@@ -123,6 +123,23 @@ def main():
     ap = next(r for r in rows("angle-paired") if r["contrast"]=="primary" and r["metric"]=="held" and r["domain"]=="pooled")
     print("Targeted minus repeated held-out alarm change",round(float(ap["delta"]),5),
           [round(float(ap["lo"]),5),round(float(ap["hi"]),5)])
+    cone = {(r["domain"],r["method"]):r for r in rows("cone-summary")}
+    check(len(cone)==4,"cone inventory")
+    for r in rows("cone-intervals"):
+        doms = ("mid","off") if r["domain"]=="pooled" else (r["domain"],)
+        if r["method"]=="patch_minus_placement":
+            value = sum(float(cone[d,"patch"][r["quantity"]])-float(cone[d,"placement"][r["quantity"]]) for d in doms)/len(doms)
+        else:
+            value = sum(float(cone[d,r["method"]][r["quantity"]]) for d in doms)/len(doms)
+        check(isclose(value,float(r["estimate"]),abs_tol=1e-9) and float(r["lo"])<=value<=float(r["hi"]),
+              "cone "+r["method"]+" "+r["quantity"]+" "+r["domain"])
+    for d in ("mid","off"):
+        for m in ("patch","placement"):
+            g = float(cone[d,m]["held_ideal"])-float(cone[d,m]["held_2afc"])
+            check(isclose(g,float(cone[d,m]["held_gap"]),abs_tol=1e-9),"cone gap "+d+" "+m)
+    cp = next(r for r in rows("cone-intervals") if r["domain"]=="pooled" and r["method"]=="patch" and r["quantity"]=="held_gap")
+    check(0<float(cp["lo"]) and float(cp["hi"])<.099,"cone endpoints")
+    print("3D held-out gap to the ideal",round(float(cp["estimate"]),5),[round(float(cp["lo"]),5),round(float(cp["hi"]),5)])
     filtered = [r for r in rows("pcb-spatial") if r["model"]=="intensity"]
     check([sum(int(r[k]) for r in filtered) for k in ("labels","tp","pred","matched","refs")]
           ==[422,387,595,535,618],"PCB9")

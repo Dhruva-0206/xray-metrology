@@ -45,6 +45,7 @@ A separate experiment exposed a more fundamental limitation. When a simulated br
 | Can a detector recover that information? | **Largely, on familiar breaks.** A classifier on raw and enhanced reconstruction patches more than halved nominal central-cut false alarms (52.5% → 24.5%) at unchanged sensitivity. Trained on the central cut alone, it did not confirm transfer to new slit shapes. [Study](docs/connect_study.md) |
 | Does it work on unseen break shapes and realistic conditions? | **Yes, in simulation.** Trained on varied break shapes with randomised projector and beam physics, it called 25.2 points fewer never-seen break types bridges [−27.2, −23.2] at unchanged sensitivity. The gain held across nine conditions: an independent projector, fan beam, beam hardening with scatter, joint-centre error and two out-of-range settings. [Study](docs/final_study.md) |
 | Do aimed extra views help that classifier? | **No net gain.** At equal dose, five views aimed near the joint beat five repeats of one view (−12.1 points [−14.5, −9.7]), but only because repeats hurt. Aimed views matched the 15-view baseline. Five uniformly spaced extra views helped most (−6.8 [−9.2, −4.4]). The ideal observer barely separated the four acquisitions. [Study](docs/angle_study.md) |
+| Does the gap to the ideal observer carry over to 3D? | **No, it narrows.** With 15 cone-beam views on simulated 3D volumes, a learned 3D classifier ranked 96.3% of held-out pairs correctly against 99.6% for the ideal. That keeps 0.93 [0.92, 0.95] of the ideal's advantage, against 0.79 in 2D, and the gap is 3.3 points [2.5, 4.1]. It called 6.4% of held-out breaks bridges at 81% sensitivity. The 3D task is also easier, so the comparison is descriptive. [Study](docs/cone_study.md) |
 
 > **Scope.** Bridge labels come from the synthetic generator. FICS and SegPCBX supply physical X-ray images for separate localization and measurement studies. Electrical continuity on manufactured boards remains unverified.
 
@@ -224,6 +225,7 @@ SAM 3 was evaluated separately using text, visual examples and negative prompts.
 | [Count-domain classifier](docs/connect_study.md) | Is connectivity evidence lost in reconstruction? An ideal-observer analysis and a patch classifier showed that the existing views carry much more of it than earlier detectors used. |
 | [Varied shapes and stress tests](docs/final_study.md) | Does the classifier transfer to unseen break shapes and other scanner physics? Training on varied shapes with randomised physics confirmed it across nine conditions. |
 | [Targeted angles](docs/angle_study.md) | Do extra views help once the detector reads connectivity? Evenly spaced views helped; aimed and repeated views did not, although they carried the same information. |
+| [3D cone-beam check](docs/cone_study.md) | Does the gap between information and detector performance carry over to 3D? A 3D classifier came within 3.3 points of the ideal observer on unseen break shapes, mid-plane and off-plane alike. |
 
 ## Interpretation and related work
 
@@ -260,7 +262,7 @@ python -m src.unseen_plot
 python -m unittest discover -s tests -v
 ```
 
-The latest recorded suite passed **207 tests**. The [same-machine replay](docs/physical_validation.md) checked 17 artifacts from the V3 and physical studies. This replay predates the equal-material extension. Complete experimental runs also need local checkpoints, historical fitting banks and authorized datasets. The [replay manifest](docs/replay_manifest.json) records checksums and environment details.
+The latest recorded suite passed **215 tests**. The [same-machine replay](docs/physical_validation.md) checked 17 artifacts from the V3 and physical studies. This replay predates the equal-material extension. Complete experimental runs also need local checkpoints, historical fitting banks and authorized datasets. The [replay manifest](docs/replay_manifest.json) records checksums and environment details.
 
 ### Repository guide
 
@@ -275,7 +277,7 @@ The latest recorded suite passed **207 tests**. The [same-machine replay](docs/p
 
 ## Next experiments
 
-The [stress-tested holdout](docs/final_study.md) met its prespecified criterion. The [targeted-angle study](docs/angle_study.md) found that evenly spaced extra views help the classifier and aimed ones do not. One experiment remains before the final write-up: whether the gap between measured information and detector performance carries over to 3D cone-beam geometry.
+The planned experiments are complete. The [stress-tested holdout](docs/final_study.md) met its prespecified criterion. The [targeted-angle study](docs/angle_study.md) found that evenly spaced extra views help the classifier and aimed ones do not. The [3D cone-beam check](docs/cone_study.md) found the classifier closer to the ideal observer in 3D than in 2D. Natural extensions include real labelled bridge and break scans, polychromatic 3D physics, board backgrounds, and finer volumes for hairline cuts.
 
 **Long-form research report** · A thesis-style Word document is planned. The research notebook contains the current detailed record.
 
