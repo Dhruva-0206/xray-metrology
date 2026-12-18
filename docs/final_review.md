@@ -1,16 +1,12 @@
-# Final independent-style referee report
+# Final internal critical review
 
 17 December 2026 · Reviewed through commit ea023a8 · [Novelty reassessment](final_novelty.md) · [Frozen protocol](final_v3_protocol.md) · [Held-out results](final_v3.md) · [Physical evidence](physical_validation.md)
 
-This is an internal adversarial review of the code, records and aggregate outcomes. It is not external peer review. No model, evaluation case, decision threshold or primary endpoint was changed during review.
+This is an internal adversarial review of the code, records and aggregate outcomes. It is not an external review. No model, evaluation case, decision threshold or primary endpoint was changed during review.
 
-## Recommendation
+## Summary judgment
 
-**Reject the current broad industrial or new-method paper. Encourage a substantially narrower empirical submission after major revision.** The engineering and evaluation discipline are strong for an undergraduate research project. The core algorithmic advance is modest. The project has a useful result about tradeoffs and a much weaker case for improved industrial inspection. A focused workshop paper or research report is realistic. A claim of a validated inspection system would fail review.
-
-**Suggested title**
-
-*When Are Extra X-ray Views Worth Acquiring? A Paired Simulation Study of Solder-Bridge Detection Under Geometry Shift*
+The engineering and evaluation discipline are strong for an undergraduate research project. The core algorithmic advance is modest. The project has a useful result about tradeoffs and a much weaker case for improved industrial inspection. A claim of a validated inspection system would not be supported.
 
 **Question the experiments actually answer**
 
@@ -81,12 +77,10 @@ A paired scene bootstrap was preferable to case-wise independence. Uncertainty r
 
 The same-machine replay matched 17 artifacts. It inherited source weights, fitting inputs and local archives. The earlier audit recorded unrelated environment conflicts. A clean machine test, redistributable simulation-only path from seeds to checkpoints, versioned release instructions and aggregate tables suitable for peer inspection would make this a credible benchmark artifact. Do not imply that private code or a checksum alone enables external replication.
 
-## What to submit and what to cut
+## How to present the results
 
-**Defensible manuscript:** a simulation-led benchmark with a mixed primary result. Lead with the frozen comparison. Show cost intervals, misses and alarms together, then width-stratified failures. Place the real-data study in a separate feasibility section or appendix with denominators and no defect accuracy inference. Move CNN history, SAM prompting, exploratory threshold sweeps and the compact-array rescue to supplementary material. Keep V2's failed endpoint visible in the development history. Avoid a single architecture diagram connecting branches that do not exchange data.
+**Lead with the frozen comparison.** Show cost intervals, misses and alarms together, then width-stratified failures. Keep the real-data study separate, with denominators and no defect accuracy inference. Keep V2's failed endpoint visible in the development history. Avoid a single architecture diagram connecting branches that do not exchange data.
 
-**Minimum revision for a workshop:** state the experimental unit and frozen chronology, include the break-even derivation as exploratory, supply aggregate comparison tables and a runnable simulation example, and state all limitations above. A negative result is acceptable if the methods and uncertainty are clear.
-
-**For a stronger methods paper:** prioritize matched-photon and threshold-only controls plus equal-mass hard negatives. Then repeat with a genuinely different imaging model and new test cases. For a physical inspection paper, independent labeled boards take priority. Retire the existing V3 keys permanently from model selection. If new work changes an endpoint, disclose it as a new study.
+**Next evidence, in priority order:** matched-photon and threshold-only controls plus equal-mass hard negatives; a genuinely different imaging model with new test cases; independent labelled boards for any physical claim. Retire the existing V3 keys permanently from model selection. If new work changes an endpoint, disclose it as a new study.
 
 **Bottom line:** the strongest evidence is that the preferred inspection policy depends on the error budget and the geometry distribution. The work does not establish general superiority of adaptive acquisition, reliable subpixel detection or a physical bridge detector. Its credibility depends on keeping those distinctions intact.

@@ -220,9 +220,9 @@ Recorded protocol 47d8685 before bank run 20261217T133417748336Z. Regression tes
 
 FICS 20261217T134022349703Z and PCB9 depth 20261217T134107794422Z. Replay 20261217T134203736554Z matched 15 artifacts. Two-way spatial study 20261217T134313121438Z repeated in 20261217T134436463781Z with two matching tables. Tests 20261217T134523580127Z passed 171/171. [Report, dependency caveat and scope](physical_validation.md).
 
-## 2026-12-17 — Final internal paper review and novelty reassessment
+## 2026-12-17 — Final internal critical review and novelty reassessment
 
-Reviewed through ea023a8. Checked primary loss arithmetic against archived aggregates and compared the original hypothesis with implemented inputs, controls and endpoints. Refreshed the literature search. No model changes or tuning. [Review and revisions](final_referee_review.md) · [Prior art](final_novelty.md).
+Reviewed through ea023a8. Checked primary loss arithmetic against archived aggregates and compared the original hypothesis with implemented inputs, controls and endpoints. Refreshed the literature search. No model changes or tuning. [Review and revisions](final_review.md) · [Prior art](final_novelty.md).
 
 ## 2026-12-17 — Equal-material controls and shortcut analysis
 

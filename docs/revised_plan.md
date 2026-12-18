@@ -56,7 +56,7 @@ The passive benchmark and first data and literature audits are complete. [Pilot 
 
 [Physical image studies and same-machine V3 replay](physical_validation.md) completed. Independent physical bridge labels and scanner correspondence remain unresolved.
 
-[Final referee review](final_referee_review.md) and [novelty update](final_novelty.md) distinguish the original active-inspection hypothesis from the frozen benchmark. Preserve retired holdouts and separate physical feasibility from synthetic defect outcomes.
+[Final critical review](final_review.md) and [novelty update](final_novelty.md) distinguish the original active-inspection hypothesis from the frozen benchmark. Preserve retired holdouts and separate physical feasibility from synthetic defect outcomes.
 
 [Equal-material controls](material_controls.md) completed. Retire keys 80000–80239 and 81000–81239. New experiments should distinguish interrupted-neck structure from total attenuation while preserving the V3 lock.
 

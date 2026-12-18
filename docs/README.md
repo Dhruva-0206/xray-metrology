@@ -9,7 +9,7 @@ Use the [project overview](../README.md) for the current claims and the [aggrega
 | What is the primary result? | [Frozen protocol](final_v3_protocol.md) | [Holdout](final_v3.md) · [Selection record](acquisition_selection.json) |
 | Does the model recognize a broken bridge? | [Control design](material_protocol.md) | [Equal-material experiment](material_controls.md) |
 | What was measured on real boards? | [PCB9 archive](segpcbx_audit.md) | [Physical validation](physical_validation.md) · [Replay checksums](replay_manifest.json) |
-| What is original and what remains open? | [Referee report](final_referee_review.md) | [Novelty update](final_novelty.md) · [Next steps](revised_plan.md) |
+| What is original and what remains open? | [Critical review](final_review.md) | [Novelty update](final_novelty.md) · [Next steps](revised_plan.md) |
 
 ## 01 · Question and prior work
 

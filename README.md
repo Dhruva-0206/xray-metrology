@@ -34,7 +34,7 @@ This project studies that decision for a prelocalized pair in a two-dimensional 
 
 A separate experiment exposed a more fundamental limitation. When a simulated bridge was cut and its material redistributed beside the opening, the detector still reported a connection in **644 of 960 cases**. A follow-up detector trained on interrupted bridges reduced false alarms on unfamiliar breaks, but it also missed more connected pairs. The [transfer study](#transfer) quantifies this tradeoff.
 
-[Study protocol](docs/final_v3_protocol.md) · [Independent evaluation](docs/final_v3.md) · [Equal-material controls](docs/material_controls.md) · [Critical review](docs/final_referee_review.md)
+[Study protocol](docs/final_v3_protocol.md) · [Independent evaluation](docs/final_v3.md) · [Equal-material controls](docs/material_controls.md) · [Critical review](docs/final_review.md)
 
 ### Key findings
 
@@ -143,7 +143,7 @@ $$
 
 The **primary result** was an estimated cost difference of **−0.0208** with a paired 95% interval of **[−0.0553, +0.0140]**. The experiment was inconclusive on cost superiority. The fixed scan uses 40% fewer projections than a 25-view scan. Physical dose and scanner time were not measured.
 
-[All 33 policies](docs/results/v3-summary.csv) · [Paired comparisons](docs/results/v3-paired.csv) · [Width and flux breakdowns](docs/results/v3-strata.csv) · [Cost interpretation](docs/final_referee_review.md)
+[All 33 policies](docs/results/v3-summary.csv) · [Paired comparisons](docs/results/v3-paired.csv) · [Width and flux breakdowns](docs/results/v3-strata.csv) · [Cost interpretation](docs/final_review.md)
 
 <a id="controls"></a>
 ## Does the detector recognize connectivity?

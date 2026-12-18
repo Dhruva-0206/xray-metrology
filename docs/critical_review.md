@@ -2,7 +2,7 @@
 
 [Project record](project.md) · [Full numeric tables](../EXPERIMENT.md) · Local model comparison (`outputs/combined_v1/comparison.json`, local only)
 
-**Decision as a paper today — reject and invite resubmission.** The engineering work is substantial for an undergraduate project. The strongest result so far is a diagnosis of a measurement confound. The proposed industrial outcome has not been tested.
+**Assessment at this stage.** The engineering work is substantial for an undergraduate project. The strongest result so far is a diagnosis of a measurement confound. The proposed industrial outcome has not been tested.
 
 ## Numeric audit
 
@@ -35,7 +35,3 @@ These are earlier exploratory validation results, with eight acquisition variant
 | Possible circular evidence | Reprojecting an image onto its own input angles can reward agreement with noise or background. | Compare local competing shapes with identical nuisance constraints, retained-angle checks and excluded-angle prediction. |
 | Generalization | Single FICS assembly and no independent bridge labels. | Restrict claims to simulation and external feasibility. Seek independently labeled assemblies and a matched scanner model. |
 | Reproducibility | Existing tests verify components. The environment inherits packages and repeated output paths can overwrite runs. | Archive exact environments, seed/config manifests, split hashes, failures and versioned outputs. Test from a clean environment. |
-
-## Readiness judgment
-
-Engineering prototype 8/10. Research evidence 5/10. Application relevance 8/10. Demonstrated novelty 4/10. Real-world outcome validation 2/10. These are subjective judgments about different dimensions, not weighted publication scores. The previous broader prototype assessment and the stricter reviewer assessment used different criteria.

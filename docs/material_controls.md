@@ -1,6 +1,6 @@
 # Does the frozen detector recognize a broken bridge?
 
-17 December 2026 · [Protocol](material_protocol.md) · [Referee objection](final_referee_review.md) · [Detector selection](acquisition_selection.json)
+17 December 2026 · [Protocol](material_protocol.md) · [Review objection](final_review.md) · [Detector selection](acquisition_selection.json)
 
 **The detector responds strongly to where material is placed, yet frequently calls a disconnected neck a bridge.** Total material alone cannot explain the observed pattern. These tests do not establish a learned connectivity rule or electrical performance.
 

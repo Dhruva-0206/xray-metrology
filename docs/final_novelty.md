@@ -1,6 +1,6 @@
 # Final novelty reassessment
 
-17 December 2026 · [Referee report](final_referee_review.md) · [Earlier matrix](evidence_matrix.md) · [Active inspection review](active_prior_art.md)
+17 December 2026 · [Critical review](final_review.md) · [Earlier matrix](evidence_matrix.md) · [Active inspection review](active_prior_art.md)
 
 ## Scope and verdict
 
@@ -24,7 +24,7 @@ This targeted update searched web-indexed journal, proceedings, PubMed and insti
 
 ## Contribution ranking
 
-1. **Most defensible:** a repeatable task-level comparison of matched open and bridged scenes, common noisy views across policies, a frozen comparator, explicit exposure prices and error decomposition under geometry shift. It can support a careful negative or mixed-results paper. The empirical result must remain conditional on this generator.
+1. **Most defensible:** a repeatable task-level comparison of matched open and bridged scenes, common noisy views across policies, a frozen comparator, explicit exposure prices and error decomposition under geometry shift. It supports a careful negative or mixed result. The empirical result must remain conditional on this generator.
 2. **Potential secondary contribution:** visibility of selection bias in downstream measurements. Wider PCB9 coverage and common-edge comparisons show when a change in apparent error comes from a different measured population. This needs external boards to carry its own paper.
 3. **Engineering contribution:** a causal inspection interface and same-machine replay with recorded splits, seeds, checksums and read limits. This strengthens credibility. It does not establish algorithmic novelty.
 4. **Insufficient as standalone contributions:** CNN variants, prompt counts, temperature scaling, geometric templates, gradient boosting, angle ranking, the count of experiments or a fixed 15-view choice. No proof or matched external comparison establishes a new optimal rule.
@@ -33,4 +33,4 @@ This targeted update searched web-indexed journal, proceedings, PubMed and insti
 
 The search did not establish a prior paper with every one of our exact implementation choices. Combining known components does not establish a research gap. The sharper question is whether extra photons, a different threshold or genuinely informative angles explain a change in missed bridges at the same false-alarm burden. Answering that would materially strengthen novelty. It remains unanswered here.
 
-For a paper, cite the original sources next to each claim. Describe the angle controller as a physics-based heuristic, reserve the term adaptive for the secondary arms and identify every PCB9 analysis as within-board evidence. A claim of an Asadi-lab method, partnership, replication or direct performance comparison would be unsupported.
+When presenting this work, cite the original sources next to each claim. Describe the angle controller as a physics-based heuristic, reserve the term adaptive for the secondary arms and identify every PCB9 analysis as within-board evidence. A claim of an Asadi-lab method, partnership, replication or direct performance comparison would be unsupported.
