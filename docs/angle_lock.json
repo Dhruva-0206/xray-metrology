@@ -1,0 +1,27 @@
+{
+  "target": 0.8,
+  "offsets_deg": [
+    -12,
+    -6,
+    0,
+    6,
+    12
+  ],
+  "cutoffs": {
+    "base15": -0.5211665034294128,
+    "uniform20": -0.4621899127960205,
+    "targeted20": -0.5913547277450562,
+    "repeat20": -0.6741058230400085
+  },
+  "calibration_scores": "9151d03e53cefc4d1443692a76f0c0b858e7cf849e91df6ba9f63d7e8d5ac302",
+  "files": {
+    "base15_seed0.pt": "bbb61e031f11f9c5fe794291a828dfe5df4ccc51e81045d5b191b4b153500486",
+    "base15_seed1.pt": "3354371e7c33b5e8f30b6f8f87cc7ca7dce9fc05674d2b4673817727437a10ce",
+    "repeat20_seed0.pt": "a0b5bd4f4d3ebc397e56f9fb3ef761a612c1d776fcefab058f86186ec48a8247",
+    "repeat20_seed1.pt": "db33bbfd17d52efff4204f1154ec774a46502dd75d255a137e9c1cb9cbfde3bb",
+    "targeted20_seed0.pt": "54ce601a792afcfbaef673cfe7ed009855990fbe898bd8fce5319ce1daf42d55",
+    "targeted20_seed1.pt": "a6bcafa2fbaefbe21093d54159c03114f69c3dbfa3044905a5205cd85afa3925",
+    "uniform20_seed0.pt": "52cc386e219b4cba62c35a5868c248444284b1da87e33c117c1a8152ce543f69",
+    "uniform20_seed1.pt": "9e4eb8574e75b413000473dabc8e6390335446a46992455f65d56fd2bf906197"
+  }
+}
