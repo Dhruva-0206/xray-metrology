@@ -52,6 +52,8 @@ def calibration(models):
 def lock():
     import torch
     torch.set_num_threads(8)
+    if LOCK.exists():
+        raise FileExistsError(LOCK)
     train = load("train")
     y = np.tile(POS[TRAIN],train["patches"].shape[0]*2)
     models = {}
@@ -61,9 +63,15 @@ def lock():
         for s in SEEDS:
             path = OUT/f"{arm}_seed{s}.pt"
             if path.exists():
-                raise FileExistsError(path)
-            m = fit(x,y,seed=s)
-            torch.save(m.state_dict(),path)
+                # Resume an interrupted lock run. No lock exists yet (checked below with mode "x"),
+                # so these models have never been calibrated or scored.
+                m = network(3)
+                m.load_state_dict(torch.load(path))
+                m.eval()
+                print("reused",path.name,flush=True)
+            else:
+                m = fit(x,y,seed=s)
+                torch.save(m.state_dict(),path)
             models[arm].append(m)
         del x
     cal = calibration(models)
