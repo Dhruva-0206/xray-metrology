@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="docs/report/xray_solder_bridge_report.pdf"><strong>Full report</strong></a> ·
   <a href="https://xray-metrology-demo.vercel.app/"><strong>Interactive results</strong></a> ·
   <a href="#abstract">Abstract</a> ·
   <a href="#main-result">Main result</a> ·
@@ -19,8 +20,7 @@
   <a href="#earlier">Earlier studies</a> ·
   <a href="#physical">Real images</a> ·
   <a href="#reproduce">Reproduce</a> ·
-  <a href="docs/README.md">Research notebook</a> ·
-  <a href="docs/report/xray_solder_bridge_report.pdf">Full report</a>
+  <a href="docs/README.md">Research notebook</a>
 </p>
 
 ![A simulated solder-joint pair, 15 X-ray projections, filtered backprojection and a close-up of the reconstructed gap](docs/figures/inspection.png)
@@ -38,7 +38,7 @@ A patch classifier reading the raw and enhanced reconstructions, trained on vari
 
 All bridge and break labels come from simulation. Real FICS and SegPCBX scans were used for separate localization and measurement studies. Electrical continuity on manufactured boards was not tested.
 
-[Interactive results](https://xray-metrology-demo.vercel.app/) · [Confirmatory study](docs/final_study.md) · [Protocol](docs/final_protocol.md) · [Critical review](docs/final_review.md)
+[Full report](docs/report/xray_solder_bridge_report.pdf) · [Interactive results](https://xray-metrology-demo.vercel.app/) · [Confirmatory study](docs/final_study.md) · [Protocol](docs/final_protocol.md) · [Critical review](docs/final_review.md)
 
 <a id="main-result"></a>
 ## Main result: unseen break shapes under nine scanner conditions
