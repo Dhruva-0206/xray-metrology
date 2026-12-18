@@ -159,6 +159,44 @@
   </details>
 </section>
 
+<section aria-labelledby="angles-title">
+  <h2 id="angles-title">Figure 4. Where should five extra views go?</h2>
+  <p>A follow-up study gave the classifier five extra X-ray views and asked where they help most. Each arrangement had its own classifier and its own locked cutoff at 80% sensitivity, tested on 400 fresh scenes. Spreading the extra views evenly helped. Aiming them at the joint gave no net gain, and repeating one view made things worse.</p>
+  <p>The exact likelihood-ratio observer, which uses all the information in the measurements, scored about 97% on every arrangement. The differences come from how the reconstruction and classifier use the data, not from the data itself.</p>
+  <div class="controls compact">
+    <label>Geometry
+      <select id="angle-domain">
+        <option value="pooled">Nominal and shifted (average)</option>
+        <option value="nominal">Nominal</option>
+        <option value="shift">Shifted</option>
+      </select>
+    </label>
+  </div>
+  <figure class="chart">
+    <div id="angles" class="chart-box" role="img" aria-label="Unseen cracks called bridges for four ways of taking extra views"><noscript><p class="note">This chart is drawn with JavaScript. The table below holds the same numbers.</p></noscript></div>
+    <figcaption>Share of unseen cracks called bridges, lower is better. The dashed line marks the 15-view baseline. Sensitivity to connected pairs is shown at the right of each row.</figcaption>
+  </figure>
+  <details class="table-view" open>
+    <summary>Table view</summary>
+    <div class="table-scroll">
+    <table class="results">
+      <thead>
+        <tr><th scope="col">Views</th><th scope="col">Exposures</th><th scope="col">Unseen cracks called bridges (%)</th><th scope="col">Sensitivity (%)</th><th scope="col">Ideal observer correct (%)</th></tr>
+      </thead>
+      <tbody>
+<!-- angles:start -->
+<tr><th scope="row">15 views (baseline)</th><td>15</td><td>35.6</td><td>82.1</td><td>96.6</td></tr>
+<tr><th scope="row">20 evenly spaced views</th><td>20</td><td>28.8</td><td>82.2</td><td>96.7</td></tr>
+<tr><th scope="row">15 views + 5 aimed at the joint</th><td>20</td><td>36.1</td><td>79.1</td><td>97.2</td></tr>
+<tr><th scope="row">15 views + 5 repeats of one view</th><td>20</td><td>48.2</td><td>78.7</td><td>96.9</td></tr>
+<!-- angles:end -->
+      </tbody>
+    </table>
+    </div>
+  </details>
+  <p class="caption">Averaged over nominal and shifted geometry, 200 test scenes each. <a href="https://github.com/Dhruva-0206/xray-metrology/blob/main/docs/angle_study.md">Full study</a>.</p>
+</section>
+
 <section aria-labelledby="limits-title">
   <h2 id="limits-title">What this does not show</h2>
   <ul class="limits">

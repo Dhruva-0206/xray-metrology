@@ -51,7 +51,7 @@ The upper limit is below zero, so by the protocol's rule aimed angles beat repea
 |---|---:|---:|---:|---:|
 |Held-out shapes called bridges|35.6%|28.8%|36.1%|48.2%|
 |Connected sensitivity|82.1%|82.2%|79.1%|78.7%|
-|Ideal observer, held-out pairs|96.6%|96.7%|97.3%|96.9%|
+|Ideal observer, held-out pairs|96.6%|96.7%|97.2%|96.9%|
 
 |Change in held-out shapes called bridges|Pooled|Sensitivity change|
 |---|---:|---:|
@@ -62,7 +62,7 @@ The upper limit is below zero, so by the protocol's rule aimed angles beat repea
 
 ## Secondary findings
 
-* **Information was nearly equal.** The ideal observer classified 96.6% to 97.3% of held-out pairs correctly in every arm, and no contrast moved it by more than 0.6 points. Five extra exposures add little information about these breaks, wherever they point. The large differences between arms are differences in how well each classifier uses the data.
+* **Information was nearly equal.** The ideal observer classified 96.6% to 97.2% of held-out pairs correctly in every arm, and no contrast moved it by more than 0.6 points. Five extra exposures add little information about these breaks, wherever they point. The large differences between arms are differences in how well each classifier uses the data.
 * **Repeats hurt.** Repeating one view raised held-out alarms by 12.6 points over the baseline and lowered within-pair ranking (−2.7 [−5.1, −0.2]). The extra exposures carry real photons, so the loss comes from the reconstruction and classifier, not from the data.
 * **Aimed views were inconsistent.** Against the baseline, targeted20 was worse on nominal geometry (+7.4 [+4.1, +10.7]) and better on shifted geometry (−6.4 [−9.8, −3.1]), where it also lost 6.5 points of sensitivity. Pooled, the two cancel.
 * **Uniform spacing helped in both domains.** uniform20 lowered held-out alarms on nominal (−5.1) and shifted (−8.6) geometry without a sensitivity cost.

@@ -279,12 +279,62 @@
     });
   }
 
+  // ---------- Figure 4: extra views ----------
+  var angleBox = $("angles");
+  var angleSelect = $("angle-domain");
+  var angleTip = angleBox ? makeTooltip(angleBox) : null;
+
+  function renderAngles() {
+    if (!angleBox || !D.angle) return;
+    var rows = D.angle[angleSelect.value];
+    var W = Math.max(300, angleBox.clientWidth);
+    var narrow = W < 560;
+    var labelW = narrow ? 0 : 230, sensW = 92, rowH = narrow ? 46 : 34;
+    var m = { l: labelW + 8, r: sensW, t: 22, b: 34 };
+    var iw = W - m.l - m.r, H = m.t + rows.length * rowH + m.b;
+    var X = function (v) { return m.l + v / 60 * iw; };
+    clear(angleBox);
+    angleBox.appendChild(angleTip);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, "aria-hidden": "true" }, angleBox);
+    [0, 15, 30, 45, 60].forEach(function (v) {
+      el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, class: v === 0 ? "axis" : "grid" }, svg);
+      text(svg, X(v), H - m.b + 18, v + "%", { "text-anchor": "middle" });
+    });
+    text(svg, W - 4, 14, "Sensitivity", { "text-anchor": "end" });
+    var base = rows[0].held;
+    el("line", { x1: X(base), x2: X(base), y1: m.t, y2: H - m.b, class: "cursor" }, svg);
+    rows.forEach(function (r, i) {
+      var y = m.t + i * rowH + (narrow ? 30 : rowH / 2);
+      var band = el("rect", { x: 0, y: m.t + i * rowH, width: W, height: rowH, class: "hit" }, svg);
+      if (narrow) text(svg, m.l, y - 14, r.label, { class: "label-strong" });
+      else text(svg, labelW, y + 4, r.label, { "text-anchor": "end", class: "label-strong" });
+      el("line", { x1: X(0), x2: X(r.held), y1: y, y2: y, class: "link-line" }, svg);
+      el("circle", { cx: X(r.held), cy: y, r: 6, class: "dot-new" }, svg);
+      text(svg, X(r.held) + 10, y + 4, r.held.toFixed(1) + "%", { class: "label-strong" });
+      text(svg, W - 4, y + 4, r.sensitivity.toFixed(1) + "%", { "text-anchor": "end" });
+      band.addEventListener("pointermove", function (e) {
+        var b = svg.getBoundingClientRect();
+        band.setAttribute("class", "row-hover");
+        svg.insertBefore(band, svg.firstChild);
+        placeTip(angleTip, angleBox, e.clientX - b.left, y * b.height / H, [
+          { text: r.label },
+          { text: "Unseen cracks called bridges: " + r.held.toFixed(1) + "%" },
+          { text: "Sensitivity: " + r.sensitivity.toFixed(1) + "%" },
+          { text: "Ideal observer correct: " + r.ideal.toFixed(1) + "%" }
+        ]);
+      });
+      band.addEventListener("pointerleave", function () { band.setAttribute("class", "hit"); angleTip.hidden = true; });
+    });
+  }
+  if (angleSelect) angleSelect.addEventListener("change", renderAngles);
+
   // Redraw charts at the size they are shown, so text stays legible on phones.
   var pending = null;
   function redraw() {
     pending = null;
     renderCurve();
     renderDumbbell();
+    renderAngles();
   }
   redraw();
   if (window.ResizeObserver) {

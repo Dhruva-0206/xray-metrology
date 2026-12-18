@@ -41,6 +41,24 @@ def curve(s,target):
                 central=hit[...,2].mean())
 
 
+ARM_LABEL = {"base15":"15 views (baseline)","uniform20":"20 evenly spaced views",
+             "targeted20":"15 views + 5 aimed at the joint","repeat20":"15 views + 5 repeats of one view"}
+
+
+def angles():
+    """Per-arm rates from the committed targeted-projection study."""
+    rows = list(csv.DictReader(open(BASE/"docs/results/angle-summary.csv")))
+    out = {}
+    for dom in ("pooled","nominal","shift"):
+        out[dom] = []
+        for arm in ARM_LABEL:
+            rs = [r for r in rows if r["arm"]==arm and (dom=="pooled" or r["domain"]==dom)]
+            mean = lambda k: round(100*sum(float(r[k]) for r in rs)/len(rs),1)
+            out[dom].append(dict(arm=arm,label=ARM_LABEL[arm],exposures=15 if arm=="base15" else 20,
+                                 held=mean("held"),sensitivity=mean("sensitivity"),ideal=mean("held_ideal")))
+    return out
+
+
 def main():
     import torch
     torch.set_num_threads(8)
@@ -109,7 +127,8 @@ def main():
                                            for m in ("patch","combined")}
                 cases.append(entry)
             print(c,n,flush=True)
-    data = dict(lock=EXPECTED,targets=[float(t) for t in targets],curves=curves,pooled=pooled,
+    angle = angles()
+    data = dict(lock=EXPECTED,angle=angle,targets=[float(t) for t in targets],curves=curves,pooled=pooled,
                 conditions=conditions,cases=cases,crop=2*CROP,
                 primary=find("pooled","held"),primary_sensitivity=find("pooled","sensitivity"),
                 primary_open=find("pooled","open"))
@@ -124,6 +143,11 @@ def main():
     page = (DEMO/"index.html").read_text(encoding="utf-8")
     a,b = page.index("<!-- results:start -->"),page.index("<!-- results:end -->")
     page = page[:a]+"<!-- results:start -->\n"+rows_html+"\n"+page[b:]
+    rows_html = "\n".join(
+        f'<tr><th scope="row">{r["label"]}</th><td>{r["exposures"]}</td><td>{r["held"]:.1f}</td>'
+        f'<td>{r["sensitivity"]:.1f}</td><td>{r["ideal"]:.1f}</td></tr>' for r in angle["pooled"])
+    a,b = page.index("<!-- angles:start -->"),page.index("<!-- angles:end -->")
+    page = page[:a]+"<!-- angles:start -->\n"+rows_html+"\n"+page[b:]
     (DEMO/"index.html").write_text(page,encoding="utf-8")
     print(len(cases),"cases")
 
